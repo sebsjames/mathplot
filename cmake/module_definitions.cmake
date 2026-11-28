@@ -8,18 +8,21 @@
 # sebsjames/maths root
 macro(setup_module_variables_for_mathplot base_directory maths_directory)
 
+  include(${maths_directory}/cmake/module_definitions.cmake)
+  setup_module_variables_for_maths(${maths_directory})
+  
   # These are set assuming a submoduled maths.
   set(MPLOT_MATHS_CORE_MODULES
-    ${maths_directory}/sm/mathconst.cppm
-    ${maths_directory}/sm/constexpr_math.cppm
-    ${maths_directory}/sm/interval.cppm
-    ${maths_directory}/sm/polysolve.cppm
-    ${maths_directory}/sm/bessel_i0.cppm
-    ${maths_directory}/sm/random.cppm
-    ${maths_directory}/sm/vec.cppm
+    ${SM_MATHCONST_MODULES}
+    ${SM_CONSTEXPR_MATH_MODULES}
+    ${SM_INTERVAL_MODULES}
+    ${SM_POLYSOLVE_MODULES}
+    ${SM_BESSEL_I0_MODULES}
+    ${SM_RANDOM_MODULES}
+    ${SM_VEC_MODULES}
     ${maths_directory}/sm/quaternion.cppm
     ${maths_directory}/sm/mat.cppm
-    ${maths_directory}/sm/trait_tests.cppm
+    ${SM_TRAIT_TESTS_MODULES}
     ${maths_directory}/sm/util.cppm
     ${maths_directory}/sm/base64.cppm
     ${maths_directory}/sm/crc32.cppm
@@ -27,10 +30,10 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
     ${maths_directory}/sm/algo.cppm
     ${maths_directory}/sm/geometry.cppm
     ${maths_directory}/sm/geometry_polyhedra.cppm
-    ${maths_directory}/sm/vvec.cppm
-    ${maths_directory}/sm/scale.cppm
+    ${SM_VVEC_MODULES}
+    ${SM_SCALE_MODULES}
     ${maths_directory}/sm/centroid.cppm
-    ${maths_directory}/sm/vmat.cppm
+    ${SM_VMAT_MODULES}
     ${maths_directory}/sm/spline.cppm
     ${maths_directory}/sm/winder.cppm
     ${maths_directory}/sm/healpix_bare.cppm
@@ -40,7 +43,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
   set(MPLOT_MATHS_HEXGRID_MODULES
     ${maths_directory}/sm/nm_simplex.cppm
     ${maths_directory}/sm/binomial.cppm
-    ${maths_directory}/sm/vmat.cppm
+    ${SM_VMAT_MODULES}
     ${maths_directory}/sm/bezcoord.cppm
     ${maths_directory}/sm/bezcurve.cppm
     ${maths_directory}/sm/bezcurvepath.cppm
@@ -53,7 +56,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
   set(MPLOT_MATHS_CARTGRID_MODULES
     ${maths_directory}/sm/nm_simplex.cppm
     ${maths_directory}/sm/binomial.cppm
-    ${maths_directory}/sm/vmat.cppm
+    ${SM_VMAT_MODULES}    
     ${maths_directory}/sm/bezcoord.cppm
     ${maths_directory}/sm/bezcurve.cppm
     ${maths_directory}/sm/bezcurvepath.cppm

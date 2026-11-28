@@ -31,6 +31,7 @@ import sm.flags;
 import sm.mat;
 import sm.geometry;
 import sm.util;
+import sm.interval;
 
 export namespace mplot
 {

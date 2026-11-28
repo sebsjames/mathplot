@@ -2,10 +2,11 @@ set(MATHPLOT_EXAMPLES_MODULES
   ${MPLOT_CORE_MODULES}
   ${MPLOT_READCURVES_MODULES}
   ${MPLOT_ALL_VISUALMODEL_MODULES}
-  ${PROJECT_SOURCE_DIR}/maths/sm/bootstrap.cppm
-  ${PROJECT_SOURCE_DIR}/maths/sm/rungekutta4.cppm
+  ${SM_BOOTSTRAP_MODULES}
+  ${SM_RUNGEKUTTA4_MODULES}  
   ${SM_HEXFFT_MODULES}
   ${SM_PCA_MODULES}
+  ${SM_ANNEAL_MODULES}  
 )
 list(REMOVE_DUPLICATES MATHPLOT_EXAMPLES_MODULES)
 add_library(mathplot_examples STATIC)
@@ -17,6 +18,9 @@ set(MATHPLOT_EXAMPLES_INCLUDES
   ${OPENGL_INCLUDE_DIR} ${GLFW3_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS}
 )
 target_include_directories(mathplot_examples AFTER PRIVATE ${MATHPLOT_EXAMPLES_INCLUDES})
+if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
+  target_include_directories(mathplot_examples AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
+endif()
 target_link_libraries(mathplot_examples OpenGL::GL glfw Freetype::Freetype glad mplot_fontdata)
 
 add_executable(helloworld helloworld.cpp)
@@ -49,13 +53,16 @@ target_link_libraries(rungekutta mathplot_examples)
 
 # Note that for graph1, we DON'T use the static library mathplot_examples, just as a standalone example
 add_executable(graph1 graph1.cpp)
-target_sources(graph1 PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
-  FILES ${MPLOT_CORE_MODULES}
-  ${PROJECT_SOURCE_DIR}/mplot/GraphVisual.cppm
-)
 target_include_directories(graph1 AFTER PRIVATE
   ${OPENGL_INCLUDE_DIR} ${GLFW3_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS} ${PROJECT_SOURCE_DIR}
-
+)
+if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
+  target_include_directories(graph1 AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
+endif()
+target_sources(graph1 PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
+  FILES
+  ${MPLOT_CORE_MODULES}
+  ${PROJECT_SOURCE_DIR}/mplot/GraphVisual.cppm
 )
 target_link_libraries(graph1 OpenGL::GL glfw Freetype::Freetype glad mplot_fontdata)
 
@@ -88,9 +95,12 @@ add_executable(grid_border2 grid_border2.cpp)
 target_link_libraries(grid_border2 mathplot_examples)
 
 add_executable(grid_layout grid_layout.cpp)
+if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
+  target_include_directories(grid_layout AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
+endif()
 target_sources(grid_layout PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES ${MPLOT_MATHS_CORE_MODULES}
-  ${PROJECT_SOURCE_DIR}/maths/sm/grid.cppm
+  ${SM_GRID_MODULES}
 )
 
 if(NOT APPLE)
@@ -138,10 +148,6 @@ target_compile_definitions(rosenbrock PUBLIC FLT=float)
 target_link_libraries(rosenbrock mathplot_examples)
 
 add_executable(rosenbrock_asa rosenbrock_asa.cpp)
-target_sources(rosenbrock_asa PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
-  FILES
-  ${PROJECT_SOURCE_DIR}/maths/sm/anneal.cppm
-)
 target_compile_definitions(rosenbrock_asa PUBLIC FLT=float VISUALISE)
 target_link_libraries(rosenbrock_asa mathplot_examples)
 
@@ -175,36 +181,28 @@ target_link_libraries(cartgrid mathplot_examples)
 add_executable(cartgrid_colourbar_repeat cartgrid_colourbar_repeat.cpp)
 target_link_libraries(cartgrid_colourbar_repeat mathplot_examples)
 
-set(ANNEAL_ASA_MODULES
-  ${PROJECT_SOURCE_DIR}/maths/sm/anneal.cppm
-)
-list(REMOVE_DUPLICATES ANNEAL_ASA_MODULES)
-
 # Adaptive Simulated Annealing algo on a made up objective
 add_executable(anneal_asa anneal_asa.cpp)
 target_compile_definitions(anneal_asa PUBLIC VISUALISE)
-target_sources(anneal_asa PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
-  FILES ${ANNEAL_ASA_MODULES}
-)
 target_link_libraries(anneal_asa mathplot_examples)
 
 add_executable(anneal_asa_novis anneal_asa.cpp)
 set(ANNEAL_ASA_NOVIS_MODULES
   ${MPLOT_MATHS_CORE_MODULES}
   ${MPLOT_MATHS_HEXGRID_MODULES}
-  ${PROJECT_SOURCE_DIR}/maths/sm/anneal.cppm
+  ${SM_ANNEAL_MODULES}
 )
 list(REMOVE_DUPLICATES ANNEAL_ASA_NOVIS_MODULES)
 target_sources(anneal_asa_novis PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES ${ANNEAL_ASA_NOVIS_MODULES}
 )
+if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
+  target_include_directories(anneal_asa_novis AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
+endif()
 
 # Adaptive Simulated Annealing algo on objective from Bohachevsky
 add_executable(anneal_boha anneal_asa.cpp)
 target_compile_definitions(anneal_boha PUBLIC USE_BOHACHEVSKY_FUNCTION VISUALISE)
-target_sources(anneal_boha PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
-  FILES ${ANNEAL_ASA_MODULES}
-)
 target_link_libraries(anneal_boha mathplot_examples)
 
 # Like HexGrid::resampleImage, this one uses an omp call that only works on Mac with
@@ -465,19 +463,21 @@ target_link_libraries(icosahedron mathplot_examples)
 add_executable(testce testce.cpp)
 target_sources(testce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES
-  ${PROJECT_SOURCE_DIR}/maths/sm/mathconst.cppm
-  ${PROJECT_SOURCE_DIR}/maths/sm/constexpr_math.cppm
-  ${PROJECT_SOURCE_DIR}/maths/sm/bessel_i0.cppm
-  ${PROJECT_SOURCE_DIR}/maths/sm/polysolve.cppm
-  ${PROJECT_SOURCE_DIR}/maths/sm/trait_tests.cppm
-  ${PROJECT_SOURCE_DIR}/maths/sm/random.cppm
-  ${PROJECT_SOURCE_DIR}/maths/sm/interval.cppm
-  ${PROJECT_SOURCE_DIR}/maths/sm/vec.cppm
-  ${PROJECT_SOURCE_DIR}/maths/sm/vvec.cppm
-  ${PROJECT_SOURCE_DIR}/maths/sm/algo.cppm
-  ${PROJECT_SOURCE_DIR}/maths/sm/quaternion.cppm
-  ${PROJECT_SOURCE_DIR}/maths/sm/geometry_polyhedra.cppm
+  ${SM_MATHCONST_MODULES}
+  ${SM_CONSTEXPR_MATH_MODULES}
+  ${SM_INTERVAL_MODULES}
+  ${SM_POLYSOLVE_MODULES}
+  ${SM_BESSEL_I0_MODULES}
+  ${SM_RANDOM_MODULES}
+  ${SM_VEC_MODULES}
+  ${SM_VVEC_MODULES}
+  ${SM_ALGO_MODULES}
+  ${SM_QUATERNION_MODULES}
+  ${SM_GEOMETRY_POLYHEDRA_MODULES}  
 )
+if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
+  target_include_directories(testce AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
+endif()
 
 add_executable(geodesic_with_normals geodesic_with_normals.cpp)
 target_link_libraries(geodesic_with_normals mathplot_examples)
@@ -599,6 +599,9 @@ list(REMOVE_DUPLICATES MAKETICKS_MODULES)
 target_sources(maketicks PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES ${MAKETICKS_MODULES}
 )
+if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
+  target_include_directories(maketicks AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
+endif()
 
 add_executable(coordarrows coordarrows.cpp)
 target_link_libraries(coordarrows mathplot_examples)
@@ -629,13 +632,6 @@ target_link_libraries(ellipse_pca mathplot_examples)
 
 if (0) # During development
 
-  # Shader compute examples. Not supported on Apple, which is limited to
-  # OpenGL 4.1 or Windows because I want to keep the GL header inclusion
-  # simple on these examples.
-  if(NOT APPLE AND NOT WIN32)
-    add_subdirectory(gl_compute)
-  endif()
-
   # Examples showing how to use mathplot with Qt. Compiled only if
   # find_package found Qt5
   if(Qt5_FOUND)
@@ -650,7 +646,6 @@ if (0) # During development
   if (OpenGL_EGL_FOUND)
     add_subdirectory(pi)
   endif()
-
 
   # Screenshots used in the documentation/reference website
   if(BUILD_DOC_SCREENSHOTS)

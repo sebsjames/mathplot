@@ -8,74 +8,57 @@
 # sebsjames/maths root
 macro(setup_module_variables_for_mathplot base_directory maths_directory)
 
+  include(${maths_directory}/cmake/module_definitions.cmake)
+  setup_module_variables_for_maths(${maths_directory})
+  
   # These are set assuming a submoduled maths.
   set(MPLOT_MATHS_CORE_MODULES
-    ${maths_directory}/sm/mathconst.cppm
-    ${maths_directory}/sm/constexpr_math.cppm
-    ${maths_directory}/sm/interval.cppm
-    ${maths_directory}/sm/polysolve.cppm
-    ${maths_directory}/sm/bessel_i0.cppm
-    ${maths_directory}/sm/random.cppm
-    ${maths_directory}/sm/vec.cppm
-    ${maths_directory}/sm/quaternion.cppm
-    ${maths_directory}/sm/mat.cppm
-    ${maths_directory}/sm/trait_tests.cppm
-    ${maths_directory}/sm/util.cppm
-    ${maths_directory}/sm/base64.cppm
-    ${maths_directory}/sm/crc32.cppm
-    ${maths_directory}/sm/flags.cppm
-    ${maths_directory}/sm/algo.cppm
-    ${maths_directory}/sm/geometry.cppm
-    ${maths_directory}/sm/geometry_polyhedra.cppm
-    ${maths_directory}/sm/vvec.cppm
-    ${maths_directory}/sm/scale.cppm
-    ${maths_directory}/sm/centroid.cppm
-    ${maths_directory}/sm/vmat.cppm
-    ${maths_directory}/sm/spline.cppm
-    ${maths_directory}/sm/winder.cppm
-    ${maths_directory}/sm/healpix_bare.cppm
+    ${SM_MATHCONST_MODULES}
+    ${SM_CONSTEXPR_MATH_MODULES}
+    ${SM_INTERVAL_MODULES}
+    ${SM_POLYSOLVE_MODULES}
+    ${SM_BESSEL_I0_MODULES}
+    ${SM_RANDOM_MODULES}
+    ${SM_VEC_MODULES}
+    ${SM_QUATERNION_MODULES}
+    ${SM_MAT_MODULES}    
+    ${SM_TRAIT_TESTS_MODULES}
+    ${SM_UTIL_MODULES}
+    ${SM_BASE64_MODULES}
+    ${SM_CRC32_MODULES}
+    ${SM_FLAGS_MODULES}
+    ${SM_ALGO_MODULES}
+    ${SM_GEOMETRY_MODULES}
+    ${SM_GEOMETRY_POLYHEDRA_MODULES}
+    ${SM_VVEC_MODULES}
+    ${SM_SCALE_MODULES}
+    ${SM_VMAT_MODULES}
+    ${SM_SPLINE_MODULES}
+    ${SM_WINDER_MODULES}
+    ${SM_HEALPIX_MODULES}
   )
+  list(REMOVE_DUPLICATES MPLOT_MATHS_CORE_MODULES)
 
   # The modules required for hexgrids
   set(MPLOT_MATHS_HEXGRID_MODULES
-    ${maths_directory}/sm/nm_simplex.cppm
-    ${maths_directory}/sm/binomial.cppm
-    ${maths_directory}/sm/vmat.cppm
-    ${maths_directory}/sm/bezcoord.cppm
-    ${maths_directory}/sm/bezcurve.cppm
-    ${maths_directory}/sm/bezcurvepath.cppm
-    ${maths_directory}/sm/hex.cppm
-    ${maths_directory}/sm/hexgrid.cppm
-    ${maths_directory}/sm/algo_hexgrid.cppm
+    ${SM_HEXGRID_MODULES}
+    ${SM_ALGO_HEXGRID_MODULES}    
   )
+  list(REMOVE_DUPLICATES MPLOT_MATHS_HEXGRID_MODULES)
 
   # The modules required for cartgrids
   set(MPLOT_MATHS_CARTGRID_MODULES
-    ${maths_directory}/sm/nm_simplex.cppm
-    ${maths_directory}/sm/binomial.cppm
-    ${maths_directory}/sm/vmat.cppm
-    ${maths_directory}/sm/bezcoord.cppm
-    ${maths_directory}/sm/bezcurve.cppm
-    ${maths_directory}/sm/bezcurvepath.cppm
-    ${maths_directory}/sm/boxfilter.cppm
-    ${maths_directory}/sm/grid.cppm
-    ${maths_directory}/sm/rect.cppm
-    ${maths_directory}/sm/cartgrid.cppm
+    ${SM_CARTGRID_MODULES}
   )
+  list(REMOVE_DUPLICATES MPLOT_MATHS_CARTGRID_MODULES)
 
   # Maths used in individual VisualModels, but not the mathplot core
   set(MPLOT_MATHS_VISUALMODEL_MODULES
-    ${maths_directory}/sm/histo.cppm
-    ${maths_directory}/sm/grid.cppm
-    ${maths_directory}/sm/nm_simplex.cppm
-    ${maths_directory}/sm/bezcoord.cppm
-    ${maths_directory}/sm/binomial.cppm
-    ${maths_directory}/sm/bezcurve.cppm
-    ${maths_directory}/sm/bezcurvepath.cppm
-    ${maths_directory}/sm/hex.cppm
-    ${maths_directory}/sm/hexgrid.cppm
-    ${maths_directory}/sm/jc_voronoi.cppm
+    ${SM_HISTO_MODULES}
+    ${SM_HEXGRID_MODULES}
+    ${SM_JCV_MODULES}
   )
+  list(REMOVE_DUPLICATES MPLOT_MATHS_VISUALMODEL_MODULES)
 
   # Base modules for mathplot. With these you can build helloworld and programs containing (most) VisualModels.
   set(MPLOT_CORE_MODULES
@@ -158,5 +141,6 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
     ${base_directory}/mplot/TriFrameVisual.cppm
     ${base_directory}/mplot/PolarVisual.cppm
   )
+  list(REMOVE_DUPLICATES MPLOT_ALL_VISUALMODEL_MODULES)
 
 endmacro()

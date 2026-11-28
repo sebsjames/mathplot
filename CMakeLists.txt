@@ -19,8 +19,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # property on all targets declared after this to 1
 # set(CMAKE_CXX_MODULE_STD 1)
 
-include(CheckIncludeFileCXX) # CHECK_INCLUDE_FILE_CXX will be used in later scripts
-
 # Add the host definition to CXXFLAGS along with other switches
 if(CMAKE_CXX_COMPILER_ID MATCHES MSVC OR CMAKE_CXX_COMPILER_FRONTEND_VARIANT MATCHES MSVC)
   # Set flags for Windows.

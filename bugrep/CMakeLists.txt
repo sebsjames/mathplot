@@ -3,7 +3,6 @@ target_sources(a PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES
   ${PROJECT_SOURCE_DIR}/bugrep/B.cppm
 )
-target_include_directories(a AFTER PRIVATE ${PROJECT_SOURCE_DIR})
 if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
   target_include_directories(a AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
 endif()
@@ -22,7 +21,6 @@ list(REMOVE_DUPLICATES CMAP_MODULES)
 
 add_executable(cmap cmap.cpp)
 target_sources(cmap PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR} FILES ${CMAP_MODULES})
-target_include_directories(cmap AFTER PRIVATE ${PROJECT_SOURCE_DIR})
 if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
   target_include_directories(cmap AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
 endif()

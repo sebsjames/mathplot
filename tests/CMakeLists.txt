@@ -20,6 +20,7 @@ target_sources(mathplot_tests PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SO
 )
 set(MATHPLOT_EXAMPLES_INCLUDES
   ${PROJECT_SOURCE_DIR}
+  ${PROJECT_SOURCE_DIR}/maths # In case we're on the maths branch which compiles a cppm wrapper around an hpp include.
   ${OPENGL_INCLUDE_DIR} ${GLFW3_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS}
 )
 target_include_directories(mathplot_tests AFTER PRIVATE ${MATHPLOT_EXAMPLES_INCLUDES})

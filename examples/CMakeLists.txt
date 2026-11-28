@@ -15,9 +15,10 @@ target_sources(mathplot_examples PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT
 )
 set(MATHPLOT_EXAMPLES_INCLUDES
   ${PROJECT_SOURCE_DIR}
+  ${PROJECT_SOURCE_DIR}/maths # In case we're on the maths branch which compiles a cppm wrapper around an hpp include.
   ${OPENGL_INCLUDE_DIR} ${GLFW3_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS}
 )
-target_include_directories(mathplot_examples AFTER PRIVATE ${MATHPLOT_EXAMPLES_INCLUDES} ${PROJECT_SOURCE_DIR}/maths)
+target_include_directories(mathplot_examples AFTER PRIVATE ${MATHPLOT_EXAMPLES_INCLUDES})
 target_link_libraries(mathplot_examples OpenGL::GL glfw Freetype::Freetype glad mplot_fontdata)
 
 add_executable(helloworld helloworld.cpp)
@@ -50,13 +51,14 @@ target_link_libraries(rungekutta mathplot_examples)
 
 # Note that for graph1, we DON'T use the static library mathplot_examples, just as a standalone example
 add_executable(graph1 graph1.cpp)
-target_sources(graph1 PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
-  FILES ${MPLOT_CORE_MODULES}
-  ${PROJECT_SOURCE_DIR}/mplot/GraphVisual.cppm
-)
 target_include_directories(graph1 AFTER PRIVATE
   ${OPENGL_INCLUDE_DIR} ${GLFW3_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS} ${PROJECT_SOURCE_DIR}
-
+  ${PROJECT_SOURCE_DIR}/maths
+)
+target_sources(graph1 PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
+  FILES
+  ${MPLOT_CORE_MODULES}
+  ${PROJECT_SOURCE_DIR}/mplot/GraphVisual.cppm
 )
 target_link_libraries(graph1 OpenGL::GL glfw Freetype::Freetype glad mplot_fontdata)
 
@@ -89,6 +91,7 @@ add_executable(grid_border2 grid_border2.cpp)
 target_link_libraries(grid_border2 mathplot_examples)
 
 add_executable(grid_layout grid_layout.cpp)
+target_include_directories(grid_layout AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
 target_sources(grid_layout PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES ${MPLOT_MATHS_CORE_MODULES}
   ${SM_GRID_MODULES}
@@ -139,9 +142,6 @@ target_compile_definitions(rosenbrock PUBLIC FLT=float)
 target_link_libraries(rosenbrock mathplot_examples)
 
 add_executable(rosenbrock_asa rosenbrock_asa.cpp)
-target_sources(rosenbrock_asa PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
-  FILES
-)
 target_compile_definitions(rosenbrock_asa PUBLIC FLT=float VISUALISE)
 target_link_libraries(rosenbrock_asa mathplot_examples)
 
@@ -190,6 +190,7 @@ list(REMOVE_DUPLICATES ANNEAL_ASA_NOVIS_MODULES)
 target_sources(anneal_asa_novis PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES ${ANNEAL_ASA_NOVIS_MODULES}
 )
+target_include_directories(anneal_asa_novis AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
 
 # Adaptive Simulated Annealing algo on objective from Bohachevsky
 add_executable(anneal_boha anneal_asa.cpp)
@@ -466,6 +467,7 @@ target_sources(testce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR
   ${SM_QUATERNION_MODULES}
   ${SM_GEOMETRY_POLYHEDRA_MODULES}  
 )
+target_include_directories(testce AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
 
 add_executable(geodesic_with_normals geodesic_with_normals.cpp)
 target_link_libraries(geodesic_with_normals mathplot_examples)
@@ -587,6 +589,7 @@ list(REMOVE_DUPLICATES MAKETICKS_MODULES)
 target_sources(maketicks PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES ${MAKETICKS_MODULES}
 )
+target_include_directories(maketicks AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
 
 add_executable(coordarrows coordarrows.cpp)
 target_link_libraries(coordarrows mathplot_examples)
@@ -617,13 +620,6 @@ target_link_libraries(ellipse_pca mathplot_examples)
 
 if (0) # During development
 
-  # Shader compute examples. Not supported on Apple, which is limited to
-  # OpenGL 4.1 or Windows because I want to keep the GL header inclusion
-  # simple on these examples.
-  if(NOT APPLE AND NOT WIN32)
-    add_subdirectory(gl_compute)
-  endif()
-
   # Examples showing how to use mathplot with Qt. Compiled only if
   # find_package found Qt5
   if(Qt5_FOUND)
@@ -638,7 +634,6 @@ if (0) # During development
   if (OpenGL_EGL_FOUND)
     add_subdirectory(pi)
   endif()
-
 
   # Screenshots used in the documentation/reference website
   if(BUILD_DOC_SCREENSHOTS)

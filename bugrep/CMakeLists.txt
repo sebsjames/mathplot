@@ -1,10 +1,9 @@
-include_directories(BEFORE ${PROJECT_SOURCE_DIR})
-
 add_executable(a a.cpp)
 target_sources(a PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES
   ${PROJECT_SOURCE_DIR}/bugrep/B.cppm
 )
+target_include_directories(a AFTER PRIVATE ${PROJECT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/maths)
 
 set(CMAP_MODULES
   ${SM_VEC_MODULES}
@@ -20,6 +19,7 @@ list(REMOVE_DUPLICATES CMAP_MODULES)
 
 add_executable(cmap cmap.cpp)
 target_sources(cmap PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR} FILES ${CMAP_MODULES})
+target_include_directories(cmap AFTER PRIVATE ${PROJECT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/maths)
 
 set(HEXGRIDBUG_MODULES
 ${MPLOT_MATHS_CORE_MODULES}
@@ -32,7 +32,7 @@ list(REMOVE_DUPLICATES HEXGRIDBUG_MODULES)
 
 add_executable(hexgridbug hexgridbug.cpp)
 target_sources(hexgridbug PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR} FILES ${HEXGRIDBUG_MODULES})
-target_include_directories(hexgridbug AFTER PRIVATE ${OPENGL_INCLUDE_DIR} ${GLFW3_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS})
+target_include_directories(hexgridbug AFTER PRIVATE ${OPENGL_INCLUDE_DIR} ${GLFW3_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS} ${PROJECT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/maths)
 target_link_libraries(hexgridbug OpenGL::GL glfw Freetype::Freetype glad mplot_fontdata)
 
 add_executable(124888_visual 124888_main.cpp)

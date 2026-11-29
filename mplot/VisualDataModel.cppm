@@ -14,7 +14,7 @@ export import sm.vvec;
 export import sm.scale;
 import sm.centroid;
 
-export import mplot.visualmodel;
+export import mplot.visualcore;
 export import mplot.colourmap;
 export import mplot.gl.version;
 

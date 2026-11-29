@@ -1,0 +1,46 @@
+module;
+
+#include <mplot/VisualOwnable.hpp>
+#include <mplot/VisualModel.hpp>
+#include <mplot/VisualDataModel.hpp>
+#include <mplot/VisualResources.hpp>
+#include <mplot/VisualTextModel.hpp>
+#include <mplot/CoordArrows.hpp>
+#include <mplot/Visual.hpp>
+
+export module mplot.visualcore;
+
+// Exported by VisualOwnable
+export import mplot.version;
+
+// Exported by VisualModel
+export import mplot.gl.version;
+export import mplot.colour;
+export import mplot.textgeometry;
+export import mplot.textfeatures;
+
+// Exported by VisualTextmodel
+export import mplot.unicode;
+export import mplot.visualface;
+
+export namespace mplot
+{
+    using mplot::visual_state;
+    using mplot::visual_options;
+    using mplot::perspective_type;
+    using mplot::direction_event;
+    using mplot::direction_data;
+    using mplot::VisualOwnable;
+
+    using mplot::VisualModel;
+
+    using mplot::VisualResources;
+
+    using mplot::VisualTextModel;
+
+    using mplot::VisualDataModel;
+
+    using mplot::CoordArrows;
+
+    using mplot::Visual;
+} // namespace mplot

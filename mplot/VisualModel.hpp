@@ -35,6 +35,7 @@
 #include <tuple>
 
 #include <mplot/VisualResources.hpp>
+#include <mplot/VisualTextModel.hpp>
 
 import sm.mathconst;
 import sm.geometry;
@@ -52,7 +53,7 @@ import sm.base64;
 import mplot.gl.version;
 import mplot.visualcommon;
 //import mplot.visualresources;
-import mplot.visualtextmodel;
+//import mplot.visualtextmodel;
 import mplot.colour;
 import mplot.gl.util;
 import mplot.tools;

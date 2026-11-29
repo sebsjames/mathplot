@@ -37,15 +37,18 @@
 
 #include <mplot/VisualDefaultShaders.hpp>
 #include <mplot/VisualResources.hpp>
+#include <mplot/VisualModel.hpp>
+#include <mplot/VisualTextModel.hpp>
+#include <mplot/CoordArrows.hpp>
 
 import mplot.version;
-import mplot.visualmodel; // make header
+//import mplot.visualmodel; // make header
 import mplot.win_t;
 import mplot.visualcommon;
-import mplot.visualtextmodel;
+//import mplot.visualtextmodel;
 import mplot.textgeometry;
 import mplot.textfeatures;
-import mplot.coordarrows;
+//import mplot.coordarrows;
 import mplot.gl.version;
 import mplot.gl.util;
 import mplot.tools;

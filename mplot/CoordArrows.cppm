@@ -16,10 +16,10 @@ export module mplot.coordarrows;
 
 import sm.vec;
 import mplot.gl.version;
-export import mplot.visualmodel;
-export import mplot.textfeatures;
+import mplot.visualcore;
+import mplot.textfeatures;
 import mplot.visualfont;
-export import mplot.colour;
+import mplot.colour;
 
 export namespace mplot
 {

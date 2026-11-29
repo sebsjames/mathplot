@@ -75,18 +75,12 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
     ${base_directory}/mplot/gl/util_mx.cppm
     ${base_directory}/mplot/colour.cppm
     ${base_directory}/mplot/win_t.cppm
-    ${base_directory}/mplot/CoordArrows.cppm
-    ${base_directory}/modules/VisualOwnable.cppm
-    ${base_directory}/mplot/Visual.cppm
     ${base_directory}/mplot/VisualGlfw.cppm
     ${base_directory}/mplot/VisualFace.cppm
     ${base_directory}/mplot/TextFeatures.cppm
     ${base_directory}/mplot/TextGeometry.cppm
-    ${base_directory}/modules/VisualResources.cppm
     ${base_directory}/mplot/VisualCommon.cppm
     ${base_directory}/mplot/VisualFont.cppm
-    ${base_directory}/mplot/VisualTextModel.cppm
-    ${base_directory}/modules/VisualModel.cppm
     ${base_directory}/mplot/NavMesh.cppm
     ${base_directory}/mplot/ColourMap.cppm
     ${base_directory}/mplot/colourmaps_cet.cppm
@@ -95,51 +89,61 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
     ${base_directory}/mplot/graphing.cppm
     ${base_directory}/mplot/graphstyles.cppm
     ${base_directory}/mplot/DatasetStyle.cppm
-    ${base_directory}/mplot/VisualDataModel.cppm
     ${base_directory}/mplot/fps/profiler.cppm
+    
+    #${base_directory}/mplot/Visual.cppm
+    #${base_directory}/mplot/CoordArrows.cppm
+    #${base_directory}/mplot/VisualDataModel.cppm
+    #${base_directory}/mplot/VisualTextModel.cppm
+    #${base_directory}/modules/VisualResources.cppm
+    #${base_directory}/modules/VisualOwnable.cppm
+    #${base_directory}/modules/VisualModel.cppm
+    #
+    # These become:
+    ${base_directory}/modules/VisualCore.cppm    
   )
   list(REMOVE_DUPLICATES MPLOT_CORE_MODULES)
 
   # (Possibly) all the VisualModel modules. Usually, you will make
   # your own list of just the ones you want to compile.
   set(MPLOT_ALL_VISUALMODEL_MODULES
-    ${base_directory}/mplot/GraphVisual.cppm
-    ${base_directory}/mplot/GridVisual.cppm
-    ${base_directory}/mplot/RodVisual.cppm
-    ${base_directory}/mplot/RhomboVisual.cppm
-    ${base_directory}/mplot/VectorVisual.cppm
-    ${base_directory}/mplot/PlaneVisual.cppm
-    ${base_directory}/mplot/SphereVisual.cppm
-    ${base_directory}/mplot/ConeVisual.cppm
-    ${base_directory}/mplot/QuiverVisual.cppm
-    ${base_directory}/mplot/NormalsVisual.cppm
-    ${base_directory}/mplot/GeodesicVisual.cppm
-    ${base_directory}/mplot/InstancedScatterVisual.cppm
-    ${base_directory}/mplot/HexGridVisual.cppm
-    ${base_directory}/mplot/CartGridVisual.cppm
-    ${base_directory}/mplot/AxesVisual.cppm
-    ${base_directory}/mplot/TxtVisual.cppm
-    ${base_directory}/mplot/ScatterVisual.cppm
-    ${base_directory}/mplot/CurvyTellyVisual.cppm
-    ${base_directory}/mplot/BoolVisual.cppm
-    ${base_directory}/mplot/RectangleVisual.cppm
-    ${base_directory}/mplot/TriangleVisual.cppm
-    ${base_directory}/mplot/VoronoiVisual.cppm
-    ${base_directory}/mplot/IcosaVisual.cppm
-    ${base_directory}/mplot/GratingVisual.cppm
-    ${base_directory}/mplot/ColourBarVisual.cppm
-    ${base_directory}/mplot/HSVWheelVisual.cppm
-    ${base_directory}/mplot/CyclicColourVisual.cppm
-    ${base_directory}/mplot/QuadsVisual.cppm
-    ${base_directory}/mplot/QuadsMeshVisual.cppm
-    ${base_directory}/mplot/PointRowsVisual.cppm
-    ${base_directory}/mplot/PointRowsMeshVisual.cppm
-    ${base_directory}/mplot/RingVisual.cppm
-    ${base_directory}/mplot/SphericalProjectionVisual.cppm
-    ${base_directory}/mplot/HealpixVisual.cppm
-    ${base_directory}/mplot/PolygonVisual.cppm
-    ${base_directory}/mplot/TriFrameVisual.cppm
-    ${base_directory}/mplot/PolarVisual.cppm
+    # ${base_directory}/mplot/GraphVisual.cppm
+    # ${base_directory}/mplot/GridVisual.cppm
+    # ${base_directory}/mplot/RodVisual.cppm
+    # ${base_directory}/mplot/RhomboVisual.cppm
+    # ${base_directory}/mplot/VectorVisual.cppm
+    # ${base_directory}/mplot/PlaneVisual.cppm
+    # ${base_directory}/mplot/SphereVisual.cppm
+    # ${base_directory}/mplot/ConeVisual.cppm
+    # ${base_directory}/mplot/QuiverVisual.cppm
+    # ${base_directory}/mplot/NormalsVisual.cppm
+    # ${base_directory}/mplot/GeodesicVisual.cppm
+    # ${base_directory}/mplot/InstancedScatterVisual.cppm
+    # ${base_directory}/mplot/HexGridVisual.cppm
+    # ${base_directory}/mplot/CartGridVisual.cppm
+    # ${base_directory}/mplot/AxesVisual.cppm
+    # ${base_directory}/mplot/TxtVisual.cppm
+    # ${base_directory}/mplot/ScatterVisual.cppm
+    # ${base_directory}/mplot/CurvyTellyVisual.cppm
+    # ${base_directory}/mplot/BoolVisual.cppm
+    # ${base_directory}/mplot/RectangleVisual.cppm
+    # ${base_directory}/mplot/TriangleVisual.cppm
+    # ${base_directory}/mplot/VoronoiVisual.cppm
+    # ${base_directory}/mplot/IcosaVisual.cppm
+    # ${base_directory}/mplot/GratingVisual.cppm
+    # ${base_directory}/mplot/ColourBarVisual.cppm
+    # ${base_directory}/mplot/HSVWheelVisual.cppm
+    # ${base_directory}/mplot/CyclicColourVisual.cppm
+    # ${base_directory}/mplot/QuadsVisual.cppm
+    # ${base_directory}/mplot/QuadsMeshVisual.cppm
+    # ${base_directory}/mplot/PointRowsVisual.cppm
+    # ${base_directory}/mplot/PointRowsMeshVisual.cppm
+    # ${base_directory}/mplot/RingVisual.cppm
+    # ${base_directory}/mplot/SphericalProjectionVisual.cppm
+    # ${base_directory}/mplot/HealpixVisual.cppm
+    # ${base_directory}/mplot/PolygonVisual.cppm
+    # ${base_directory}/mplot/TriFrameVisual.cppm
+    # ${base_directory}/mplot/PolarVisual.cppm
   )
   list(REMOVE_DUPLICATES MPLOT_ALL_VISUALMODEL_MODULES)
 

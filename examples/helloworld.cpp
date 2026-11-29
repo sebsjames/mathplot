@@ -1,5 +1,5 @@
-import mplot.visual;
-import mplot.gl.version;
+import mplot.visualcore;
+//import mplot.gl.version;
 
 int main()
 {

@@ -76,17 +76,17 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
     ${base_directory}/mplot/colour.cppm
     ${base_directory}/mplot/win_t.cppm
     ${base_directory}/mplot/CoordArrows.cppm
-    ${base_directory}/mplot/VisualOwnable.cppm
+    ${base_directory}/modules/VisualOwnable.cppm
     ${base_directory}/mplot/Visual.cppm
     ${base_directory}/mplot/VisualGlfw.cppm
     ${base_directory}/mplot/VisualFace.cppm
     ${base_directory}/mplot/TextFeatures.cppm
     ${base_directory}/mplot/TextGeometry.cppm
-    ${base_directory}/mplot/VisualResources.cppm
+    ${base_directory}/modules/VisualResources.cppm
     ${base_directory}/mplot/VisualCommon.cppm
     ${base_directory}/mplot/VisualFont.cppm
     ${base_directory}/mplot/VisualTextModel.cppm
-    ${base_directory}/mplot/VisualModel.cppm
+    ${base_directory}/modules/VisualModel.cppm
     ${base_directory}/mplot/NavMesh.cppm
     ${base_directory}/mplot/ColourMap.cppm
     ${base_directory}/mplot/colourmaps_cet.cppm

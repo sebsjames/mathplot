@@ -76,9 +76,9 @@ install(
   VisualFace.cppm
   VisualFont.cppm
   VisualGlfw.cppm
-  VisualModel.cppm
-  VisualOwnable.cppm
-  VisualResources.cppm
+  VisualModel.hpp
+  VisualOwnable.hpp
+  VisualResources.hpp
   VisualTextModel.cppm
   VoronoiVisual.cppm
   win_t.cppm

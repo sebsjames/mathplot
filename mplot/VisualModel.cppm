@@ -57,7 +57,7 @@ export import mplot.colour;
 import mplot.gl.util;
 import mplot.tools;
 
-export import :navmesh;
+export import mplot.navmesh;
 
 export namespace mplot
 {

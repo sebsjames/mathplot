@@ -23,7 +23,7 @@ module;
 #include <stdexcept>
 #include <string_view>
 
-export module mplot.visualmodel:navmesh;
+export module mplot.navmesh;
 
 import sm.vec;
 import sm.vvec;

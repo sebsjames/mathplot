@@ -24,8 +24,7 @@ import sm.vec;
 import sm.hexgrid;
 import sm.algo.hexgrid; // hexgrid algorithms, particularly the ability to reduce down to the 'next-coarser' grid
 
-import mplot.visual;
-import mplot.visualdatamodel;
+import mplot.visualcore;
 import mplot.hexgridvisual;
 
 // We make some dummy data (a sine wave) to show on our hexgrids and either colour or elevation

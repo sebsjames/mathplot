@@ -119,7 +119,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
     # ${base_directory}/mplot/NormalsVisual.cppm
     # ${base_directory}/mplot/GeodesicVisual.cppm
     # ${base_directory}/mplot/InstancedScatterVisual.cppm
-    # ${base_directory}/mplot/HexGridVisual.cppm
+    ${base_directory}/mplot/HexGridVisual.cppm
     # ${base_directory}/mplot/CartGridVisual.cppm
     # ${base_directory}/mplot/AxesVisual.cppm
     # ${base_directory}/mplot/TxtVisual.cppm

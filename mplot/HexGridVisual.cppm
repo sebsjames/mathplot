@@ -17,7 +17,7 @@ import sm.scale;
 export import mplot.gl.version;
 export import mplot.colourmap;
 import mplot.tools;
-export import mplot.visualcore;
+export import mplot.visualcore; // Brings VisualDataModel
 
 export namespace mplot
 {

@@ -27,12 +27,13 @@
 #include <utility>
 #include <cstdint>
 
-#include <mplot/VisualOwnable.hpp>
-#include <mplot/VisualResources.hpp>
+// Or better import mplot.visualcore;
+//#include <mplot/VisualOwnable.hpp>
+//#include <mplot/VisualResources.hpp>
 
+import mplot.visualcore;
 import mplot.gl.version;
 import mplot.win_t;
-
 import mplot.visualglfw;
 
 namespace mplot

@@ -1,25 +1,26 @@
 module;
 
+#include <complex>
 #include <mplot/VisualOwnable.hpp>
 #include <mplot/VisualModel.hpp>
 #include <mplot/VisualDataModel.hpp>
 #include <mplot/VisualResources.hpp>
 #include <mplot/VisualTextModel.hpp>
 #include <mplot/CoordArrows.hpp>
-#include <mplot/Visual.hpp>
+//#include <mplot/Visual.hpp>
 
 export module mplot.visualcore;
 
-// Exported by VisualOwnable
+// Originally exported by VisualOwnable
 export import mplot.version;
 
-// Exported by VisualModel
+// Originally exported by VisualModel
 export import mplot.gl.version;
 export import mplot.colour;
 export import mplot.textgeometry;
 export import mplot.textfeatures;
 
-// Exported by VisualTextmodel
+// Originally exported by VisualTextmodel
 export import mplot.unicode;
 export import mplot.visualface;
 
@@ -42,5 +43,5 @@ export namespace mplot
 
     using mplot::CoordArrows;
 
-    using mplot::Visual;
-} // namespace mplot
+//  using mplot::Visual;
+}

@@ -91,7 +91,8 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
     ${base_directory}/mplot/DatasetStyle.cppm
     ${base_directory}/mplot/fps/profiler.cppm
     
-    #${base_directory}/mplot/Visual.cppm
+    ${base_directory}/modules/Visual.cppm
+    
     #${base_directory}/mplot/CoordArrows.cppm
     #${base_directory}/mplot/VisualDataModel.cppm
     #${base_directory}/mplot/VisualTextModel.cppm

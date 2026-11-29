@@ -39,24 +39,24 @@ module;
 
 export module mplot.visualownable;
 
-export import mplot.version;
-export import mplot.visualmodel;
-export import mplot.win_t;
-export import mplot.visualcommon;
+import mplot.version;
+import mplot.visualmodel;
+import mplot.win_t;
+import mplot.visualcommon;
 import mplot.visualresources;
-export import mplot.visualtextmodel;
-export import mplot.textgeometry;
-export import mplot.textfeatures;
+import mplot.visualtextmodel;
+import mplot.textgeometry;
+import mplot.textfeatures;
 import mplot.coordarrows;
-export import mplot.gl.version;
+import mplot.gl.version;
 import mplot.gl.util;
 import mplot.tools;
 import mplot.loadpng; // Use Lode Vandevenne's PNG encoder
-export import mplot.keys;
+import mplot.keys;
 
 import sm.mathconst;
-export import sm.vec;
-export import sm.flags;
+import sm.vec;
+import sm.flags;
 import sm.quaternion;
 import sm.mat;
 

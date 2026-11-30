@@ -3,10 +3,10 @@ set(MATHPLOT_EXAMPLES_MODULES
   ${MPLOT_READCURVES_MODULES}
   ${MPLOT_ALL_VISUALMODEL_MODULES}
   ${SM_BOOTSTRAP_MODULES}
-  ${SM_RUNGEKUTTA4_MODULES}  
+  ${SM_RUNGEKUTTA4_MODULES}
   ${SM_HEXFFT_MODULES}
   ${SM_PCA_MODULES}
-  ${SM_ANNEAL_MODULES}  
+  ${SM_ANNEAL_MODULES}
 )
 list(REMOVE_DUPLICATES MATHPLOT_EXAMPLES_MODULES)
 add_library(mathplot_examples STATIC)
@@ -25,6 +25,10 @@ target_link_libraries(mathplot_examples OpenGL::GL glfw Freetype::Freetype glad 
 
 add_executable(helloworld helloworld.cpp)
 target_link_libraries(helloworld mathplot_examples)
+
+add_executable(helloworld_include helloworld_include.cpp)
+target_link_libraries(helloworld_include mathplot_examples)
+target_include_directories(helloworld_include AFTER PRIVATE ${PROJECT_SOURCE_DIR})
 
 add_executable(rod rod.cpp)
 target_link_libraries(rod mathplot_examples)
@@ -114,6 +118,10 @@ target_link_libraries(showcase mathplot_examples)
 
 add_executable(hexgrid hexgrid.cpp)
 target_link_libraries(hexgrid mathplot_examples)
+
+add_executable(hexgrid_include hexgrid_include.cpp)
+target_link_libraries(hexgrid_include mathplot_examples)
+target_include_directories(hexgrid_include AFTER PRIVATE ${PROJECT_SOURCE_DIR})
 
 add_executable(hexgrid_single hexgrid_single.cpp)
 target_link_libraries(hexgrid_single mathplot_examples)
@@ -473,7 +481,7 @@ target_sources(testce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR
   ${SM_VVEC_MODULES}
   ${SM_ALGO_MODULES}
   ${SM_QUATERNION_MODULES}
-  ${SM_GEOMETRY_POLYHEDRA_MODULES}  
+  ${SM_GEOMETRY_POLYHEDRA_MODULES}
 )
 if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
   target_include_directories(testce AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)

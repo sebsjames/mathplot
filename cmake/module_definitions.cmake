@@ -10,7 +10,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
 
   include(${maths_directory}/cmake/module_definitions.cmake)
   setup_module_variables_for_maths(${maths_directory})
-  
+
   # These are set assuming a submoduled maths.
   set(MPLOT_MATHS_CORE_MODULES
     ${SM_MATHCONST_MODULES}
@@ -21,7 +21,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
     ${SM_RANDOM_MODULES}
     ${SM_VEC_MODULES}
     ${SM_QUATERNION_MODULES}
-    ${SM_MAT_MODULES}    
+    ${SM_MAT_MODULES}
     ${SM_TRAIT_TESTS_MODULES}
     ${SM_UTIL_MODULES}
     ${SM_BASE64_MODULES}
@@ -42,7 +42,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
   # The modules required for hexgrids
   set(MPLOT_MATHS_HEXGRID_MODULES
     ${SM_HEXGRID_MODULES}
-    ${SM_ALGO_HEXGRID_MODULES}    
+    ${SM_ALGO_HEXGRID_MODULES}
   )
   list(REMOVE_DUPLICATES MPLOT_MATHS_HEXGRID_MODULES)
 
@@ -90,9 +90,9 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
     ${base_directory}/mplot/graphstyles.cppm
     ${base_directory}/mplot/DatasetStyle.cppm
     ${base_directory}/mplot/fps/profiler.cppm
-    
-    ${base_directory}/modules/Visual.cppm
-    
+
+#    ${base_directory}/modules/Visual.cppm
+
     #${base_directory}/mplot/CoordArrows.cppm
     #${base_directory}/mplot/VisualDataModel.cppm
     #${base_directory}/mplot/VisualTextModel.cppm
@@ -101,7 +101,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
     #${base_directory}/modules/VisualModel.cppm
     #
     # These become:
-    ${base_directory}/modules/VisualCore.cppm    
+    ${base_directory}/modules/VisualCore.cppm
   )
   list(REMOVE_DUPLICATES MPLOT_CORE_MODULES)
 
@@ -120,7 +120,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
     # ${base_directory}/mplot/NormalsVisual.cppm
     # ${base_directory}/mplot/GeodesicVisual.cppm
     # ${base_directory}/mplot/InstancedScatterVisual.cppm
-    ${base_directory}/mplot/HexGridVisual.cppm
+#    ${base_directory}/mplot/HexGridVisual.cppm
     # ${base_directory}/mplot/CartGridVisual.cppm
     # ${base_directory}/mplot/AxesVisual.cppm
     # ${base_directory}/mplot/TxtVisual.cppm

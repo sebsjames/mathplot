@@ -31,7 +31,17 @@
 //#include <mplot/VisualOwnable.hpp>
 //#include <mplot/VisualResources.hpp>
 
-import mplot.visualcore;
+#include <complex>
+#include <string>
+#include <mplot/VisualOwnable.hpp>
+#include <mplot/VisualModel.hpp>
+#include <mplot/VisualDataModel.hpp>
+#include <mplot/VisualResources.hpp>
+#include <mplot/VisualTextModel.hpp>
+#include <mplot/CoordArrows.hpp>
+// or
+//import mplot.visualcore;
+
 import mplot.gl.version;
 import mplot.win_t;
 import mplot.visualglfw;

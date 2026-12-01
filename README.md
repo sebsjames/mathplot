@@ -26,7 +26,7 @@ Mathplot's built in scientific primitives and colourmaps make it a better choice
 
 ## Compatibility
 
-Mathplot is compatible with **Linux** (including **Raspberry Pi**), **Mac OS** and **Windows**, *but* compiler support for C++ module code is still patchy.  On Linux or Mac, you need to use LLVM/clang version 20 or higher (Apple Clang from Xcode does not support C++ modules). GCC is currently [known not to compile the code](https://github.com/sebsjames/mathplot/issues/148). On Windows, [VisualStudio also seems to have a modules-related bug](https://github.com/sebsjames/mathplot/issues/149) as it does not compile the code either.
+Mathplot is compatible with **Linux** (including **Raspberry Pi**), **Mac OS** and **Windows**.  Supported compilers are GCC 15.3.1 or higher or LLVM/clang version 20 or higher (note that Apple Clang from Xcode does not support C++ modules). On Windows, [VisualStudio seems to have a modules-related bug](https://github.com/sebsjames/mathplot/issues/149) as it does not compile the code.
 
 You'll find all of the **library code** in the [**mplot**](https://github.com/sebsjames/mathplot/tree/main/mplot) directory and you can find **example code** [here](https://github.com/sebsjames/mathplot/tree/main/examples). There is also a **template project** [that uses mathplot](https://github.com/sebsjames/mathplot_template) to help you incorporate the library into your own work.
 
@@ -38,6 +38,9 @@ Mathplot can be **integrated with GUI frameworks** including [Qt](https://doc.qt
 
 ### Compilers that compile all the examples
 
+* gcc 15.3
+* gcc 16.1
+* gcc 16.2
 * clang-20
 * clang-21
 * clang-22
@@ -45,7 +48,6 @@ Mathplot can be **integrated with GUI frameworks** including [Qt](https://doc.qt
 
 ### Compilers that are almost there
 
-* GCC (just [Bug 124888](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=124888) to resolve)
 * VisualStudio
 
 ### Dependencies

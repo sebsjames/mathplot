@@ -13,16 +13,19 @@
 #include <string>
 #include <memory>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import sm.random;
 import sm.vec;
 import sm.mat;
 import sm.vvec;
 
 import mplot.gl.version;
-
-import mplot.visual;
 import mplot.colourmap;
-import mplot.coordarrows;
 import mplot.instancedscattervisual;
 import mplot.geodesicvisual;
 

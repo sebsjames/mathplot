@@ -3,10 +3,16 @@ module;
 #include <cstdint>
 #include <array>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+#include <mplot/VisualModel.hpp>
+#endif
+
 export module mplot.polygonvisual;
 
-import sm.vec;
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visualmodel;
+#endif
+import sm.vec;
 
 export namespace mplot
 {

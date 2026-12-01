@@ -131,7 +131,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory compile
     # ${base_directory}/mplot/BoolVisual.cppm
     # ${base_directory}/mplot/RectangleVisual.cppm
     # ${base_directory}/mplot/TriangleVisual.cppm
-    # ${base_directory}/mplot/VoronoiVisual.cppm
+    ${base_directory}/mplot/VoronoiVisual.cppm
     # ${base_directory}/mplot/IcosaVisual.cppm
     # ${base_directory}/mplot/GratingVisual.cppm
     # ${base_directory}/mplot/ColourBarVisual.cppm
@@ -144,8 +144,8 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory compile
     # ${base_directory}/mplot/RingVisual.cppm
     # ${base_directory}/mplot/SphericalProjectionVisual.cppm
     # ${base_directory}/mplot/HealpixVisual.cppm
-    # ${base_directory}/mplot/PolygonVisual.cppm
-    # ${base_directory}/mplot/TriFrameVisual.cppm
+    ${base_directory}/mplot/PolygonVisual.cppm
+    ${base_directory}/mplot/TriFrameVisual.cppm
     # ${base_directory}/mplot/PolarVisual.cppm
   )
   list(REMOVE_DUPLICATES MPLOT_ALL_VISUALMODEL_MODULES)

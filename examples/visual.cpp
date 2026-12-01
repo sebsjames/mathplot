@@ -7,10 +7,14 @@
 #include <vector>
 #include <cmath>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import sm.vec;
 import sm.hexgrid;
-
-import mplot.visual;
 import mplot.hexgridvisual;
 
 int main()

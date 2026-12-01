@@ -20,17 +20,24 @@ module;
 #include <map>
 #include <set>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualDataModel.hpp>
+#endif
+
 export module mplot.voronoivisual;
+
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualdatamodel;
+#endif
 
 import sm.vec;
 import sm.quaternion;
 import sm.geometry;
 import sm.centroid;
+import sm.jcv;
 
 import mplot.colourmap;
 import mplot.tools;
-import mplot.visualdatamodel;
-import sm.jcv;
 
 export namespace mplot
 {

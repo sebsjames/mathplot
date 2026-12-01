@@ -6,12 +6,17 @@ module;
 #include <array>
 #include <cmath>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+#include <mplot/VisualDataModel.hpp>
+#endif
+
 export module mplot.triframevisual;
 
-import sm.vec;
-
-import mplot.tools;
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visualdatamodel;
+#endif
+import sm.vec;
+import mplot.tools;
 import mplot.colourmap;
 
 export namespace mplot

@@ -93,7 +93,11 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory compile
   )
   if(${compile_core_as_modules})
     list(APPEND MPLOT_CORE_MODULES
-      ${base_directory}/mplot/VisualCore.cppm
+      ${base_directory}/mplot/VisualOwnable.cppm
+      ${base_directory}/mplot/VisualDataModel.cppm
+      ${base_directory}/mplot/VisualResources.cppm
+      ${base_directory}/mplot/VisualTextModel.cppm
+      ${base_directory}/mplot/CoordArrows.cppm
       ${base_directory}/mplot/Visual.cppm
     )
     message ("-- Compiling VisualCore.cppm and Visual.cppm, use import mplot.visual;")

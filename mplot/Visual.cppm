@@ -12,7 +12,11 @@ module;
 
 export module mplot.visual;
 
-export import mplot.visualcore;
+export import mplot.visualownable;
+export import mplot.visualdatamodel;
+export import mplot.visualresources;
+export import mplot.visualtextmodel;
+export import mplot.coordarrows;
 
 export namespace mplot
 {

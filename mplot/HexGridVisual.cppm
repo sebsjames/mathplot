@@ -9,6 +9,7 @@ module;
 
 #ifndef MPLOT_COMPILE_CORE_AS_MODULES
 # include <mplot/VisualDataModel.hpp> // need this if #include <mplot/Visual.hpp>
+# include <mplot/VisualResources.hpp>
 #endif
 
 export module mplot.hexgridvisual;
@@ -24,7 +25,8 @@ import mplot.tools;
 
 // Need this if we used import mplot.visual;
 #ifdef MPLOT_COMPILE_CORE_AS_MODULES
-export import mplot.visualcore; // Brings VisualDataModel
+export import mplot.visualdatamodel;
+import mplot.visualresources;
 #endif
 
 export namespace mplot

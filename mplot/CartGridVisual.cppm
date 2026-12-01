@@ -43,6 +43,7 @@ import sm.vec;
 
 import mplot.tools;
 export import mplot.colourmap;
+import mplot.colour;
 
 export namespace mplot
 {

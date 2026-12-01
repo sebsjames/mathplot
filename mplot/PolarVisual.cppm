@@ -25,6 +25,8 @@ import sm.mathconst;
 import sm.vec;
 import mplot.unicode;
 import mplot.graphvisual;
+import mplot.textfeatures;
+import mplot.textgeometry;
 
 export namespace mplot
 {

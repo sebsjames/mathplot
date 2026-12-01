@@ -36,6 +36,7 @@ import sm.geometry;
 import sm.centroid;
 import sm.jcv;
 
+import mplot.colour;
 import mplot.colourmap;
 import mplot.tools;
 

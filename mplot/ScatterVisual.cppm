@@ -24,6 +24,7 @@ import mplot.visualdatamodel;
 
 import sm.vec;
 import mplot.tools;
+import mplot.textfeatures;
 export import mplot.graphstyles;
 
 export namespace mplot

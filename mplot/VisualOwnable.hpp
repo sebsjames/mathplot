@@ -1,7 +1,7 @@
 /*!
  * \file
  *
- * Awesome graphics code for high performance graphing and visualisation.
+ * Code for high performance graphing and visualisation.
  *
  * This is intermediate class that sets up (multicontext aware) GL, leaving choice of window system
  * (GLFW3/Qt/wx/etc) to a derived class such as mplot::Visual or mplot::qt::viswidget.

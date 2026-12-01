@@ -1,7 +1,7 @@
 /*!
  * \file
  *
- * Awesome graphics code for high performance graphing and visualisation.
+ * Code for high performance graphing and visualisation.
  *
  * This is the main visual scene class in mathplot and derives from mplot::VisualOwnable, adding
  * window handling with GLFW3.

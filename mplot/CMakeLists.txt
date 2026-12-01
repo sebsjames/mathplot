@@ -17,6 +17,7 @@ install(
   colourmaps_cet.cppm
   colourmaps_crameri.cppm
   ConeVisual.cppm
+  CoordArrows.cppm
   CoordArrows.hpp
   CurvyTellyVisual.cppm
   CyclicColourVisual.cppm
@@ -69,6 +70,7 @@ install(
   VerticesVisual.cppm
   VisualCommon.cppm
   Visual.hpp
+  VisualDataModel.cppm
   VisualDataModel.hpp
   VisualDefaultShaders.hpp
   VisualFaceAsm.cpp
@@ -76,9 +78,13 @@ install(
   VisualFace.cppm
   VisualFont.cppm
   VisualGlfw.cppm
+  VisualModel.cppm
   VisualModel.hpp
+  VisualOwnable.cppm
   VisualOwnable.hpp
+  VisualResources.cppm
   VisualResources.hpp
+  VisualTextModel.cppm
   VisualTextModel.hpp
   VoronoiVisual.cppm
   win_t.cppm

@@ -6,9 +6,16 @@ module;
 #include <cstdint>
 #include <array>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualModel.hpp>
+#endif
+
 export module mplot.spherevisual;
 
-export import mplot.visualmodel;
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualmodel;
+#endif
+
 export import sm.vec;
 
 export namespace mplot

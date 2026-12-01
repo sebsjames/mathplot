@@ -4,9 +4,14 @@
  */
 #include <memory>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import sm.random;
 import sm.geometry;
-import mplot.visual;
 import mplot.graphvisual;
 
 int main()

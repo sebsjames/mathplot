@@ -1,7 +1,11 @@
 // Shows how to use the external quit callback.
 #include <memory>
 #include <iostream>
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
 import mplot.graphvisual;
 
 void extra_quit_stuff()

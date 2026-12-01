@@ -3,13 +3,17 @@
 #include <memory>
 #include <iostream>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import sm.mat;
 
-import mplot.visual;
 import mplot.rhombovisual;
 import mplot.vectorvisual;
 import mplot.spherevisual;
-import mplot.coordarrows;
 
 int main()
 {

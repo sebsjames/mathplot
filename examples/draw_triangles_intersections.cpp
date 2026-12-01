@@ -4,17 +4,19 @@
 #include <array>
 #include <string>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
-import mplot.visualmodel;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import mplot.spherevisual;
 import mplot.vectorvisual;
-
-using namespace mplot;
 
 //! This class creates the vertices for a single triangle. It also draws some spheres and arrows
 //! for coordinates and normal vectors, for illustration.
 template<int glver = mplot::gl::version_4_1>
-class trivis : public VisualModel<glver>
+class trivis : public mplot::VisualModel<glver>
 {
 public:
     trivis (const sm::vec<float> _offset = {0,0,0}) : mplot::VisualModel<glver>::VisualModel (_offset) {}
@@ -87,7 +89,7 @@ public:
 
 //! Like trivis, but with one extra vertex and drawing two triangles.
 template<int glver = mplot::gl::version_4_1>
-class doubletrivis : public VisualModel<glver>
+class doubletrivis : public mplot::VisualModel<glver>
 {
 public:
     doubletrivis (const sm::vec<float, 3> _offset = {0.0f}) : mplot::VisualModel<glver>::VisualModel (_offset) {}
@@ -164,7 +166,7 @@ public:
 //! This class creates the vertices for two triangles where you can see the colour difference -
 //! this has to be made with 6 vertices, four of which share two locations.
 template<int glver = mplot::gl::version_4_1>
-class twocolourtri : public VisualModel<glver>
+class twocolourtri : public mplot::VisualModel<glver>
 {
 public:
     twocolourtri (const sm::vec<float> _offset = {0,0,0}) : mplot::VisualModel<glver>::VisualModel (_offset) {}
@@ -288,7 +290,7 @@ int main()
     auto vvm = std::make_unique<mplot::VectorVisual<float, 3>>(start);
     vvm->set_parent (v.get_id());
     vvm->thevec = dirn;
-    vvm->vgoes = VectorGoes::FromOrigin;
+    vvm->vgoes = mplot::VectorGoes::FromOrigin;
     vvm->thickness = 0.02f;
     vvm->arrowhead_prop = 0.1f;
     vvm->fixed_colour = true;
@@ -300,7 +302,7 @@ int main()
     vvm = std::make_unique<mplot::VectorVisual<float, 3>>(start_bh);
     vvm->set_parent (v.get_id());
     vvm->thevec = dirn_bh;
-    vvm->vgoes = VectorGoes::FromOrigin;
+    vvm->vgoes = mplot::VectorGoes::FromOrigin;
     vvm->thickness = 0.02f;
     vvm->arrowhead_prop = 0.1f;
     vvm->fixed_colour = true;
@@ -312,7 +314,7 @@ int main()
     vvm = std::make_unique<mplot::VectorVisual<float, 3>>(start_fr2);
     vvm->set_parent (v.get_id());
     vvm->thevec = dirn_fr2;
-    vvm->vgoes = VectorGoes::FromOrigin;
+    vvm->vgoes = mplot::VectorGoes::FromOrigin;
     vvm->thickness = 0.02f;
     vvm->arrowhead_prop = 0.1f;
     vvm->fixed_colour = true;

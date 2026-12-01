@@ -1,6 +1,10 @@
 // Compute a Gaussian with a vvec
 #include <memory>
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
 import mplot.graphvisual;
 
 int main()

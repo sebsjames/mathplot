@@ -3,6 +3,12 @@
  */
 #include <memory>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import sm.mathconst;
 import sm.vec;
 import sm.vvec;
@@ -10,7 +16,6 @@ import sm.grid;
 import sm.quaternion;
 import mplot.loadpng;
 import mplot.colourmap;
-import mplot.visual;
 import mplot.curvytellyvisual;
 
 int main()

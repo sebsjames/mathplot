@@ -99,7 +99,6 @@ mplot_example_executable(rosenbrock rosenbrock.cpp)
 target_compile_definitions(rosenbrock PUBLIC FLT=float)
 mplot_example_executable(rosenbrock_asa rosenbrock_asa.cpp)
 target_compile_definitions(rosenbrock_asa PUBLIC FLT=float VISUALISE)
-mplot_example_executable(convolve_rect convolve_rect.cpp)
 mplot_example_executable(convolve convolve.cpp)
 
 # Plots a surface, counts (and shows) the frames per second
@@ -119,9 +118,12 @@ else()
   target_link_libraries(fps_with_profiler)
 endif()
 
+if(0) ## GCC won't compile CartGrid based code.
 mplot_example_executable(cartgrid cartgrid.cpp)
 # Repeated removal and re-addition of VisualModels to check memory stability
 mplot_example_executable(cartgrid_colourbar_repeat cartgrid_colourbar_repeat.cpp)
+mplot_example_executable(convolve_rect convolve_rect.cpp)
+endif()
 
 # Adaptive Simulated Annealing algo on a made up objective
 mplot_example_executable(anneal_asa anneal_asa.cpp)

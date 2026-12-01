@@ -9,12 +9,16 @@
 #include <sstream>
 #include <random>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import sm.vvec;
 import sm.bootstrap;
 import sm.random;
 import sm.histo;
-
-import mplot.visual;
 import mplot.graphvisual;
 
 // Test bootstrap computation of standard error of the mean for a distribution.

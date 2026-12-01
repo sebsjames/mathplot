@@ -2,16 +2,18 @@
 #include <string>
 #include <array>
 
-import sm.vvec;
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
-import mplot.visualmodel;
+#else
+#include <mplot/Visual.hpp>
+#endif
 
-using namespace mplot;
+import sm.vvec;
 
 //! This class creates the vertices for a single triangle. It also draws some spheres and arrows
 //! for coordinates and normal vectors, for illustration.
 template<int glver = mplot::gl::version_4_1>
-class trivis : public VisualModel<glver>
+class trivis : public mplot::VisualModel<glver>
 {
 public:
     trivis (const sm::vec<float> _offset = {0,0,0}) : mplot::VisualModel<glver>::VisualModel (_offset) {}
@@ -76,7 +78,7 @@ public:
 
 //! Like trivis, but with one extra vertex and drawing two triangles.
 template<int glver = mplot::gl::version_4_1>
-class doubletrivis : public VisualModel<glver>
+class doubletrivis : public mplot::VisualModel<glver>
 {
 public:
     doubletrivis (const sm::vec<float, 3> _offset = {0.0f}) : mplot::VisualModel<glver>::VisualModel (_offset) {}
@@ -153,7 +155,7 @@ public:
 //! This class creates the vertices for two triangles where you can see the colour difference -
 //! this has to be made with 6 vertices, four of which share two locations.
 template<int glver = mplot::gl::version_4_1>
-class twocolourtri : public VisualModel<glver>
+class twocolourtri : public mplot::VisualModel<glver>
 {
 public:
     twocolourtri (const sm::vec<float> _offset = {0,0,0}) : mplot::VisualModel<glver>::VisualModel (_offset) {}

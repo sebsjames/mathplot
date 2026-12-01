@@ -6,10 +6,15 @@
 #include <complex>
 #include <algorithm>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import sm.algo;
 import sm.vvec;
 import mplot.colourmap;
-import mplot.visual;
 import mplot.polarvisual;
 
 int main()

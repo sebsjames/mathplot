@@ -11,13 +11,19 @@ module;
 #include <utility>
 #include <stdexcept>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualDataModel.hpp>
+#endif
+
 export module mplot.polarvisual;
+
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualdatamodel;
+#endif
 
 import sm.mathconst;
 import sm.vec;
-
 import mplot.unicode;
-import mplot.visualdatamodel;
 import mplot.graphvisual;
 
 export namespace mplot

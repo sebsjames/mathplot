@@ -4,9 +4,13 @@
 #include <array>
 #include <cmath>
 
-import sm.vec;
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
-import mplot.visualmodel;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
+import sm.vec;
 
 template <int glver = mplot::gl::version_4_1>
 struct my_vm : public mplot::VisualModel<glver>

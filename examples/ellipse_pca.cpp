@@ -6,12 +6,16 @@
 #include <string>
 #include <cmath>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import sm.mathconst;
 import sm.random;
 import sm.mat;
 import sm.pca;
-
-import mplot.visual;
 import mplot.graphvisual;
 
 int main()

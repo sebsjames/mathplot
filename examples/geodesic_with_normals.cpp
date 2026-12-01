@@ -5,7 +5,12 @@
 #include <memory>
 #include <string>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import mplot.geodesicvisual;
 import mplot.normalsvisual;
 

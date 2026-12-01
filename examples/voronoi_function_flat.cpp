@@ -10,9 +10,14 @@
 #include <vector>
 #include <cmath>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import sm.random;
 import mplot.colourmap;
-import mplot.visual;
 import mplot.voronoivisual;
 
 static constexpr int n_points = 1000;

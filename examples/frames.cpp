@@ -3,10 +3,14 @@
  */
 #include <memory>
 
+// The core provides mplot::CoordArrows, the only VisualModel not called "SomethingVisual"
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
 import sm.vec;
 import sm.mat;
-import mplot.visual;
-import mplot.coordarrows; // This is the only VisualModel derived class not called SomethingVisual!
 
 int main()
 {

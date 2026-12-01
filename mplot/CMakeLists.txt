@@ -69,6 +69,7 @@ install(
   version.cppm
   VerticesVisual.cppm
   VisualCommon.cppm
+  Visual.cppm
   Visual.hpp
   VisualDataModel.cppm
   VisualDataModel.hpp

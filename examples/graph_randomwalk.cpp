@@ -2,7 +2,12 @@
 #include <memory>
 #include <cmath>
 #include <cstdint>
+
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
 import mplot.graphvisual;
 import sm.random_walk;
 

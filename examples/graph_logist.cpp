@@ -3,7 +3,11 @@
 #include <memory>
 #include <sstream>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
 import mplot.graphvisual;
 
 // Make an equation string for the legend

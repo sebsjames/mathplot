@@ -9,10 +9,11 @@
 
 import sm.vec;
 import sm.grid;
-
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
-import mplot.gl.version;
-import mplot.visualmodel;
+#else
+#include <mplot/Visual.hpp>
+#endif
 import mplot.textfeatures;
 import mplot.gridvisual;
 import mplot.colourmap;

@@ -1,11 +1,15 @@
 // Graph of some random points and a spline fit.
 #include <memory>
 #include <cstdint>
+
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
 import sm.vec;
 import sm.vvec;
-//import sm.random;
 import sm.spline;
-import mplot.visual;
 import mplot.graphvisual;
 
 int main()

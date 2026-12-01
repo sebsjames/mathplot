@@ -33,22 +33,14 @@ macro(mplot_example_executable targetname singlesourcefile)
   endif()
 endmacro()
 
-mplot_example_executable (helloworld helloworld.cpp)
-
+mplot_example_executable(helloworld helloworld.cpp)
 mplot_example_executable(rod rod.cpp)
-
 mplot_example_executable(rod_with_normals rod_with_normals.cpp)
-
 mplot_example_executable(ellipsoid ellipsoid.cpp)
-
 mplot_example_executable(geodesic geodesic.cpp)
-
 mplot_example_executable(vectorvis vectorvis.cpp)
-
 mplot_example_executable(planevis planevis.cpp)
-
 mplot_example_executable(obb_collisions obb_collisions.cpp)
-
 # Demo of sm::rungekutta4, the 4th order Runge-Kutta ODE solver
 mplot_example_executable(rungekutta rungekutta.cpp)
 
@@ -69,23 +61,18 @@ target_link_libraries(graph1 OpenGL::GL glfw Freetype::Freetype glad mplot_fontd
 
 # sm::grid visualization example
 mplot_example_executable(grid_simple grid_simple.cpp)
-
 # grid_simple, but orthographic view is the default
 mplot_example_executable(grid_ortho grid_simple.cpp)
 target_compile_definitions(grid_ortho PUBLIC ORTHOGRAPHIC=1)
-
 # similar to grid_simple but with a random value for the pixel which highlight better the different perspective
 # mplot::Grid is runtime-configured
 mplot_example_executable(grid_simple_rand grid_simple_rand.cpp)
-
 # grid_simple_rand, but orthographic view is the default
 mplot_example_executable(grid_ortho_rand grid_simple_rand.cpp)
 target_compile_definitions(grid_ortho_rand PUBLIC ORTHOGRAPHIC=1)
 
 mplot_example_executable(grid_image grid_image.cpp)
-
 mplot_example_executable(grid_border grid_border.cpp)
-
 mplot_example_executable(grid_border2 grid_border2.cpp)
 
 mplot_example_executable(grid_layout grid_layout.cpp)
@@ -101,36 +88,23 @@ if(NOT APPLE)
 endif()
 
 mplot_example_executable(showcase showcase.cpp)
-
-mplot_example_executable (hexgrid hexgrid.cpp)
-
+mplot_example_executable(hexgrid hexgrid.cpp)
 mplot_example_executable(hexgrid_single hexgrid_single.cpp)
-
 mplot_example_executable(hexgrid_draw_ellipse hexgrid_draw_ellipse.cpp)
-
 mplot_example_executable(hexgrid_transforms hexgrid_transforms.cpp)
-
 mplot_example_executable(hexgrid_boundary hexgrid_boundary.cpp)
-
 mplot_example_executable(hexgrid_fft hexgrid_fft.cpp)
-
 mplot_example_executable(model_crawler model_crawler.cpp)
-
 mplot_example_executable(voronoi_random voronoi_random.cpp)
-
 mplot_example_executable(voronoi_random_orbit voronoi_random_orbit.cpp)
 
-# Basic mplot::Visual class example
-mplot_example_executable(visual visual.cpp)
 
+mplot_example_executable(visual visual.cpp) # Basic mplot::Visual class example
 mplot_example_executable(rosenbrock rosenbrock.cpp)
 target_compile_definitions(rosenbrock PUBLIC FLT=float)
-
 mplot_example_executable(rosenbrock_asa rosenbrock_asa.cpp)
 target_compile_definitions(rosenbrock_asa PUBLIC FLT=float VISUALISE)
-
 mplot_example_executable(convolve_rect convolve_rect.cpp)
-
 mplot_example_executable(convolve convolve.cpp)
 
 # Plots a surface, counts (and shows) the frames per second
@@ -151,10 +125,8 @@ else()
 endif()
 
 mplot_example_executable(cartgrid cartgrid.cpp)
-
 # Repeated removal and re-addition of VisualModels to check memory stability
 mplot_example_executable(cartgrid_colourbar_repeat cartgrid_colourbar_repeat.cpp)
-
 # Adaptive Simulated Annealing algo on a made up objective
 mplot_example_executable(anneal_asa anneal_asa.cpp)
 target_compile_definitions(anneal_asa PUBLIC VISUALISE)
@@ -184,83 +156,49 @@ if(NOT APPLE)
 endif()
 
 mplot_example_executable(unicode_coordaxes unicode_coordaxes.cpp)
-
 mplot_example_executable(colourbar colourbar.cpp)
-
 mplot_example_executable(colourbar_interactive colourbar_interactive.cpp)
-
 mplot_example_executable(scatter_hex_mercator scatter_hex_mercator.cpp)
-
 mplot_example_executable(graph_coords graph_coords.cpp)
-
 mplot_example_executable(graph_twinax graph_twinax.cpp)
-
 mplot_example_executable(graph_spline graph_spline.cpp)
-
 mplot_example_executable(graph_incoming_data graph_incoming_data.cpp)
-
 mplot_example_executable(graph_incoming_data_rescale graph_incoming_data_rescale.cpp)
-
 mplot_example_executable(graph_line graph_line.cpp)
-
 mplot_example_executable(graph_line_xcross graph_line_xcross.cpp)
-
 mplot_example_executable(graph_histo graph_histo.cpp)
-
 mplot_example_executable(graph_distributions graph_distributions.cpp)
-
 mplot_example_executable(graph_dynamic_x2 graph_dynamic_x2.cpp)
-
 mplot_example_executable(graph_fouraxes graph_fouraxes.cpp)
-
 mplot_example_executable(graph_rightaxis graph_rightaxis.cpp)
-
 mplot_example_executable(graph_dynamic_sine graph_dynamic_sine.cpp)
-
 mplot_example_executable(graph_dynamic_sine_rescale graph_dynamic_sine_rescale.cpp)
-
 mplot_example_executable(graph_change_xaxis graph_change_xaxis.cpp)
-
 mplot_example_executable(graph_bar graph_bar.cpp)
-
 mplot_example_executable(graph_logist graph_logist.cpp)
-
-add_executable(graph_randomwalk graph_randomwalk.cpp)
+mplot_example_executable(graph_randomwalk graph_randomwalk.cpp)
 target_sources(graph_randomwalk PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES
   ${PROJECT_SOURCE_DIR}/maths/sm/random_walk.cppm
 )
-target_link_libraries(graph_randomwalk mathplot_examples)
-
 mplot_example_executable(linregr linregr.cpp)
-
 mplot_example_executable(randvec randvec.cpp)
 
 ##### End graph examples
 
 mplot_example_executable(cone cone.cpp)
-
 mplot_example_executable(healpix healpix.cpp)
-
 mplot_example_executable(ring ring.cpp)
-
 mplot_example_executable(pointrows pointrows.cpp)
-
 mplot_example_executable(pointrows_mesh pointrows.cpp)
 target_compile_definitions(pointrows_mesh PUBLIC MESH=1)
-
 mplot_example_executable(txt txt.cpp)
-
 mplot_example_executable(tri tri.cpp)
-
-add_executable(geodesic_ce geodesic_ce.cpp)
+mplot_example_executable(geodesic_ce geodesic_ce.cpp)
 target_sources(geodesic_ce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES ${PROJECT_SOURCE_DIR}/mplot/GeodesicVisualCE.cppm
 )
-target_link_libraries(geodesic_ce mathplot_examples)
-
 mplot_example_executable(quads quads.cpp)
-
 mplot_example_executable(quadsmesh quads.cpp)
 target_compile_definitions(quadsmesh PUBLIC MESH=1)
 
@@ -290,45 +228,25 @@ if(OpenMP_CXX_FOUND)
 endif()
 
 mplot_example_executable(helloversion helloversion.cpp)
-
 mplot_example_executable(myvisual myvisual.cpp)
-
 mplot_example_executable(grid_flat_dynamic grid_flat_dynamic.cpp)
-
 mplot_example_executable(colourmap_test colourmap_test.cpp)
-
 mplot_example_executable(colourmap_browser colourmap_browser.cpp)
-
 mplot_example_executable(hsvwheel hsvwheel.cpp)
-
 mplot_example_executable(cyclic_colour cyclic_colour.cpp)
-
 mplot_example_executable(colourmaps_desaturating colourmaps_desaturating.cpp)
-
 mplot_example_executable(colourmaps_other colourmaps_other.cpp)
-
 mplot_example_executable(colourmaps_crameri colourmaps_crameri.cpp)
-
 mplot_example_executable(colourmaps_cet colourmaps_cet.cpp)
-
 mplot_example_executable(colourmaps_lenthe colourmaps_lenthe.cpp)
-
 mplot_example_executable(colourmaps_matplotlib colourmaps_matplotlib.cpp)
-
 mplot_example_executable(colourmaps_mono colourmaps_mono.cpp)
-
 mplot_example_executable(colourmaps_hsv1d colourmaps_hsv1d.cpp)
-
 mplot_example_executable(logisticmap logisticmap.cpp)
-
 mplot_example_executable(quiver quiver.cpp)
-
 mplot_example_executable(rotating_models rotating_models.cpp)
-
 mplot_example_executable(scatter scatter.cpp)
-
 mplot_example_executable(scatter_ico scatter_ico.cpp)
-
 mplot_example_executable(scatter_geodesic scatter_geodesic.cpp)
 
 # Instancing also not available on Apple (which has been limited to OpenGL 4.1)
@@ -337,21 +255,13 @@ if(NOT APPLE)
 endif()
 
 mplot_example_executable(scatter_dynamic scatter_dynamic.cpp)
-
 mplot_example_executable(duochrome duochrome.cpp)
-
 mplot_example_executable(twowindows twowindows.cpp)
-
 mplot_example_executable(twowindows_mutex twowindows_mutex.cpp)
-
 mplot_example_executable(threewindows threewindows.cpp)
-
 mplot_example_executable(rod_pan rod_pan.cpp)
-
 mplot_example_executable(grating grating.cpp)
-
 mplot_example_executable(sphere sphere.cpp)
-
 mplot_example_executable(icosahedron icosahedron.cpp)
 
 add_executable(testce testce.cpp)
@@ -371,78 +281,47 @@ target_sources(testce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR
 )
 
 mplot_example_executable(geodesic_with_normals geodesic_with_normals.cpp)
-
 mplot_example_executable(draw_triangles draw_triangles.cpp)
-
 mplot_example_executable(draw_triangles_intersections draw_triangles_intersections.cpp)
-
 mplot_example_executable(voronoi_boundary voronoi_boundary.cpp)
-
 mplot_example_executable(voronoi_rectangular voronoi_rectangular.cpp)
-
 mplot_example_executable(voronoi_vectordata voronoi_vectordata.cpp)
-
 mplot_example_executable(voronoi_function voronoi_function.cpp)
-
 mplot_example_executable(voronoi_function_flat voronoi_function_flat.cpp)
-
 mplot_example_executable(voronoi_delaunay voronoi_delaunay.cpp)
-
 mplot_example_executable(voronoi_fixed voronoi_fixed.cpp)
-
 mplot_example_executable(voronoi_fixed_xz voronoi_fixed_xz.cpp)
-
 mplot_example_executable(voronoi_fixed_nearlyz voronoi_fixed_nearlyz.cpp)
-
 mplot_example_executable(rectangle rectangle.cpp)
-
 mplot_example_executable(rhombo rhombo.cpp)
-
 mplot_example_executable(rhombo_scene rhombo_scene.cpp)
-
 mplot_example_executable(rhombo_scene2 rhombo_scene2.cpp)
-
 mplot_example_executable(cube cube.cpp)
 
 # Eigen finding is not reliable on Github Mac OS runners
 if(NOT APPLE)
   if(Eigen3_FOUND)
     mplot_example_executable(cubetrans cubetrans.cpp)
-    target_include_directories (cubetrans BEFORE PRIVATE ${EIGEN3_INCLUDE_DIR})
+    target_include_directories(cubetrans BEFORE PRIVATE ${EIGEN3_INCLUDE_DIR})
   endif(Eigen3_FOUND)
 endif()
 
 mplot_example_executable(cubetrans2 cubetrans2.cpp)
-
 # Demo of sm::math's bootstrap implementation
 mplot_example_executable(bootstrap bootstrap.cpp)
-
 mplot_example_executable(vvec_convolve vvec_convolve.cpp)
-
 mplot_example_executable(vvec_gauss vvec_gauss.cpp)
-
 mplot_example_executable(vvec_rgb_gaussians vvec_rgb_gaussians.cpp)
-
 mplot_example_executable(vvec_smoothgauss vvec_smoothgauss.cpp)
-
 mplot_example_executable(quit_callback quit_callback.cpp)
-
 mplot_example_executable(izhikevich izhikevich.cpp)
-
 mplot_example_executable(bools bools.cpp)
-
 mplot_example_executable(izhikevich_alt izhikevich_alt.cpp)
-
 mplot_example_executable(curvytelly curvytelly.cpp)
-
 mplot_example_executable(curvytelly_pipe curvytelly_pipe.cpp)
-
 mplot_example_executable(curvytelly_chequered_pipe curvytelly_chequered_pipe.cpp)
-
 mplot_example_executable(lighting_test lighting_test.cpp)
-
 mplot_example_executable(lines lines.cpp)
-
 mplot_example_executable(line line.cpp)
 
 add_executable(maketicks maketicks.cpp)
@@ -458,24 +337,16 @@ target_sources(maketicks PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_
 )
 
 mplot_example_executable(coordarrows coordarrows.cpp)
-
 mplot_example_executable(frames frames.cpp)
-
 mplot_example_executable(sph_to_cart sph_to_cart.cpp)
-
 mplot_example_executable(polar polar.cpp)
-
 mplot_example_executable(zernike_radial zernike_radial.cpp)
-
 mplot_example_executable(zernike zernike.cpp)
-
 mplot_example_executable(vonmises vonmises.cpp)
-
 mplot_example_executable(trace_boundary trace_boundary.cpp)
-
 mplot_example_executable(ellipse_pca ellipse_pca.cpp)
 
-if (0) # During development
+if(0) # During development
 
   # Examples showing how to use mathplot with Qt. Compiled only if
   # find_package found Qt5
@@ -488,7 +359,7 @@ if (0) # During development
   #  add_subdirectory(wx)
   #endif()
 
-  if (OpenGL_EGL_FOUND)
+  if(OpenGL_EGL_FOUND)
     add_subdirectory(pi)
   endif()
 

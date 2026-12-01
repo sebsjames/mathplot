@@ -21,9 +21,6 @@ set(MATHPLOT_EXAMPLES_INCLUDES
   ${OPENGL_INCLUDE_DIR} ${GLFW3_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS}
 )
 target_include_directories(mathplot_examples AFTER PRIVATE ${MATHPLOT_EXAMPLES_INCLUDES})
-if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
-  target_include_directories(mathplot_examples AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
-endif()
 target_link_libraries(mathplot_examples OpenGL::GL glfw Freetype::Freetype glad mplot_fontdata)
 
 add_executable(helloworld helloworld.cpp)
@@ -61,12 +58,12 @@ target_link_libraries(rungekutta mathplot_examples)
 
 # Note that for graph1, we DON'T use the static library mathplot_examples, just as a standalone example
 add_executable(graph1 graph1.cpp)
+if(${MPLOT_COMPILE_CORE_AS_MODULES})
+  target_compile_definitions(graph1 PRIVATE MPLOT_COMPILE_CORE_AS_MODULES)
+endif()
 target_include_directories(graph1 AFTER PRIVATE
   ${OPENGL_INCLUDE_DIR} ${GLFW3_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS} ${PROJECT_SOURCE_DIR}
 )
-if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
-  target_include_directories(graph1 AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
-endif()
 target_sources(graph1 PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES
   ${MPLOT_CORE_MODULES}
@@ -103,9 +100,6 @@ add_executable(grid_border2 grid_border2.cpp)
 target_link_libraries(grid_border2 mathplot_examples)
 
 add_executable(grid_layout grid_layout.cpp)
-if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
-  target_include_directories(grid_layout AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
-endif()
 target_sources(grid_layout PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES ${MPLOT_MATHS_CORE_MODULES}
   ${SM_GRID_MODULES}
@@ -212,9 +206,6 @@ list(REMOVE_DUPLICATES ANNEAL_ASA_NOVIS_MODULES)
 target_sources(anneal_asa_novis PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES ${ANNEAL_ASA_NOVIS_MODULES}
 )
-if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
-  target_include_directories(anneal_asa_novis AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
-endif()
 
 # Adaptive Simulated Annealing algo on objective from Bohachevsky
 add_executable(anneal_boha anneal_asa.cpp)
@@ -491,9 +482,6 @@ target_sources(testce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR
   ${SM_QUATERNION_MODULES}
   ${SM_GEOMETRY_POLYHEDRA_MODULES}
 )
-if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
-  target_include_directories(testce AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
-endif()
 
 add_executable(geodesic_with_normals geodesic_with_normals.cpp)
 target_link_libraries(geodesic_with_normals mathplot_examples)
@@ -615,9 +603,6 @@ list(REMOVE_DUPLICATES MAKETICKS_MODULES)
 target_sources(maketicks PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES ${MAKETICKS_MODULES}
 )
-if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
-  target_include_directories(maketicks AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
-endif()
 
 add_executable(coordarrows coordarrows.cpp)
 target_link_libraries(coordarrows mathplot_examples)

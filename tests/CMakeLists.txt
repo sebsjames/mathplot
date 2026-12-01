@@ -15,14 +15,17 @@ set(MATHPLOT_TESTS_MODULES
 )
 list(REMOVE_DUPLICATES MATHPLOT_TESTS_MODULES)
 add_library(mathplot_tests STATIC)
+if(${MPLOT_COMPILE_CORE_AS_MODULES})
+  target_compile_definitions(mathplot_tests PRIVATE MPLOT_COMPILE_CORE_AS_MODULES)
+endif()
 target_sources(mathplot_tests PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES ${MATHPLOT_TESTS_MODULES}
 )
-set(MATHPLOT_EXAMPLES_INCLUDES
+set(MATHPLOT_TESTS_INCLUDES
   ${PROJECT_SOURCE_DIR}
   ${OPENGL_INCLUDE_DIR} ${GLFW3_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS}
 )
-target_include_directories(mathplot_tests AFTER PRIVATE ${MATHPLOT_EXAMPLES_INCLUDES})
+target_include_directories(mathplot_tests AFTER PRIVATE ${MATHPLOT_TESTS_INCLUDES})
 if (NOT HAVE_RAPIDXML)
   target_include_directories(mathplot_tests AFTER PRIVATE ${PROJECT_SOURCE_DIR}/include/rapidxml-1.13)
 endif() # else we have it in a directory included by default in the path
@@ -31,21 +34,41 @@ if(${glfw3_FOUND})
   add_executable(testbezderiv3 testbezderiv3.cpp)
   target_compile_definitions(testbezderiv3 PUBLIC FLT=double)
   target_link_libraries(testbezderiv3 mathplot_tests OpenGL::GL glfw Freetype::Freetype glad mplot_fontdata)
+  target_include_directories(testbezderiv3 AFTER PRIVATE ${PROJECT_SOURCE_DIR})
+  if(${MPLOT_COMPILE_CORE_AS_MODULES})
+    target_compile_definitions(testbezderiv3 PRIVATE MPLOT_COMPILE_CORE_AS_MODULES)
+  endif()
   add_test(testbezderiv3 testbezderiv3)
 
   add_executable(testVisCoordArrows testVisCoordArrows.cpp)
   target_link_libraries(testVisCoordArrows mathplot_tests OpenGL::GL glfw Freetype::Freetype glad mplot_fontdata)
+  target_include_directories(testVisCoordArrows AFTER PRIVATE ${PROJECT_SOURCE_DIR})
+  if(${MPLOT_COMPILE_CORE_AS_MODULES})
+    target_compile_definitions(testVisCoordArrows PRIVATE MPLOT_COMPILE_CORE_AS_MODULES)
+  endif()
 
   add_executable(testVisRemoveModel testVisRemoveModel.cpp)
   target_link_libraries(testVisRemoveModel mathplot_tests OpenGL::GL glfw Freetype::Freetype glad mplot_fontdata)
+  target_include_directories(testVisRemoveModel AFTER PRIVATE ${PROJECT_SOURCE_DIR})
+  if(${MPLOT_COMPILE_CORE_AS_MODULES})
+    target_compile_definitions(testVisRemoveModel PRIVATE MPLOT_COMPILE_CORE_AS_MODULES)
+  endif()
 
   # Test elliptical HexGrid code (visualized with mplot::Visual)
   add_executable(test_ellipseboundary test_ellipseboundary.cpp)
   target_link_libraries(test_ellipseboundary mathplot_tests OpenGL::GL glfw Freetype::Freetype glad mplot_fontdata)
+  target_include_directories(test_ellipseboundary AFTER PRIVATE ${PROJECT_SOURCE_DIR})
+  if(${MPLOT_COMPILE_CORE_AS_MODULES})
+    target_compile_definitions(test_ellipseboundary PRIVATE MPLOT_COMPILE_CORE_AS_MODULES)
+  endif()
 
   # Test circular HexGrid code
   add_executable(test_circleboundary test_circleboundary.cpp)
   target_link_libraries(test_circleboundary mathplot_tests OpenGL::GL glfw Freetype::Freetype glad mplot_fontdata)
+  target_include_directories(test_circleboundary AFTER PRIVATE ${PROJECT_SOURCE_DIR})
+  if(${MPLOT_COMPILE_CORE_AS_MODULES})
+    target_compile_definitions(test_circleboundary PRIVATE MPLOT_COMPILE_CORE_AS_MODULES)
+  endif()
 endif()
 
 # Test the colour mapping

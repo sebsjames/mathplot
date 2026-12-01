@@ -8,13 +8,17 @@
 #include <vector>
 #include <list>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import sm.vec;
 import sm.vvec;
 import sm.interval;
 import sm.bezcurve;
 import sm.bezcurvepath;
-
-import mplot.visual;
 import mplot.graphvisual;
 
 // Draw a bezcurve on the graph gv

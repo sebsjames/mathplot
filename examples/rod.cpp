@@ -4,11 +4,13 @@
 #include <iostream>
 #include <memory>
 
-import sm.vec;
-
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
-import mplot.gl.version;
-import mplot.colourmap;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
+import sm.vec;
 import mplot.rodvisual;
 
 int main()

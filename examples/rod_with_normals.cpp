@@ -9,8 +9,12 @@
 #include <stdexcept>
 #include <string>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
-import mplot.colourmap;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import mplot.rodvisual;
 import mplot.normalsvisual;
 

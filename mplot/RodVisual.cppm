@@ -4,12 +4,18 @@ module;
 #include <iostream>
 #include <array>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualModel.hpp>
+#endif
+
 export module mplot.rodvisual;
 
 import sm.mathconst;
 import sm.vec;
 import mplot.gl.version;
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 export import mplot.visualmodel;
+#endif
 
 export namespace mplot
 {

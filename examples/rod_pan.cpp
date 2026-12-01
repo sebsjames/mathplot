@@ -5,8 +5,11 @@
 #include <iostream>
 #include <stdexcept>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
-import mplot.colourmap;
+#else
+#include <mplot/Visual.hpp>
+#endif
 import mplot.rodvisual;
 
 int main()

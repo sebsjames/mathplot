@@ -112,7 +112,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory compile
   set(MPLOT_ALL_VISUALMODEL_MODULES
     ${base_directory}/mplot/GraphVisual.cppm
     ${base_directory}/mplot/GridVisual.cppm
-    # ${base_directory}/mplot/RodVisual.cppm
+    ${base_directory}/mplot/RodVisual.cppm
     # ${base_directory}/mplot/RhomboVisual.cppm
     # ${base_directory}/mplot/VectorVisual.cppm
     # ${base_directory}/mplot/PlaneVisual.cppm

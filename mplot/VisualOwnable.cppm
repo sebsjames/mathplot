@@ -4,8 +4,8 @@ module;
 
 export module mplot.visualownable;
 
-// Originally exported by VisualOwnable
 export import mplot.version;
+export import mplot.gl.version;
 
 export namespace mplot
 {

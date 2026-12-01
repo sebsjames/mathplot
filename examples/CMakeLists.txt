@@ -23,38 +23,34 @@ set(MATHPLOT_EXAMPLES_INCLUDES
 target_include_directories(mathplot_examples AFTER PRIVATE ${MATHPLOT_EXAMPLES_INCLUDES})
 target_link_libraries(mathplot_examples OpenGL::GL glfw Freetype::Freetype glad mplot_fontdata)
 
-add_executable(helloworld helloworld.cpp)
-target_link_libraries(helloworld mathplot_examples)
-target_include_directories(helloworld AFTER PRIVATE ${PROJECT_SOURCE_DIR})
+# A short macro for compiling our standard examples
+macro(mplot_example_executable targetname singlesourcefile)
+  add_executable(${targetname} ${singlesourcefile})
+  target_include_directories(${targetname} AFTER PRIVATE ${PROJECT_SOURCE_DIR})
+  target_link_libraries(${targetname} mathplot_examples)
+  if(${MPLOT_COMPILE_CORE_AS_MODULES})
+    target_compile_definitions(${targetname} PRIVATE MPLOT_COMPILE_CORE_AS_MODULES)
+  endif()
+endmacro()
 
-#add_executable(helloworld_include helloworld_include.cpp)
-#target_link_libraries(helloworld_include mathplot_examples)
-#target_include_directories(helloworld_include AFTER PRIVATE ${PROJECT_SOURCE_DIR})
+mplot_example_executable (helloworld helloworld.cpp)
 
-add_executable(rod rod.cpp)
-target_link_libraries(rod mathplot_examples)
+mplot_example_executable(rod rod.cpp)
 
-add_executable(rod_with_normals rod_with_normals.cpp)
-target_link_libraries(rod_with_normals mathplot_examples)
+mplot_example_executable(rod_with_normals rod_with_normals.cpp)
 
-add_executable(ellipsoid ellipsoid.cpp)
-target_link_libraries(ellipsoid mathplot_examples)
+mplot_example_executable(ellipsoid ellipsoid.cpp)
 
-add_executable(geodesic geodesic.cpp)
-target_link_libraries(geodesic mathplot_examples)
+mplot_example_executable(geodesic geodesic.cpp)
 
-add_executable(vectorvis vectorvis.cpp)
-target_link_libraries(vectorvis mathplot_examples)
+mplot_example_executable(vectorvis vectorvis.cpp)
 
-add_executable(planevis planevis.cpp)
-target_link_libraries(planevis mathplot_examples)
+mplot_example_executable(planevis planevis.cpp)
 
-add_executable(obb_collisions obb_collisions.cpp)
-target_link_libraries(obb_collisions mathplot_examples)
+mplot_example_executable(obb_collisions obb_collisions.cpp)
 
 # Demo of sm::rungekutta4, the 4th order Runge-Kutta ODE solver
-add_executable(rungekutta rungekutta.cpp)
-target_link_libraries(rungekutta mathplot_examples)
+mplot_example_executable(rungekutta rungekutta.cpp)
 
 # Note that for graph1, we DON'T use the static library mathplot_examples, just as a standalone example
 add_executable(graph1 graph1.cpp)
@@ -72,34 +68,27 @@ target_sources(graph1 PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR
 target_link_libraries(graph1 OpenGL::GL glfw Freetype::Freetype glad mplot_fontdata)
 
 # sm::grid visualization example
-add_executable(grid_simple grid_simple.cpp)
-target_link_libraries(grid_simple mathplot_examples)
+mplot_example_executable(grid_simple grid_simple.cpp)
 
 # grid_simple, but orthographic view is the default
-add_executable(grid_ortho grid_simple.cpp)
+mplot_example_executable(grid_ortho grid_simple.cpp)
 target_compile_definitions(grid_ortho PUBLIC ORTHOGRAPHIC=1)
-target_link_libraries(grid_ortho mathplot_examples)
 
 # similar to grid_simple but with a random value for the pixel which highlight better the different perspective
 # mplot::Grid is runtime-configured
-add_executable(grid_simple_rand grid_simple_rand.cpp)
-target_link_libraries(grid_simple_rand mathplot_examples)
+mplot_example_executable(grid_simple_rand grid_simple_rand.cpp)
 
 # grid_simple_rand, but orthographic view is the default
-add_executable(grid_ortho_rand grid_simple_rand.cpp)
+mplot_example_executable(grid_ortho_rand grid_simple_rand.cpp)
 target_compile_definitions(grid_ortho_rand PUBLIC ORTHOGRAPHIC=1)
-target_link_libraries(grid_ortho_rand mathplot_examples)
 
-add_executable(grid_image grid_image.cpp)
-target_link_libraries(grid_image mathplot_examples)
+mplot_example_executable(grid_image grid_image.cpp)
 
-add_executable(grid_border grid_border.cpp)
-target_link_libraries(grid_border mathplot_examples)
+mplot_example_executable(grid_border grid_border.cpp)
 
-add_executable(grid_border2 grid_border2.cpp)
-target_link_libraries(grid_border2 mathplot_examples)
+mplot_example_executable(grid_border2 grid_border2.cpp)
 
-add_executable(grid_layout grid_layout.cpp)
+mplot_example_executable(grid_layout grid_layout.cpp)
 target_sources(grid_layout PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES ${MPLOT_MATHS_CORE_MODULES}
   ${SM_GRID_MODULES}
@@ -107,94 +96,68 @@ target_sources(grid_layout PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURC
 
 if(NOT APPLE)
   # Instancing also not available on Apple (limited to OpenGL 4.1)
-  add_executable(breadcrumbs breadcrumbs.cpp)
+  mplot_example_executable(breadcrumbs breadcrumbs.cpp)
   target_link_libraries(breadcrumbs mathplot_examples)
 endif()
 
-add_executable(showcase showcase.cpp)
-target_link_libraries(showcase mathplot_examples)
+mplot_example_executable(showcase showcase.cpp)
 
-add_executable(hexgrid hexgrid.cpp)
-target_link_libraries(hexgrid mathplot_examples)
-if(${MPLOT_COMPILE_CORE_AS_MODULES})
-  target_compile_definitions(hexgrid PRIVATE MPLOT_COMPILE_CORE_AS_MODULES)
-endif()
-target_include_directories(hexgrid AFTER PRIVATE ${PROJECT_SOURCE_DIR})
+mplot_example_executable (hexgrid hexgrid.cpp)
 
-#add_executable(hexgrid_include hexgrid_include.cpp)
-#target_link_libraries(hexgrid_include mathplot_examples)
-#target_include_directories(hexgrid_include AFTER PRIVATE ${PROJECT_SOURCE_DIR})
+mplot_example_executable(hexgrid_single hexgrid_single.cpp)
 
-add_executable(hexgrid_single hexgrid_single.cpp)
-target_link_libraries(hexgrid_single mathplot_examples)
+mplot_example_executable(hexgrid_draw_ellipse hexgrid_draw_ellipse.cpp)
 
-add_executable(hexgrid_draw_ellipse hexgrid_draw_ellipse.cpp)
-target_link_libraries(hexgrid_draw_ellipse mathplot_examples)
+mplot_example_executable(hexgrid_transforms hexgrid_transforms.cpp)
 
-add_executable(hexgrid_transforms hexgrid_transforms.cpp)
-target_link_libraries(hexgrid_transforms mathplot_examples)
+mplot_example_executable(hexgrid_boundary hexgrid_boundary.cpp)
 
-add_executable(hexgrid_boundary hexgrid_boundary.cpp)
-target_link_libraries(hexgrid_boundary mathplot_examples)
+mplot_example_executable(hexgrid_fft hexgrid_fft.cpp)
 
-add_executable(hexgrid_fft hexgrid_fft.cpp)
-target_link_libraries(hexgrid_fft mathplot_examples)
+mplot_example_executable(model_crawler model_crawler.cpp)
 
-add_executable(model_crawler model_crawler.cpp)
-target_link_libraries(model_crawler mathplot_examples)
+mplot_example_executable(voronoi_random voronoi_random.cpp)
 
-add_executable(voronoi_random voronoi_random.cpp)
-target_link_libraries(voronoi_random mathplot_examples)
-
-add_executable(voronoi_random_orbit voronoi_random_orbit.cpp)
-target_link_libraries(voronoi_random_orbit mathplot_examples)
+mplot_example_executable(voronoi_random_orbit voronoi_random_orbit.cpp)
 
 # Basic mplot::Visual class example
-add_executable(visual visual.cpp)
-target_link_libraries(visual mathplot_examples)
+mplot_example_executable(visual visual.cpp)
 
-add_executable(rosenbrock rosenbrock.cpp)
+mplot_example_executable(rosenbrock rosenbrock.cpp)
 target_compile_definitions(rosenbrock PUBLIC FLT=float)
-target_link_libraries(rosenbrock mathplot_examples)
 
-add_executable(rosenbrock_asa rosenbrock_asa.cpp)
+mplot_example_executable(rosenbrock_asa rosenbrock_asa.cpp)
 target_compile_definitions(rosenbrock_asa PUBLIC FLT=float VISUALISE)
-target_link_libraries(rosenbrock_asa mathplot_examples)
 
-add_executable(convolve_rect convolve_rect.cpp)
-target_link_libraries(convolve_rect mathplot_examples)
+mplot_example_executable(convolve_rect convolve_rect.cpp)
 
-add_executable(convolve convolve.cpp)
-target_link_libraries(convolve mathplot_examples)
+mplot_example_executable(convolve convolve.cpp)
 
 # Plots a surface, counts (and shows) the frames per second
-add_executable(fps fps.cpp)
+mplot_example_executable(fps fps.cpp)
 if(OpenMP_CXX_FOUND)
   target_compile_options(fps PRIVATE "${OpenMP_CXX_FLAGS}")
-  target_link_libraries(fps OpenMP::OpenMP_CXX mathplot_examples)
+  target_link_libraries(fps OpenMP::OpenMP_CXX)
 else()
-  target_link_libraries(fps mathplot_examples)
+  target_link_libraries(fps)
 endif()
 
-add_executable(fps_with_profiler fps_with_profiler.cpp)
+mplot_example_executable(fps_with_profiler fps_with_profiler.cpp)
 if(OpenMP_CXX_FOUND)
   target_compile_options(fps_with_profiler PRIVATE "${OpenMP_CXX_FLAGS}")
-  target_link_libraries(fps_with_profiler OpenMP::OpenMP_CXX mathplot_examples)
+  target_link_libraries(fps_with_profiler OpenMP::OpenMP_CXX)
 else()
-  target_link_libraries(fps_with_profiler mathplot_examples)
+  target_link_libraries(fps_with_profiler)
 endif()
 
-add_executable(cartgrid cartgrid.cpp)
-target_link_libraries(cartgrid mathplot_examples)
+mplot_example_executable(cartgrid cartgrid.cpp)
 
 # Repeated removal and re-addition of VisualModels to check memory stability
-add_executable(cartgrid_colourbar_repeat cartgrid_colourbar_repeat.cpp)
-target_link_libraries(cartgrid_colourbar_repeat mathplot_examples)
+mplot_example_executable(cartgrid_colourbar_repeat cartgrid_colourbar_repeat.cpp)
 
 # Adaptive Simulated Annealing algo on a made up objective
-add_executable(anneal_asa anneal_asa.cpp)
+mplot_example_executable(anneal_asa anneal_asa.cpp)
 target_compile_definitions(anneal_asa PUBLIC VISUALISE)
-target_link_libraries(anneal_asa mathplot_examples)
 
 add_executable(anneal_asa_novis anneal_asa.cpp)
 set(ANNEAL_ASA_NOVIS_MODULES
@@ -208,83 +171,59 @@ target_sources(anneal_asa_novis PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_
 )
 
 # Adaptive Simulated Annealing algo on objective from Bohachevsky
-add_executable(anneal_boha anneal_asa.cpp)
+mplot_example_executable(anneal_boha anneal_asa.cpp)
 target_compile_definitions(anneal_boha PUBLIC USE_BOHACHEVSKY_FUNCTION VISUALISE)
-target_link_libraries(anneal_boha mathplot_examples)
 
 # Like HexGrid::resampleImage, this one uses an omp call that only works on Mac with
 # libomp, so avoid compiling this example on a Mac.
 if(NOT APPLE)
-  add_executable(grid_resampled_image grid_resampled_image.cpp)
+  mplot_example_executable(grid_resampled_image grid_resampled_image.cpp)
   if(OpenMP_CXX_FOUND)
-    target_link_libraries(grid_resampled_image OpenMP::OpenMP_CXX mathplot_examples)
-  else()
-    target_link_libraries(grid_resampled_image mathplot_examples)
+    target_link_libraries(grid_resampled_image OpenMP::OpenMP_CXX)
   endif()
 endif()
 
-add_executable(unicode_coordaxes unicode_coordaxes.cpp)
-target_link_libraries(unicode_coordaxes mathplot_examples)
+mplot_example_executable(unicode_coordaxes unicode_coordaxes.cpp)
 
-add_executable(colourbar colourbar.cpp)
-target_link_libraries(colourbar mathplot_examples)
+mplot_example_executable(colourbar colourbar.cpp)
 
-add_executable(colourbar_interactive colourbar_interactive.cpp)
-target_link_libraries(colourbar_interactive mathplot_examples)
+mplot_example_executable(colourbar_interactive colourbar_interactive.cpp)
 
-add_executable(scatter_hex_mercator scatter_hex_mercator.cpp)
-target_link_libraries(scatter_hex_mercator mathplot_examples)
+mplot_example_executable(scatter_hex_mercator scatter_hex_mercator.cpp)
 
-add_executable(graph_coords graph_coords.cpp)
-target_link_libraries(graph_coords mathplot_examples)
+mplot_example_executable(graph_coords graph_coords.cpp)
 
-add_executable(graph_twinax graph_twinax.cpp)
-target_link_libraries(graph_twinax mathplot_examples)
+mplot_example_executable(graph_twinax graph_twinax.cpp)
 
-add_executable(graph_spline graph_spline.cpp)
-target_link_libraries(graph_spline mathplot_examples)
+mplot_example_executable(graph_spline graph_spline.cpp)
 
-add_executable(graph_incoming_data graph_incoming_data.cpp)
-target_link_libraries(graph_incoming_data mathplot_examples)
+mplot_example_executable(graph_incoming_data graph_incoming_data.cpp)
 
-add_executable(graph_incoming_data_rescale graph_incoming_data_rescale.cpp)
-target_link_libraries(graph_incoming_data_rescale mathplot_examples)
+mplot_example_executable(graph_incoming_data_rescale graph_incoming_data_rescale.cpp)
 
-add_executable(graph_line graph_line.cpp)
-target_link_libraries(graph_line mathplot_examples)
+mplot_example_executable(graph_line graph_line.cpp)
 
-add_executable(graph_line_xcross graph_line_xcross.cpp)
-target_link_libraries(graph_line_xcross mathplot_examples)
+mplot_example_executable(graph_line_xcross graph_line_xcross.cpp)
 
-add_executable(graph_histo graph_histo.cpp)
-target_link_libraries(graph_histo mathplot_examples)
+mplot_example_executable(graph_histo graph_histo.cpp)
 
-add_executable(graph_distributions graph_distributions.cpp)
-target_link_libraries(graph_distributions mathplot_examples)
+mplot_example_executable(graph_distributions graph_distributions.cpp)
 
-add_executable(graph_dynamic_x2 graph_dynamic_x2.cpp)
-target_link_libraries(graph_dynamic_x2 mathplot_examples)
+mplot_example_executable(graph_dynamic_x2 graph_dynamic_x2.cpp)
 
-add_executable(graph_fouraxes graph_fouraxes.cpp)
-target_link_libraries(graph_fouraxes mathplot_examples)
+mplot_example_executable(graph_fouraxes graph_fouraxes.cpp)
 
-add_executable(graph_rightaxis graph_rightaxis.cpp)
-target_link_libraries(graph_rightaxis mathplot_examples)
+mplot_example_executable(graph_rightaxis graph_rightaxis.cpp)
 
-add_executable(graph_dynamic_sine graph_dynamic_sine.cpp)
-target_link_libraries(graph_dynamic_sine mathplot_examples)
+mplot_example_executable(graph_dynamic_sine graph_dynamic_sine.cpp)
 
-add_executable(graph_dynamic_sine_rescale graph_dynamic_sine_rescale.cpp)
-target_link_libraries(graph_dynamic_sine_rescale mathplot_examples)
+mplot_example_executable(graph_dynamic_sine_rescale graph_dynamic_sine_rescale.cpp)
 
-add_executable(graph_change_xaxis graph_change_xaxis.cpp)
-target_link_libraries(graph_change_xaxis mathplot_examples)
+mplot_example_executable(graph_change_xaxis graph_change_xaxis.cpp)
 
-add_executable(graph_bar graph_bar.cpp)
-target_link_libraries(graph_bar mathplot_examples)
+mplot_example_executable(graph_bar graph_bar.cpp)
 
-add_executable(graph_logist graph_logist.cpp)
-target_link_libraries(graph_logist mathplot_examples)
+mplot_example_executable(graph_logist graph_logist.cpp)
 
 add_executable(graph_randomwalk graph_randomwalk.cpp)
 target_sources(graph_randomwalk PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
@@ -293,35 +232,26 @@ target_sources(graph_randomwalk PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_
 )
 target_link_libraries(graph_randomwalk mathplot_examples)
 
-add_executable(linregr linregr.cpp)
-target_link_libraries(linregr mathplot_examples)
+mplot_example_executable(linregr linregr.cpp)
 
-add_executable(randvec randvec.cpp)
-target_link_libraries(randvec mathplot_examples)
+mplot_example_executable(randvec randvec.cpp)
 
 ##### End graph examples
 
-add_executable(cone cone.cpp)
-target_link_libraries(cone mathplot_examples)
+mplot_example_executable(cone cone.cpp)
 
-add_executable(healpix healpix.cpp)
-target_link_libraries(healpix mathplot_examples)
+mplot_example_executable(healpix healpix.cpp)
 
-add_executable(ring ring.cpp)
-target_link_libraries(ring mathplot_examples)
+mplot_example_executable(ring ring.cpp)
 
-add_executable(pointrows pointrows.cpp)
-target_link_libraries(pointrows mathplot_examples)
+mplot_example_executable(pointrows pointrows.cpp)
 
-add_executable(pointrows_mesh pointrows.cpp)
+mplot_example_executable(pointrows_mesh pointrows.cpp)
 target_compile_definitions(pointrows_mesh PUBLIC MESH=1)
-target_link_libraries(pointrows_mesh mathplot_examples)
 
-add_executable(txt txt.cpp)
-target_link_libraries(txt mathplot_examples)
+mplot_example_executable(txt txt.cpp)
 
-add_executable(tri tri.cpp)
-target_link_libraries(tri mathplot_examples)
+mplot_example_executable(tri tri.cpp)
 
 add_executable(geodesic_ce geodesic_ce.cpp)
 target_sources(geodesic_ce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
@@ -329,143 +259,100 @@ target_sources(geodesic_ce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURC
 )
 target_link_libraries(geodesic_ce mathplot_examples)
 
-add_executable(quads quads.cpp)
-target_link_libraries(quads mathplot_examples)
+mplot_example_executable(quads quads.cpp)
 
-add_executable(quadsmesh quads.cpp)
+mplot_example_executable(quadsmesh quads.cpp)
 target_compile_definitions(quadsmesh PUBLIC MESH=1)
-target_link_libraries(quadsmesh mathplot_examples)
 
-add_executable(hexgrid_image hexgrid_image.cpp)
+mplot_example_executable(hexgrid_image hexgrid_image.cpp)
 if(OpenMP_CXX_FOUND)
-  target_link_libraries(hexgrid_image OpenMP::OpenMP_CXX mathplot_examples)
-else()
-  target_link_libraries(hexgrid_image mathplot_examples)
+  target_link_libraries(hexgrid_image OpenMP::OpenMP_CXX)
 endif()
 
-add_executable(hexgrid_image_fft hexgrid_image_fft.cpp)
+mplot_example_executable(hexgrid_image_fft hexgrid_image_fft.cpp)
 if(OpenMP_CXX_FOUND)
-  target_link_libraries(hexgrid_image_fft OpenMP::OpenMP_CXX mathplot_examples)
-else()
-  target_link_libraries(hexgrid_image_fft mathplot_examples)
+  target_link_libraries(hexgrid_image_fft OpenMP::OpenMP_CXX)
 endif()
 
-add_executable(hexgrid_image_mask hexgrid_image_mask.cpp)
+mplot_example_executable(hexgrid_image_mask hexgrid_image_mask.cpp)
 if(OpenMP_CXX_FOUND)
-  target_link_libraries(hexgrid_image_mask OpenMP::OpenMP_CXX mathplot_examples)
-else()
-  target_link_libraries(hexgrid_image_mask mathplot_examples)
+  target_link_libraries(hexgrid_image_mask OpenMP::OpenMP_CXX)
 endif()
 
-add_executable(hexgrid_image_rect hexgrid_image_rect.cpp)
+mplot_example_executable(hexgrid_image_rect hexgrid_image_rect.cpp)
 if(OpenMP_CXX_FOUND)
-  target_link_libraries(hexgrid_image_rect OpenMP::OpenMP_CXX mathplot_examples)
-else()
-  target_link_libraries(hexgrid_image_rect mathplot_examples)
+  target_link_libraries(hexgrid_image_rect OpenMP::OpenMP_CXX)
 endif()
 
-add_executable(hexgrid_image_onsphere hexgrid_image_onsphere.cpp)
+mplot_example_executable(hexgrid_image_onsphere hexgrid_image_onsphere.cpp)
 if(OpenMP_CXX_FOUND)
-  target_link_libraries(hexgrid_image_onsphere OpenMP::OpenMP_CXX mathplot_examples)
-else()
-  target_link_libraries(hexgrid_image_onsphere mathplot_examples)
+  target_link_libraries(hexgrid_image_onsphere OpenMP::OpenMP_CXX)
 endif()
 
-add_executable(helloversion helloversion.cpp)
-target_link_libraries(helloversion mathplot_examples)
+mplot_example_executable(helloversion helloversion.cpp)
 
-add_executable(myvisual myvisual.cpp)
-target_link_libraries(myvisual mathplot_examples)
+mplot_example_executable(myvisual myvisual.cpp)
 
-add_executable(grid_flat_dynamic grid_flat_dynamic.cpp)
-target_link_libraries(grid_flat_dynamic mathplot_examples)
+mplot_example_executable(grid_flat_dynamic grid_flat_dynamic.cpp)
 
-add_executable(colourmap_test colourmap_test.cpp)
-target_link_libraries(colourmap_test mathplot_examples)
+mplot_example_executable(colourmap_test colourmap_test.cpp)
 
-add_executable(colourmap_browser colourmap_browser.cpp)
-target_link_libraries(colourmap_browser mathplot_examples)
+mplot_example_executable(colourmap_browser colourmap_browser.cpp)
 
-add_executable(hsvwheel hsvwheel.cpp)
-target_link_libraries(hsvwheel mathplot_examples)
+mplot_example_executable(hsvwheel hsvwheel.cpp)
 
-add_executable(cyclic_colour cyclic_colour.cpp)
-target_link_libraries(cyclic_colour mathplot_examples)
+mplot_example_executable(cyclic_colour cyclic_colour.cpp)
 
-add_executable(colourmaps_desaturating colourmaps_desaturating.cpp)
-target_link_libraries(colourmaps_desaturating mathplot_examples)
+mplot_example_executable(colourmaps_desaturating colourmaps_desaturating.cpp)
 
-add_executable(colourmaps_other colourmaps_other.cpp)
-target_link_libraries(colourmaps_other mathplot_examples)
+mplot_example_executable(colourmaps_other colourmaps_other.cpp)
 
-add_executable(colourmaps_crameri colourmaps_crameri.cpp)
-target_link_libraries(colourmaps_crameri mathplot_examples)
+mplot_example_executable(colourmaps_crameri colourmaps_crameri.cpp)
 
-add_executable(colourmaps_cet colourmaps_cet.cpp)
-target_link_libraries(colourmaps_cet mathplot_examples)
+mplot_example_executable(colourmaps_cet colourmaps_cet.cpp)
 
-add_executable(colourmaps_lenthe colourmaps_lenthe.cpp)
-target_link_libraries(colourmaps_lenthe mathplot_examples)
+mplot_example_executable(colourmaps_lenthe colourmaps_lenthe.cpp)
 
-add_executable(colourmaps_matplotlib colourmaps_matplotlib.cpp)
-target_link_libraries(colourmaps_matplotlib mathplot_examples)
+mplot_example_executable(colourmaps_matplotlib colourmaps_matplotlib.cpp)
 
-add_executable(colourmaps_mono colourmaps_mono.cpp)
-target_link_libraries(colourmaps_mono mathplot_examples)
+mplot_example_executable(colourmaps_mono colourmaps_mono.cpp)
 
-add_executable(colourmaps_hsv1d colourmaps_hsv1d.cpp)
-target_link_libraries(colourmaps_hsv1d mathplot_examples)
+mplot_example_executable(colourmaps_hsv1d colourmaps_hsv1d.cpp)
 
-add_executable(logisticmap logisticmap.cpp)
-target_link_libraries(logisticmap mathplot_examples)
+mplot_example_executable(logisticmap logisticmap.cpp)
 
-add_executable(quiver quiver.cpp)
-target_link_libraries(quiver mathplot_examples)
+mplot_example_executable(quiver quiver.cpp)
 
-add_executable(rotating_models rotating_models.cpp)
-target_link_libraries(rotating_models mathplot_examples)
+mplot_example_executable(rotating_models rotating_models.cpp)
 
-add_executable(scatter scatter.cpp)
-target_link_libraries(scatter mathplot_examples)
+mplot_example_executable(scatter scatter.cpp)
 
-add_executable(scatter_ico scatter_ico.cpp)
-target_link_libraries(scatter_ico mathplot_examples)
+mplot_example_executable(scatter_ico scatter_ico.cpp)
 
-add_executable(scatter_geodesic scatter_geodesic.cpp)
-target_link_libraries(scatter_geodesic mathplot_examples)
+mplot_example_executable(scatter_geodesic scatter_geodesic.cpp)
 
-# Instancing also not available on Apple (limited to OpenGL 4.1)
+# Instancing also not available on Apple (which has been limited to OpenGL 4.1)
 if(NOT APPLE)
-  add_executable(scatter_instanced scatter_instanced.cpp)
-  target_link_libraries(scatter_instanced mathplot_examples)
+  mplot_example_executable(scatter_instanced scatter_instanced.cpp)
 endif()
 
-add_executable(scatter_dynamic scatter_dynamic.cpp)
-target_link_libraries(scatter_dynamic mathplot_examples)
+mplot_example_executable(scatter_dynamic scatter_dynamic.cpp)
 
-add_executable(duochrome duochrome.cpp)
-target_link_libraries(duochrome mathplot_examples)
+mplot_example_executable(duochrome duochrome.cpp)
 
-add_executable(twowindows twowindows.cpp)
-target_link_libraries(twowindows mathplot_examples)
+mplot_example_executable(twowindows twowindows.cpp)
 
-add_executable(twowindows_mutex twowindows_mutex.cpp)
-target_link_libraries(twowindows_mutex mathplot_examples)
+mplot_example_executable(twowindows_mutex twowindows_mutex.cpp)
 
-add_executable(threewindows threewindows.cpp)
-target_link_libraries(threewindows mathplot_examples)
+mplot_example_executable(threewindows threewindows.cpp)
 
-add_executable(rod_pan rod_pan.cpp)
-target_link_libraries(rod_pan mathplot_examples)
+mplot_example_executable(rod_pan rod_pan.cpp)
 
-add_executable(grating grating.cpp)
-target_link_libraries(grating mathplot_examples)
+mplot_example_executable(grating grating.cpp)
 
-add_executable(sphere sphere.cpp)
-target_link_libraries(sphere mathplot_examples)
+mplot_example_executable(sphere sphere.cpp)
 
-add_executable(icosahedron icosahedron.cpp)
-target_link_libraries(icosahedron mathplot_examples)
+mplot_example_executable(icosahedron icosahedron.cpp)
 
 add_executable(testce testce.cpp)
 target_sources(testce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
@@ -483,114 +370,80 @@ target_sources(testce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR
   ${SM_GEOMETRY_POLYHEDRA_MODULES}
 )
 
-add_executable(geodesic_with_normals geodesic_with_normals.cpp)
-target_link_libraries(geodesic_with_normals mathplot_examples)
+mplot_example_executable(geodesic_with_normals geodesic_with_normals.cpp)
 
-add_executable(draw_triangles draw_triangles.cpp)
-target_link_libraries(draw_triangles mathplot_examples)
+mplot_example_executable(draw_triangles draw_triangles.cpp)
 
-add_executable(draw_triangles_intersections draw_triangles_intersections.cpp)
-target_link_libraries(draw_triangles_intersections mathplot_examples)
+mplot_example_executable(draw_triangles_intersections draw_triangles_intersections.cpp)
 
-add_executable(voronoi_boundary voronoi_boundary.cpp)
-target_link_libraries(voronoi_boundary mathplot_examples)
+mplot_example_executable(voronoi_boundary voronoi_boundary.cpp)
 
-add_executable(voronoi_rectangular voronoi_rectangular.cpp)
-target_link_libraries(voronoi_rectangular mathplot_examples)
+mplot_example_executable(voronoi_rectangular voronoi_rectangular.cpp)
 
-add_executable(voronoi_vectordata voronoi_vectordata.cpp)
-target_link_libraries(voronoi_vectordata mathplot_examples)
+mplot_example_executable(voronoi_vectordata voronoi_vectordata.cpp)
 
-add_executable(voronoi_function voronoi_function.cpp)
-target_link_libraries(voronoi_function mathplot_examples)
+mplot_example_executable(voronoi_function voronoi_function.cpp)
 
-add_executable(voronoi_function_flat voronoi_function_flat.cpp)
-target_link_libraries(voronoi_function_flat mathplot_examples)
+mplot_example_executable(voronoi_function_flat voronoi_function_flat.cpp)
 
-add_executable(voronoi_delaunay voronoi_delaunay.cpp)
-target_link_libraries(voronoi_delaunay mathplot_examples)
+mplot_example_executable(voronoi_delaunay voronoi_delaunay.cpp)
 
-add_executable(voronoi_fixed voronoi_fixed.cpp)
-target_link_libraries(voronoi_fixed mathplot_examples)
+mplot_example_executable(voronoi_fixed voronoi_fixed.cpp)
 
-add_executable(voronoi_fixed_xz voronoi_fixed_xz.cpp)
-target_link_libraries(voronoi_fixed_xz mathplot_examples)
+mplot_example_executable(voronoi_fixed_xz voronoi_fixed_xz.cpp)
 
-add_executable(voronoi_fixed_nearlyz voronoi_fixed_nearlyz.cpp)
-target_link_libraries(voronoi_fixed_nearlyz mathplot_examples)
+mplot_example_executable(voronoi_fixed_nearlyz voronoi_fixed_nearlyz.cpp)
 
-add_executable(rectangle rectangle.cpp)
-target_link_libraries(rectangle mathplot_examples)
+mplot_example_executable(rectangle rectangle.cpp)
 
-add_executable(rhombo rhombo.cpp)
-target_link_libraries(rhombo mathplot_examples)
+mplot_example_executable(rhombo rhombo.cpp)
 
-add_executable(rhombo_scene rhombo_scene.cpp)
-target_link_libraries(rhombo_scene mathplot_examples)
+mplot_example_executable(rhombo_scene rhombo_scene.cpp)
 
-add_executable(rhombo_scene2 rhombo_scene2.cpp)
-target_link_libraries(rhombo_scene2 mathplot_examples)
+mplot_example_executable(rhombo_scene2 rhombo_scene2.cpp)
 
-add_executable(cube cube.cpp)
-target_link_libraries(cube mathplot_examples)
+mplot_example_executable(cube cube.cpp)
 
 # Eigen finding is not reliable on Github Mac OS runners
 if(NOT APPLE)
   if(Eigen3_FOUND)
-    add_executable(cubetrans cubetrans.cpp)
+    mplot_example_executable(cubetrans cubetrans.cpp)
     target_include_directories (cubetrans BEFORE PRIVATE ${EIGEN3_INCLUDE_DIR})
-    target_link_libraries(cubetrans mathplot_examples)
   endif(Eigen3_FOUND)
 endif()
 
-add_executable(cubetrans2 cubetrans2.cpp)
-target_link_libraries(cubetrans2 mathplot_examples)
+mplot_example_executable(cubetrans2 cubetrans2.cpp)
 
 # Demo of sm::math's bootstrap implementation
-add_executable(bootstrap bootstrap.cpp)
-target_link_libraries(bootstrap mathplot_examples)
+mplot_example_executable(bootstrap bootstrap.cpp)
 
-add_executable(vvec_convolve vvec_convolve.cpp)
-target_link_libraries(vvec_convolve mathplot_examples)
+mplot_example_executable(vvec_convolve vvec_convolve.cpp)
 
-add_executable(vvec_gauss vvec_gauss.cpp)
-target_link_libraries(vvec_gauss mathplot_examples)
+mplot_example_executable(vvec_gauss vvec_gauss.cpp)
 
-add_executable(vvec_rgb_gaussians vvec_rgb_gaussians.cpp)
-target_link_libraries(vvec_rgb_gaussians mathplot_examples)
+mplot_example_executable(vvec_rgb_gaussians vvec_rgb_gaussians.cpp)
 
-add_executable(vvec_smoothgauss vvec_smoothgauss.cpp)
-target_link_libraries(vvec_smoothgauss mathplot_examples)
+mplot_example_executable(vvec_smoothgauss vvec_smoothgauss.cpp)
 
-add_executable(quit_callback quit_callback.cpp)
-target_link_libraries(quit_callback mathplot_examples)
+mplot_example_executable(quit_callback quit_callback.cpp)
 
-add_executable(izhikevich izhikevich.cpp)
-target_link_libraries(izhikevich mathplot_examples)
+mplot_example_executable(izhikevich izhikevich.cpp)
 
-add_executable(bools bools.cpp)
-target_link_libraries(bools mathplot_examples)
+mplot_example_executable(bools bools.cpp)
 
-add_executable(izhikevich_alt izhikevich_alt.cpp)
-target_link_libraries(izhikevich_alt mathplot_examples)
+mplot_example_executable(izhikevich_alt izhikevich_alt.cpp)
 
-add_executable(curvytelly curvytelly.cpp)
-target_link_libraries(curvytelly mathplot_examples)
+mplot_example_executable(curvytelly curvytelly.cpp)
 
-add_executable(curvytelly_pipe curvytelly_pipe.cpp)
-target_link_libraries(curvytelly_pipe mathplot_examples)
+mplot_example_executable(curvytelly_pipe curvytelly_pipe.cpp)
 
-add_executable(curvytelly_chequered_pipe curvytelly_chequered_pipe.cpp)
-target_link_libraries(curvytelly_chequered_pipe mathplot_examples)
+mplot_example_executable(curvytelly_chequered_pipe curvytelly_chequered_pipe.cpp)
 
-add_executable(lighting_test lighting_test.cpp)
-target_link_libraries(lighting_test mathplot_examples)
+mplot_example_executable(lighting_test lighting_test.cpp)
 
-add_executable(lines lines.cpp)
-target_link_libraries(lines mathplot_examples)
+mplot_example_executable(lines lines.cpp)
 
-add_executable(line line.cpp)
-target_link_libraries(line mathplot_examples)
+mplot_example_executable(line line.cpp)
 
 add_executable(maketicks maketicks.cpp)
 set(MAKETICKS_MODULES
@@ -604,32 +457,23 @@ target_sources(maketicks PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_
   FILES ${MAKETICKS_MODULES}
 )
 
-add_executable(coordarrows coordarrows.cpp)
-target_link_libraries(coordarrows mathplot_examples)
+mplot_example_executable(coordarrows coordarrows.cpp)
 
-add_executable(frames frames.cpp)
-target_link_libraries(frames mathplot_examples)
+mplot_example_executable(frames frames.cpp)
 
-add_executable(sph_to_cart sph_to_cart.cpp)
-target_link_libraries(sph_to_cart mathplot_examples)
+mplot_example_executable(sph_to_cart sph_to_cart.cpp)
 
-add_executable(polar polar.cpp)
-target_link_libraries(polar mathplot_examples)
+mplot_example_executable(polar polar.cpp)
 
-add_executable(zernike_radial zernike_radial.cpp)
-target_link_libraries(zernike_radial mathplot_examples)
+mplot_example_executable(zernike_radial zernike_radial.cpp)
 
-add_executable(zernike zernike.cpp)
-target_link_libraries(zernike mathplot_examples)
+mplot_example_executable(zernike zernike.cpp)
 
-add_executable(vonmises vonmises.cpp)
-target_link_libraries(vonmises mathplot_examples)
+mplot_example_executable(vonmises vonmises.cpp)
 
-add_executable(trace_boundary trace_boundary.cpp)
-target_link_libraries(trace_boundary mathplot_examples)
+mplot_example_executable(trace_boundary trace_boundary.cpp)
 
-add_executable(ellipse_pca ellipse_pca.cpp)
-target_link_libraries(ellipse_pca mathplot_examples)
+mplot_example_executable(ellipse_pca ellipse_pca.cpp)
 
 if (0) # During development
 

@@ -3,7 +3,11 @@
 import sm.vec;
 import sm.vvec;
 import sm.random;
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
 import mplot.graphvisual;
 
 int main()

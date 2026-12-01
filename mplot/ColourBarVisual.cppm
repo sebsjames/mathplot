@@ -10,13 +10,20 @@ module;
 #include <string>
 #include <utility>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualModel.hpp>
+#endif
+
 export module mplot.colourbarvisual;
+
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualmodel;
+#endif
 
 import sm.interval;
 import sm.scale;
 import sm.vec;
 
-export import mplot.visualmodel;
 export import mplot.colourmap;
 import mplot.graphing;
 export import mplot.graphstyles;

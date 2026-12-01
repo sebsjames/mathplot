@@ -123,7 +123,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory compile
     ${base_directory}/mplot/GeodesicVisual.cppm
     ${base_directory}/mplot/InstancedScatterVisual.cppm
     ${base_directory}/mplot/HexGridVisual.cppm
-    # ${base_directory}/mplot/CartGridVisual.cppm
+    ${base_directory}/mplot/CartGridVisual.cppm
     ${base_directory}/mplot/AxesVisual.cppm
     # ${base_directory}/mplot/TxtVisual.cppm
     ${base_directory}/mplot/ScatterVisual.cppm
@@ -134,7 +134,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory compile
     ${base_directory}/mplot/VoronoiVisual.cppm
     # ${base_directory}/mplot/IcosaVisual.cppm
     # ${base_directory}/mplot/GratingVisual.cppm
-    # ${base_directory}/mplot/ColourBarVisual.cppm
+    ${base_directory}/mplot/ColourBarVisual.cppm
     # ${base_directory}/mplot/HSVWheelVisual.cppm
     # ${base_directory}/mplot/CyclicColourVisual.cppm
     # ${base_directory}/mplot/QuadsVisual.cppm

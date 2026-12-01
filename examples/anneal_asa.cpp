@@ -11,6 +11,18 @@
 #include <vector>
 #include <list>
 
+#ifdef VISUALISE
+# ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+# else
+#  include <mplot/Visual.hpp>
+# endif
+
+import mplot.hexgridvisual;
+import mplot.polygonvisual;
+import mplot.graphvisual;
+#endif
+
 import sm.vvec;
 import sm.vec;
 import sm.hex;
@@ -18,14 +30,6 @@ import sm.hexgrid;
 import sm.algo.hexgrid;
 
 import sm.anneal;
-
-#ifdef VISUALISE
-import mplot.visual;
-import mplot.visualdatamodel;
-import mplot.hexgridvisual;
-import mplot.polygonvisual;
-import mplot.graphvisual;
-#endif
 
 // Choose double or float for the precision used in the Anneal algorithm
 typedef double F;

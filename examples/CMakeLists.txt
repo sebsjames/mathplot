@@ -122,6 +122,7 @@ endif()
 mplot_example_executable(cartgrid cartgrid.cpp)
 # Repeated removal and re-addition of VisualModels to check memory stability
 mplot_example_executable(cartgrid_colourbar_repeat cartgrid_colourbar_repeat.cpp)
+
 # Adaptive Simulated Annealing algo on a made up objective
 mplot_example_executable(anneal_asa anneal_asa.cpp)
 target_compile_definitions(anneal_asa PUBLIC VISUALISE)

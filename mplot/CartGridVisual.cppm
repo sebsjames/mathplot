@@ -2,8 +2,11 @@ module;
 
 #include <cstdint>
 #include <iostream>
-#include <vector>
 #include <array>
+
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualDataModel.hpp>
+#endif
 
 #define R_NE(hi) (this->cg->d_ne[hi])
 #define R_HAS_NE(hi) (this->cg->d_ne[hi] == -1 ? false : true)
@@ -31,11 +34,14 @@ module;
 
 export module mplot.cartgridvisual;
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualdatamodel;
+#endif
+
 import sm.cartgrid;
 import sm.vec;
 
 import mplot.tools;
-import mplot.visualdatamodel;
 export import mplot.colourmap;
 
 export namespace mplot

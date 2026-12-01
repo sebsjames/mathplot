@@ -6,15 +6,20 @@ module;
 #include <vector>
 #include <stdexcept>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualModel.hpp>
+#endif
+
 export module mplot.sphericalprojectionvisual;
+
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualmodel;
+#endif
 
 import sm.mathconst;
 import sm.vec;
 import sm.geometry;
 import sm.quaternion;
-
-import mplot.gl.version;
-import mplot.visualmodel;
 import sm.jcv;
 
 export namespace mplot

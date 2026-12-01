@@ -5,12 +5,17 @@
 #include <memory>
 #include <cmath>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import sm.mathconst;
 import sm.scale;
 import sm.vec;
 import sm.hexgrid;
 
-import mplot.visual;
 import mplot.scattervisual;
 import mplot.colourmap;
 

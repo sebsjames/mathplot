@@ -117,7 +117,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory compile
     ${base_directory}/mplot/VectorVisual.cppm
     ${base_directory}/mplot/PlaneVisual.cppm
     # ${base_directory}/mplot/SphereVisual.cppm
-    # ${base_directory}/mplot/ConeVisual.cppm
+    ${base_directory}/mplot/ConeVisual.cppm
     # ${base_directory}/mplot/QuiverVisual.cppm
     ${base_directory}/mplot/NormalsVisual.cppm
     ${base_directory}/mplot/GeodesicVisual.cppm
@@ -139,11 +139,11 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory compile
     # ${base_directory}/mplot/CyclicColourVisual.cppm
     # ${base_directory}/mplot/QuadsVisual.cppm
     # ${base_directory}/mplot/QuadsMeshVisual.cppm
-    # ${base_directory}/mplot/PointRowsVisual.cppm
-    # ${base_directory}/mplot/PointRowsMeshVisual.cppm
-    # ${base_directory}/mplot/RingVisual.cppm
-    # ${base_directory}/mplot/SphericalProjectionVisual.cppm
-    # ${base_directory}/mplot/HealpixVisual.cppm
+    ${base_directory}/mplot/PointRowsVisual.cppm
+    ${base_directory}/mplot/PointRowsMeshVisual.cppm
+    ${base_directory}/mplot/RingVisual.cppm
+    ${base_directory}/mplot/SphericalProjectionVisual.cppm
+    ${base_directory}/mplot/HealpixVisual.cppm
     ${base_directory}/mplot/PolygonVisual.cppm
     ${base_directory}/mplot/TriFrameVisual.cppm
     # ${base_directory}/mplot/PolarVisual.cppm

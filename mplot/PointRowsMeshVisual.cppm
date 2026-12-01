@@ -6,13 +6,18 @@ module;
 #include <array>
 #include <cmath>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualDataModel.hpp>
+#endif
+
 export module mplot.pointrowsmeshvisual;
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualdatamodel;
+#endif
 import sm.scale;
 import sm.vec;
-
 import mplot.tools;
-import mplot.visualdatamodel;
 import mplot.colourmap;
 
 export namespace mplot

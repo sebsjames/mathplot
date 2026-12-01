@@ -10,13 +10,19 @@ module;
 #include <unordered_map>
 #include <algorithm> // transform()
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualModel.hpp>
+#endif
+
 export module mplot.healpixvisual;
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualmodel;
+#endif
 import sm.scale;
 import sm.vec;
 import sm.vvec;
 import sm.healpix_bare;
-import mplot.visualmodel;
 import mplot.colourmap;
 
 export namespace mplot

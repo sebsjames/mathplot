@@ -2,12 +2,20 @@
  * \file Declares ConeVisual to visualize a simple cone
  */
 module;
+
 #include <cstdint>
+
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualModel.hpp>
+#endif
+
 export module mplot.conevisual;
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualmodel;
+#endif
 import sm.vec;
 import mplot.colour;
-import mplot.visualmodel;
 
 export namespace mplot
 {

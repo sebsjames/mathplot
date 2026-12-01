@@ -27,10 +27,6 @@
 #include <utility>
 #include <cstdint>
 
-// Or better import mplot.visualcore;
-//#include <mplot/VisualOwnable.hpp>
-//#include <mplot/VisualResources.hpp>
-
 #include <complex>
 #include <string>
 #include <mplot/VisualOwnable.hpp>

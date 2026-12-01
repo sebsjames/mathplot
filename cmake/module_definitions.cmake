@@ -92,7 +92,10 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory compile
     ${base_directory}/mplot/fps/profiler.cppm
   )
   if(${compile_core_as_modules})
-    list(APPEND MPLOT_CORE_MODULES ${base_directory}/modules/VisualCore.cppm ${base_directory}/modules/Visual.cppm)
+    list(APPEND MPLOT_CORE_MODULES
+      ${base_directory}/mplot/VisualCore.cppm
+      ${base_directory}/mplot/Visual.cppm
+    )
     message ("-- Compiling VisualCore.cppm and Visual.cppm, use import mplot.visual;")
   else()
     message ("-- Not compiling VisualCore.cppm and Visual.cppm, use #include <mplot/Visual.hpp>")

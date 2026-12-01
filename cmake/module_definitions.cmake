@@ -6,8 +6,15 @@
 # Sets up variables that define list of the modules used building
 # mathplot. Pass in the path to the mathplot root and the
 # sebsjames/maths root
-macro(setup_module_variables_for_mathplot base_directory maths_directory compile_core_as_modules)
+macro(setup_module_variables_for_mathplot base_directory maths_directory)
 
+  # Optional third argument
+  if(${ARGC} GREATER 2)
+    if(${ARGV2})
+      set(compile_core_as_modules 1)
+    endif()
+  endif()
+  
   include(${maths_directory}/cmake/module_definitions.cmake)
   setup_module_variables_for_maths(${maths_directory})
 

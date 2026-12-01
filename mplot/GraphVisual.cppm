@@ -17,6 +17,11 @@ module;
 #include <cstdint>
 #include <algorithm>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualModel.hpp>
+# include <mplot/VisualTextModel.hpp>
+#endif
+
 export module mplot.graphvisual;
 
 import mplot.graphing;
@@ -36,10 +41,13 @@ import sm.trait_tests;
 import mplot.tools;
 export import mplot.colour;
 import mplot.gl.version;
-import mplot.visualmodel;
 export import mplot.colourmap;
-import mplot.visualtextmodel;
 import mplot.visualfont;
+
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualmodel;
+import mplot.visualtextmodel;
+#endif
 
 export namespace mplot
 {

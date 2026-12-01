@@ -93,9 +93,10 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory compile
   )
   if(${compile_core_as_modules})
     list(APPEND MPLOT_CORE_MODULES
-      ${base_directory}/mplot/VisualOwnable.cppm
-      ${base_directory}/mplot/VisualDataModel.cppm
       ${base_directory}/mplot/VisualResources.cppm
+      ${base_directory}/mplot/VisualOwnable.cppm
+      ${base_directory}/mplot/VisualModel.cppm
+      ${base_directory}/mplot/VisualDataModel.cppm
       ${base_directory}/mplot/VisualTextModel.cppm
       ${base_directory}/mplot/CoordArrows.cppm
       ${base_directory}/mplot/Visual.cppm
@@ -109,7 +110,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory compile
   # (Possibly) all the VisualModel modules. Usually, you will make
   # your own list of just the ones you want to compile.
   set(MPLOT_ALL_VISUALMODEL_MODULES
-    # ${base_directory}/mplot/GraphVisual.cppm
+    ${base_directory}/mplot/GraphVisual.cppm
     # ${base_directory}/mplot/GridVisual.cppm
     # ${base_directory}/mplot/RodVisual.cppm
     # ${base_directory}/mplot/RhomboVisual.cppm

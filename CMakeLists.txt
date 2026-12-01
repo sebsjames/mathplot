@@ -128,6 +128,9 @@ else()
   message(STATUS "NOT compiling wx examples (no wxWidgets library found)")
 endif()
 
+# GCC and VisualStudio don't like the way I used functionals in three headers (
+option(MPLOT_COMPILE_CORE_AS_MODULES "Compile the headers that use a functional as a 'core' module mplot.visualcore. Allows import mplot.visual; but requires clang. Alternative is to #include <mplot/Visual.hpp>" OFF)
+
 #
 # sebsjames/maths module groups
 #
@@ -138,7 +141,7 @@ setup_module_variables_for_maths (${PROJECT_SOURCE_DIR}/maths)
 
 # Include our own module defs
 include(${PROJECT_SOURCE_DIR}/cmake/module_definitions.cmake)
-setup_module_variables_for_mathplot (${PROJECT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/maths)
+setup_module_variables_for_mathplot (${PROJECT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/maths ${MPLOT_COMPILE_CORE_AS_MODULES})
 
 # All the mathplot headers are here
 add_subdirectory(mplot)

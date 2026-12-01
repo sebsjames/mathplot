@@ -7,6 +7,10 @@ module;
 #include <array>
 #include <set>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualDataModel.hpp> // need this if #include <mplot/Visual.hpp>
+#endif
+
 export module mplot.hexgridvisual;
 
 import sm.vec;
@@ -17,7 +21,11 @@ import sm.scale;
 export import mplot.gl.version;
 export import mplot.colourmap;
 import mplot.tools;
+
+// Need this if we used import mplot.visual;
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 export import mplot.visualcore; // Brings VisualDataModel
+#endif
 
 export namespace mplot
 {

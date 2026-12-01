@@ -1,13 +1,13 @@
 module;
 
-#include <complex>
+#include <complex> // Hack to prevent conflicting declaration error with GCC. std::complex is
+                   // included by VisualDataModel.hpp and also by Visual.hpp
 #include <mplot/VisualOwnable.hpp>
 #include <mplot/VisualModel.hpp>
 #include <mplot/VisualDataModel.hpp>
 #include <mplot/VisualResources.hpp>
 #include <mplot/VisualTextModel.hpp>
 #include <mplot/CoordArrows.hpp>
-//#include <mplot/Visual.hpp>
 
 export module mplot.visualcore;
 

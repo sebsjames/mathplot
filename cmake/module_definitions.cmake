@@ -6,7 +6,7 @@
 # Sets up variables that define list of the modules used building
 # mathplot. Pass in the path to the mathplot root and the
 # sebsjames/maths root
-macro(setup_module_variables_for_mathplot base_directory maths_directory)
+macro(setup_module_variables_for_mathplot base_directory maths_directory compile_core_as_modules)
 
   include(${maths_directory}/cmake/module_definitions.cmake)
   setup_module_variables_for_maths(${maths_directory})
@@ -90,19 +90,13 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
     ${base_directory}/mplot/graphstyles.cppm
     ${base_directory}/mplot/DatasetStyle.cppm
     ${base_directory}/mplot/fps/profiler.cppm
-
-#    ${base_directory}/modules/Visual.cppm
-
-    #${base_directory}/mplot/CoordArrows.cppm
-    #${base_directory}/mplot/VisualDataModel.cppm
-    #${base_directory}/mplot/VisualTextModel.cppm
-    #${base_directory}/modules/VisualResources.cppm
-    #${base_directory}/modules/VisualOwnable.cppm
-    #${base_directory}/modules/VisualModel.cppm
-    #
-    # These become:
-    ${base_directory}/modules/VisualCore.cppm
   )
+  if(${compile_core_as_modules})
+    list(APPEND MPLOT_CORE_MODULES ${base_directory}/modules/VisualCore.cppm ${base_directory}/modules/Visual.cppm)
+    message ("-- Compiling VisualCore.cppm and Visual.cppm, use import mplot.visual;")
+  else()
+    message ("-- Not compiling VisualCore.cppm and Visual.cppm, use #include <mplot/Visual.hpp>")
+  endif()
   list(REMOVE_DUPLICATES MPLOT_CORE_MODULES)
 
   # (Possibly) all the VisualModel modules. Usually, you will make
@@ -120,7 +114,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
     # ${base_directory}/mplot/NormalsVisual.cppm
     # ${base_directory}/mplot/GeodesicVisual.cppm
     # ${base_directory}/mplot/InstancedScatterVisual.cppm
-#    ${base_directory}/mplot/HexGridVisual.cppm
+    ${base_directory}/mplot/HexGridVisual.cppm
     # ${base_directory}/mplot/CartGridVisual.cppm
     # ${base_directory}/mplot/AxesVisual.cppm
     # ${base_directory}/mplot/TxtVisual.cppm

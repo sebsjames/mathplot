@@ -13,6 +13,9 @@ add_library(mathplot_examples STATIC)
 target_sources(mathplot_examples PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES ${MATHPLOT_EXAMPLES_MODULES}
 )
+if(${MPLOT_COMPILE_CORE_AS_MODULES})
+  target_compile_definitions(mathplot_examples PRIVATE MPLOT_COMPILE_CORE_AS_MODULES)
+endif()
 set(MATHPLOT_EXAMPLES_INCLUDES
   ${PROJECT_SOURCE_DIR}
   ${OPENGL_INCLUDE_DIR} ${GLFW3_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS}
@@ -25,10 +28,11 @@ target_link_libraries(mathplot_examples OpenGL::GL glfw Freetype::Freetype glad 
 
 add_executable(helloworld helloworld.cpp)
 target_link_libraries(helloworld mathplot_examples)
+target_include_directories(helloworld AFTER PRIVATE ${PROJECT_SOURCE_DIR})
 
-add_executable(helloworld_include helloworld_include.cpp)
-target_link_libraries(helloworld_include mathplot_examples)
-target_include_directories(helloworld_include AFTER PRIVATE ${PROJECT_SOURCE_DIR})
+#add_executable(helloworld_include helloworld_include.cpp)
+#target_link_libraries(helloworld_include mathplot_examples)
+#target_include_directories(helloworld_include AFTER PRIVATE ${PROJECT_SOURCE_DIR})
 
 add_executable(rod rod.cpp)
 target_link_libraries(rod mathplot_examples)
@@ -118,10 +122,14 @@ target_link_libraries(showcase mathplot_examples)
 
 add_executable(hexgrid hexgrid.cpp)
 target_link_libraries(hexgrid mathplot_examples)
+if(${MPLOT_COMPILE_CORE_AS_MODULES})
+  target_compile_definitions(hexgrid PRIVATE MPLOT_COMPILE_CORE_AS_MODULES)
+endif()
+target_include_directories(hexgrid AFTER PRIVATE ${PROJECT_SOURCE_DIR})
 
-add_executable(hexgrid_include hexgrid_include.cpp)
-target_link_libraries(hexgrid_include mathplot_examples)
-target_include_directories(hexgrid_include AFTER PRIVATE ${PROJECT_SOURCE_DIR})
+#add_executable(hexgrid_include hexgrid_include.cpp)
+#target_link_libraries(hexgrid_include mathplot_examples)
+#target_include_directories(hexgrid_include AFTER PRIVATE ${PROJECT_SOURCE_DIR})
 
 add_executable(hexgrid_single hexgrid_single.cpp)
 target_link_libraries(hexgrid_single mathplot_examples)

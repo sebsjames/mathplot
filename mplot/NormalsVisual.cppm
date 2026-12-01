@@ -9,9 +9,15 @@ module;
 #include <array>
 #include <vector>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualModel.hpp>
+#endif
+
 export module mplot.normalsvisual;
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 export import mplot.visualmodel;
+#endif
 export import sm.vec;
 import sm.mat;
 import sm.flags;

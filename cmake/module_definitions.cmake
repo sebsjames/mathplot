@@ -111,7 +111,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory compile
   # your own list of just the ones you want to compile.
   set(MPLOT_ALL_VISUALMODEL_MODULES
     ${base_directory}/mplot/GraphVisual.cppm
-    # ${base_directory}/mplot/GridVisual.cppm
+    ${base_directory}/mplot/GridVisual.cppm
     # ${base_directory}/mplot/RodVisual.cppm
     # ${base_directory}/mplot/RhomboVisual.cppm
     # ${base_directory}/mplot/VectorVisual.cppm
@@ -119,7 +119,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory compile
     # ${base_directory}/mplot/SphereVisual.cppm
     # ${base_directory}/mplot/ConeVisual.cppm
     # ${base_directory}/mplot/QuiverVisual.cppm
-    # ${base_directory}/mplot/NormalsVisual.cppm
+    ${base_directory}/mplot/NormalsVisual.cppm
     # ${base_directory}/mplot/GeodesicVisual.cppm
     # ${base_directory}/mplot/InstancedScatterVisual.cppm
     ${base_directory}/mplot/HexGridVisual.cppm

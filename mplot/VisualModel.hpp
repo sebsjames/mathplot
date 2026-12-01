@@ -34,8 +34,10 @@
 #include <set>
 #include <tuple>
 
-#include <mplot/VisualResources.hpp>
-#include <mplot/VisualTextModel.hpp>
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualResources.hpp>
+# include <mplot/VisualTextModel.hpp>
+#endif
 
 import sm.mathconst;
 import sm.geometry;
@@ -52,8 +54,10 @@ import sm.base64;
 // Need to import common here
 import mplot.gl.version;
 import mplot.visualcommon;
-//import mplot.visualresources;
-//import mplot.visualtextmodel;
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualresources;
+import mplot.visualtextmodel;
+#endif
 import mplot.colour;
 import mplot.gl.util;
 import mplot.tools;

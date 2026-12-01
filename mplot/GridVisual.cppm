@@ -7,6 +7,10 @@ module;
 #include <unordered_map>
 #include <format>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualDataModel.hpp>
+#endif
+
 export module mplot.gridvisual;
 
 import sm.grid;
@@ -16,8 +20,11 @@ import sm.flags;
 export import mplot.gl.version;
 export import mplot.colourmap;
 export import mplot.colour;
+
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 export import mplot.visualmodel;
 export import mplot.visualdatamodel;
+#endif
 
 export namespace mplot
 {

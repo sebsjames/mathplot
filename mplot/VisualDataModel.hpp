@@ -7,7 +7,9 @@
 #include <cstdint>
 #include <complex>
 
-#include <mplot/VisualModel.hpp>
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualModel.hpp>
+#endif
 
 import sm.vec;
 import sm.vvec;
@@ -16,6 +18,10 @@ import sm.centroid;
 
 import mplot.colourmap;
 import mplot.gl.version;
+
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualmodel;
+#endif
 
 namespace mplot
 {

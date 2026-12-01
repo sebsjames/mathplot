@@ -37,10 +37,10 @@ elseif(CMAKE_CXX_COMPILER_ID MATCHES Intel)
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -g -std=c++20 -xHOST -O3")
 else() # GCC or Clang
   if(CMAKE_CXX_COMPILER_ID MATCHES GNU)
-    if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 16.1)
-      message("-- GCC version ${CMAKE_CXX_COMPILER_VERSION} OK. (require 16.1+)")
+    if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 15.3)
+      message("-- GCC version ${CMAKE_CXX_COMPILER_VERSION} OK. (require 15.3+)")
     else()
-      message(WARNING "GCC version 16.1+ is required to compile this project (we have ${CMAKE_CXX_COMPILER_VERSION}). Alternatively, try clang-20+")
+      message(WARNING "GCC version 15.3+ is required to compile this project (we have ${CMAKE_CXX_COMPILER_VERSION}). Alternatively, try clang-20+")
     endif()
   endif()
   # Warnings we suppress:

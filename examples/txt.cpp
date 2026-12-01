@@ -3,8 +3,13 @@
  */
 #include <memory>
 
-import sm.vec;
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
+import sm.vec;
 import mplot.txtvisual;
 
 int main()

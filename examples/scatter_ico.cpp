@@ -9,9 +9,14 @@
 #include <cmath>
 #include <array>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import sm.geometry;
 import sm.geometry_polyhedra;
-import mplot.visual;
 import mplot.scattervisual;
 import mplot.trianglevisual;
 

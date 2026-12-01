@@ -6,7 +6,12 @@
 #include <stdexcept>
 #include <string>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import mplot.gratingvisual;
 
 struct myvisual final : public mplot::Visual<>

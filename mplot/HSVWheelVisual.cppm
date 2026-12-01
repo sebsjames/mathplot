@@ -10,12 +10,18 @@ module;
 #include <cmath>
 #include <utility>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualModel.hpp>
+#endif
+
 export module mplot.hsvwheelvisual;
+
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualmodel;
+#endif
 
 import sm.mathconst;
 import sm.vec;
-
-import mplot.visualmodel;
 import mplot.colourmap;
 import mplot.textgeometry;
 

@@ -4,7 +4,12 @@
 #include <memory>
 #include <cmath>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import mplot.scattervisual;
 
 int main()

@@ -3,11 +3,18 @@ module;
 #include <cstdint>
 #include <array>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualModel.hpp>
+#endif
+
 export module mplot.icosavisual;
+
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualmodel;
+#endif
 
 import sm.mathconst;
 import sm.vec;
-import mplot.visualmodel;
 
 export namespace mplot
 {

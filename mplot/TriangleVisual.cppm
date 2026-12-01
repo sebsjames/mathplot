@@ -4,10 +4,16 @@ module;
 #include <array>
 #include <iostream>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualModel.hpp>
+#endif
+
 export module mplot.trianglevisual;
 
-import sm.vec;
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visualmodel;
+#endif
+import sm.vec;
 
 export namespace mplot
 {

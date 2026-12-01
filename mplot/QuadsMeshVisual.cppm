@@ -7,12 +7,19 @@ module;
 #include <array>
 #include <set>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualDataModel.hpp>
+#endif
+
 export module mplot.quadsmeshvisual;
+
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualdatamodel;
+#endif
 
 import sm.scale;
 import sm.vec;
 import mplot.tools;
-export import mplot.visualdatamodel;
 export import mplot.colourmap;
 
 export namespace mplot

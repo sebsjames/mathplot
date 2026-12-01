@@ -8,14 +8,21 @@ module;
 #include <functional>
 #include <cmath>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualDataModel.hpp>
+#endif
+
 export module mplot.quivervisual;
+
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualdatamodel;
+#endif
 
 import sm.scale;
 import sm.vec;
 import sm.vvec;
 
 import mplot.tools;
-import mplot.visualdatamodel;
 export import mplot.colour;
 export import mplot.colourmap;
 export import mplot.graphstyles;

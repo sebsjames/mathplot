@@ -8,10 +8,14 @@
 #include <vector>
 #include <string>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import sm.scale;
 import sm.vec;
-
-import mplot.visual;
 import mplot.colourbarvisual;
 
 int main()
@@ -22,7 +26,7 @@ int main()
     v.setSceneTrans (sm::vec<float,3>{ float{-1.11157}, float{0.762484}, float{-5.7} });
 
     sm::scale<float> scale1;
-    scale1.compute_scaling (0, 1); // Simply maps 0->1 to 0->1!
+    scale1.identity_scaling(); // Simply maps 0->1 to 0->1!
 
     sm::vec<float, 3> offset = { 0.0f, 0.0f, 0.0f };
 

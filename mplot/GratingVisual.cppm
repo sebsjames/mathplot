@@ -18,14 +18,20 @@ module;
 #include <stdexcept>
 #include <cmath>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualModel.hpp>
+#endif
+
 export module mplot.gratingvisual;
+
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualmodel;
+#endif
 
 import sm.mathconst;
 import sm.vec;
 import sm.geometry;
-
 export import mplot.colour;
-import mplot.visualmodel;
 
 export namespace mplot
 {

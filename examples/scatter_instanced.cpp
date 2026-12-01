@@ -5,8 +5,13 @@
 #include <array>
 #include <cmath>
 
-import mplot.colourmap;
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
+import mplot.colourmap;
 import mplot.instancedscattervisual;
 
 // Instanced rendering requires OpenGL 4.3 or higher (for the SSBO)

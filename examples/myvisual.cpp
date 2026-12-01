@@ -3,7 +3,11 @@
  * override the default actions.
  */
 #include <iostream>
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
 
 // You can choose an OpenGL version to pass as template arg to mplot::Visual
 constexpr int my_gl_version = mplot::gl::version_4_1;

@@ -6,8 +6,11 @@
 #include <stdexcept>
 #include <cmath>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
-import mplot.visualmodel;
+#else
+#include <mplot/Visual.hpp>
+#endif
 
 // Quick visual that simply draws spheres
 template <int glver = mplot::gl::version_4_1>

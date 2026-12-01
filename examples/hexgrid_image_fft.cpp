@@ -11,6 +11,12 @@
 #include <complex>
 #include <cstdint>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import sm.vec;
 import sm.vvec;
 import sm.hexfft;
@@ -19,7 +25,6 @@ import sm.algo.hexgrid;
 import sm.grid;
 
 import mplot.loadpng;
-import mplot.visual;
 import mplot.hexgridvisual;
 import mplot.gridvisual;
 import mplot.colourbarvisual;

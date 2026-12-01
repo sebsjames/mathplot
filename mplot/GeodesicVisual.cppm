@@ -4,6 +4,10 @@ module;
 #include <array>
 #include <stdexcept>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualModel.hpp>
+#endif
+
 export module mplot.geodesicvisual;
 
 export import sm.vec;
@@ -11,8 +15,9 @@ export import sm.vvec;
 export import sm.scale;
 import sm.geometry;
 import sm.geometry_polyhedra;
-
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 export import mplot.visualmodel;
+#endif
 export import mplot.colourmap;
 
 export namespace mplot

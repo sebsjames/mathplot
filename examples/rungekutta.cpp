@@ -20,7 +20,11 @@
 #include <algorithm>
 #include <vector>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
 import mplot.graphvisual; // exports sm.vvec and sm.vec
 import mplot.unicode;
 import sm.rungekutta4;

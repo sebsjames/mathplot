@@ -5,9 +5,15 @@ module;
 #include <vector>
 #include <utility>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+#include <mplot/VisualModel.hpp>
+#endif
+
 export module mplot.rhombovisual;
 
-export import mplot.visualmodel;
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualmodel;
+#endif
 export import mplot.colourmap;
 export import sm.vec;
 

@@ -12,11 +12,18 @@ module;
 #include <array>
 #include <string>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualDataModel.hpp>
+#endif
+
 export module mplot.scattervisual;
+
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualdatamodel;
+#endif
 
 import sm.vec;
 import mplot.tools;
-export import mplot.visualdatamodel;
 export import mplot.graphstyles;
 
 export namespace mplot

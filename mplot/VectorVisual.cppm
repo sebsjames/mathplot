@@ -7,10 +7,16 @@ module;
 #include <cstdint>
 #include <array>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+#include <mplot/VisualModel.hpp>
+#endif
+
 export module mplot.vectorvisual;
 
 import sm.vec;
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visualmodel;
+#endif
 import mplot.colourmap;
 
 export namespace mplot

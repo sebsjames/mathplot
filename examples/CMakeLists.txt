@@ -74,12 +74,7 @@ target_compile_definitions(grid_ortho_rand PUBLIC ORTHOGRAPHIC=1)
 mplot_example_executable(grid_image grid_image.cpp)
 mplot_example_executable(grid_border grid_border.cpp)
 mplot_example_executable(grid_border2 grid_border2.cpp)
-
 mplot_example_executable(grid_layout grid_layout.cpp)
-target_sources(grid_layout PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
-  FILES ${MPLOT_MATHS_CORE_MODULES}
-  ${SM_GRID_MODULES}
-)
 
 if(NOT APPLE)
   # Instancing also not available on Apple (limited to OpenGL 4.1)

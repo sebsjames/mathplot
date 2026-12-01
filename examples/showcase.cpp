@@ -4,6 +4,12 @@
 #include <cmath>
 #include <vector>
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+
 import sm.mathconst;
 import sm.vvec;
 import sm.grid;
@@ -11,7 +17,6 @@ import sm.hexgrid;
 
 import mplot.loadpng;
 import mplot.unicode;
-import mplot.visual;
 import mplot.graphvisual;
 import mplot.hexgridvisual;
 import mplot.gridvisual;

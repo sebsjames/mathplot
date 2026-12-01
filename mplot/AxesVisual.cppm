@@ -9,14 +9,21 @@ module;
 #include <deque>
 #include <utility>
 
+#ifndef MPLOT_COMPILE_CORE_AS_MODULES
+# include <mplot/VisualModel.hpp>
+#endif
+
 export module mplot.axesvisual;
+
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualmodel;
+#endif
 
 export import sm.mathconst;
 import sm.scale;
 import sm.vec;
 import sm.quaternion;
 
-import mplot.visualmodel;
 import mplot.visualfont;
 import mplot.graphing;
 import mplot.graphstyles; // Share tickstyle, axestyle

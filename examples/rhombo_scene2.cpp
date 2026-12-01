@@ -1,8 +1,12 @@
 // A scene of rhombohedrons useful for developing scene rotation by user control
 #include <memory>
 
-import mplot.colourmap;
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
 import mplot.visual;
+#else
+#include <mplot/Visual.hpp>
+#endif
+import mplot.colourmap;
 import mplot.rhombovisual;
 
 int main()

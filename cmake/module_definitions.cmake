@@ -113,20 +113,20 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory compile
     ${base_directory}/mplot/GraphVisual.cppm
     ${base_directory}/mplot/GridVisual.cppm
     ${base_directory}/mplot/RodVisual.cppm
-    # ${base_directory}/mplot/RhomboVisual.cppm
-    # ${base_directory}/mplot/VectorVisual.cppm
-    # ${base_directory}/mplot/PlaneVisual.cppm
+    ${base_directory}/mplot/RhomboVisual.cppm
+    ${base_directory}/mplot/VectorVisual.cppm
+    ${base_directory}/mplot/PlaneVisual.cppm
     # ${base_directory}/mplot/SphereVisual.cppm
     # ${base_directory}/mplot/ConeVisual.cppm
     # ${base_directory}/mplot/QuiverVisual.cppm
     ${base_directory}/mplot/NormalsVisual.cppm
-    # ${base_directory}/mplot/GeodesicVisual.cppm
-    # ${base_directory}/mplot/InstancedScatterVisual.cppm
+    ${base_directory}/mplot/GeodesicVisual.cppm
+    ${base_directory}/mplot/InstancedScatterVisual.cppm
     ${base_directory}/mplot/HexGridVisual.cppm
     # ${base_directory}/mplot/CartGridVisual.cppm
-    # ${base_directory}/mplot/AxesVisual.cppm
+    ${base_directory}/mplot/AxesVisual.cppm
     # ${base_directory}/mplot/TxtVisual.cppm
-    # ${base_directory}/mplot/ScatterVisual.cppm
+    ${base_directory}/mplot/ScatterVisual.cppm
     # ${base_directory}/mplot/CurvyTellyVisual.cppm
     # ${base_directory}/mplot/BoolVisual.cppm
     # ${base_directory}/mplot/RectangleVisual.cppm

@@ -10,12 +10,12 @@ module;
 
 export module mplot.rodvisual;
 
+#ifdef MPLOT_COMPILE_CORE_AS_MODULES
+import mplot.visualmodel;
+#endif
 import sm.mathconst;
 import sm.vec;
 import mplot.gl.version;
-#ifdef MPLOT_COMPILE_CORE_AS_MODULES
-export import mplot.visualmodel;
-#endif
 
 export namespace mplot
 {

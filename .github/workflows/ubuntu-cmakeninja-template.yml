@@ -26,6 +26,9 @@ on:
       WX_PACKAGE:
         required: false
         type: string
+      MODULES_CORE:
+        required: true
+        type: string
 
 jobs:
   build:
@@ -40,11 +43,11 @@ jobs:
 
     - name: Install dependencies
       run: |
-        sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+        sudo add-apt-repository ppa:ubuntu-toolchain-r/ppa
         ${{ inputs.COMPILER_INSTALL }}
         sudo apt-get update -y
         # Install deps for sm::hdfdata and sm::config
-        sudo apt-get install libgbm-dev freeglut3-dev libglu1-mesa-dev libxmu-dev libxi-dev libglfw3-dev libfreetype-dev libarmadillo-dev libhdf5-dev nlohmann-json3-dev librapidxml-dev qtbase5-dev ${{ inputs.WX_PACKAGE }}
+        sudo apt-get install libgbm-dev freeglut3-dev libglu1-mesa-dev libxmu-dev libxi-dev libglfw3-dev libfreetype-dev qtbase5-dev ${{ inputs.WX_PACKAGE }}
         # Install compiler
         sudo apt-get install ${{ inputs.COMPILER_PACKAGES }}
 
@@ -57,7 +60,7 @@ jobs:
     - name: Configure CMake
       # Configure CMake in a 'build' subdirectory. `CMAKE_BUILD_TYPE` is only required if you are using a single-configuration generator such as make.
       # See https://cmake.org/cmake/help/latest/variable/CMAKE_BUILD_TYPE.html?highlight=cmake_build_type
-      run: cmake -B ${{ github.workspace }}/build -DCMAKE_INSTALL_PREFIX=${{ github.workspace }}/build/install -DCMAKE_BUILD_TYPE=${{ inputs.BUILD_TYPE }} -DBUILD_TESTS=ON -DBUILD_EXAMPLES=ON -GNinja -DCMAKE_CXX_FLAGS=${{ inputs.CMAKE_CXX_FLAGS }} -Werror=dev -Wno-error=install-absolute-destination
+      run: cmake -B ${{ github.workspace }}/build -DCMAKE_INSTALL_PREFIX=${{ github.workspace }}/build/install -DCMAKE_BUILD_TYPE=${{ inputs.BUILD_TYPE }} -DBUILD_TESTS=ON -DBUILD_EXAMPLES=ON -GNinja -DCMAKE_CXX_FLAGS=${{ inputs.CMAKE_CXX_FLAGS }} -Werror=dev -Wno-error=install-absolute-destination -DMPLOT_COMPILE_CORE_AS_MODULES=${{ inputs.MODULES_CORE }}
       env:
         CC: ${{ inputs.CC }}
         CXX: ${{ inputs.CXX }}

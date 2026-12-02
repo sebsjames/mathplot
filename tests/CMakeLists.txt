@@ -26,9 +26,6 @@ set(MATHPLOT_TESTS_INCLUDES
   ${OPENGL_INCLUDE_DIR} ${GLFW3_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS}
 )
 target_include_directories(mathplot_tests AFTER PRIVATE ${MATHPLOT_TESTS_INCLUDES})
-#if (NOT HAVE_RAPIDXML)
-#  target_include_directories(mathplot_tests AFTER PRIVATE ${PROJECT_SOURCE_DIR}/include/rapidxml-1.13)
-#endif() # else we have it in a directory included by default in the path
 
 if(${glfw3_FOUND})
   add_executable(testbezderiv3 testbezderiv3.cpp)

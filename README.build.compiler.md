@@ -14,7 +14,8 @@ mathplot will compile with clang-20 and up.
 
 | OS           | Compiler | Version | Result and reason                        |
 | :-------:    | :------: | :-----: | ---------------------------------------- |
-| Ubuntu 24.04 | g++      | 16.1    | So close! [Bug 124888](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=124888) needs to be resolved |
+| Ubuntu 24.04 | g++      | 16.1    | So close! [Bug 124888](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=124888) needs to be resolved on main, but works on dev/headers_option |
+| Ubuntu 24.04 | g++      | 15.3    | Success on dev/headers_option |
 | Ubuntu 24.04 | clang++  | 20.0    | Success |
 | Ubuntu 26.04 | clang++  | 20.0    | Success |
 | Ubuntu 24.04 | clang++  | 22.0    | Success |

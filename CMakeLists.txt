@@ -139,7 +139,7 @@ else()
 endif()
 
 # GCC and VisualStudio don't like the way I used functionals in three headers (
-option(MPLOT_COMPILE_CORE_AS_MODULES "Compile the headers that use a functional as a 'core' module mplot.visualcore. Allows import mplot.visual; but requires clang. Alternative is to #include <mplot/Visual.hpp>" OFF)
+option(MPLOT_COMPILE_CORE_AS_MODULES "Compile the headers that use a functional as a 'core' module mplot.visual. Allows import mplot.visual; but requires clang. Alternative is to #include <mplot/Visual.hpp>" OFF)
 
 #
 # sebsjames/maths module groups

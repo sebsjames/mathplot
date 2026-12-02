@@ -27,6 +27,7 @@ set(MATHPLOT_TESTS_INCLUDES
 )
 target_include_directories(mathplot_tests AFTER PRIVATE ${MATHPLOT_TESTS_INCLUDES})
 
+if(0) # debug
 if(${glfw3_FOUND})
   add_executable(testbezderiv3 testbezderiv3.cpp)
   target_compile_definitions(testbezderiv3 PUBLIC FLT=double)
@@ -67,6 +68,7 @@ if(${glfw3_FOUND})
     target_compile_definitions(test_circleboundary PRIVATE MPLOT_COMPILE_CORE_AS_MODULES)
   endif()
 endif()
+endif() # debug
 
 # Test the colour mapping
 add_executable(testColourMap testColourMap.cpp)

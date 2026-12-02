@@ -262,9 +262,7 @@ mplot_example_executable(grating grating.cpp)
 mplot_example_executable(sphere sphere.cpp)
 mplot_example_executable(icosahedron icosahedron.cpp)
 
-add_executable(testce testce.cpp)
-target_sources(testce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
-  FILES
+set(TESTCE_MODULES
   ${SM_MATHCONST_MODULES}
   ${SM_CONSTEXPR_MATH_MODULES}
   ${SM_INTERVAL_MODULES}
@@ -277,6 +275,9 @@ target_sources(testce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR
   ${SM_QUATERNION_MODULES}
   ${SM_GEOMETRY_POLYHEDRA_MODULES}
 )
+list(REMOVE_DUPLICATES TESTCE_MODULES)
+add_executable(testce testce.cpp)
+target_sources(testce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR} FILES ${TESTCE_MODULES})
 
 mplot_example_executable(geodesic_with_normals geodesic_with_normals.cpp)
 mplot_example_executable(draw_triangles draw_triangles.cpp)

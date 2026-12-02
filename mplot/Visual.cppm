@@ -16,6 +16,8 @@ export import sm.vec;
 export import sm.vvec;
 export import sm.scale;
 export import sm.flags;
+export import sm.mat;
+export import sm.quaternion;
 export import mplot.keys;
 export import mplot.colour;
 export import mplot.colourmap;

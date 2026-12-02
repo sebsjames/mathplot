@@ -32,7 +32,6 @@
 #include <limits>
 #include <stdexcept>
 
-#include <mplot/gl/shaders.h>
 #include <mplot/gl/loadshaders_mx.h>
 
 #include <mplot/VisualDefaultShaders.hpp>

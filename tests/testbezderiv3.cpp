@@ -86,8 +86,6 @@ void draw (mplot::GraphVisual<float>* gv,
 
 int main (int argc, char** argv)
 {
-    namespace m = mplot;
-
     bool holdVis = false;
     if (argc > 1) {
         std::string a1(argv[1]);

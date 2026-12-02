@@ -9,7 +9,6 @@ set(MATHPLOT_TESTS_MODULES
   ${MPLOT_CORE_MODULES}
   ${PROJECT_SOURCE_DIR}/mplot/HexGridVisual.cppm
   ${PROJECT_SOURCE_DIR}/mplot/GraphVisual.cppm
-  ${PROJECT_SOURCE_DIR}/mplot/GraphVisual.cppm
   ${PROJECT_SOURCE_DIR}/mplot/QuiverVisual.cppm
   ${PROJECT_SOURCE_DIR}/mplot/ScatterVisual.cppm
 )

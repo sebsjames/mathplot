@@ -1,4 +1,4 @@
-name: Ubuntu/gcc16
+name: Ubuntu/gcc16hdr
 on:
   push:
     branches: [ "main" ]

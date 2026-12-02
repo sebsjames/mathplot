@@ -1,4 +1,4 @@
-name: Ubuntu/clang20
+name: Ubuntu/clang20hdr
 on:
   push:
     branches: [ "main" ]

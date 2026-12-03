@@ -40,7 +40,7 @@ jobs:
 
     - name: Install dependencies
       run: |
-        sudo add-apt-repository ppa:ubuntu-toolchain-r/ppa
+        sudo add-apt-repository ppa:ubuntu-toolchain-r/test
         ${{ inputs.COMPILER_INSTALL }}
         sudo apt-get update -y
         # Install deps for sm::hdfdata and sm::config

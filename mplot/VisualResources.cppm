@@ -188,7 +188,7 @@ export namespace mplot
                 return false;
             }
             try {
-                this->visual_keyed_gladglcontexts.at (visual_id); // returns GladGLContext*, throws if there is none
+                [[maybe_unused]] GladGLContext* glfn = this->visual_keyed_gladglcontexts.at (visual_id);
                 return true;
             } catch (const std::exception& e) {}
             return false;

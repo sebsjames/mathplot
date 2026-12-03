@@ -651,8 +651,8 @@ export namespace mplot
                 // It's useful to know how long you will have to wait...
                 if (i % 20000u == 0u) { std::cout << ((100.0f * i)/sz) << " percent...\n" << std::endl; }
 
-                [[maybe_unused]] uint32_t sb = i >= band ? i - band : 0;
-                [[maybe_unused]] uint32_t eb = i + band < sz ? i + band : sz;
+                uint32_t sb = i >= band ? i - band : 0;
+                uint32_t eb = i + band < sz ? i + band : sz;
 
                 uint32_t wider = 0;
 #if 0

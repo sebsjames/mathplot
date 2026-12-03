@@ -11,9 +11,6 @@
  * Author: Seb James
  */
 
-#include <compare>
-#include <new>
-
 #include <iostream>
 #include <memory>
 #include <vector>

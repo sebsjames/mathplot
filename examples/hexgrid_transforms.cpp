@@ -102,10 +102,10 @@ void draw (mplot::Visual<mplot::gl::version_4_1>& v, sm::vec<> offset)
     draw_one (v, hg1, &data1, offset, "Original grid");
 
     // A rotational transform as 4x4
-    //sm::mat<float, 4> rotn;
+    //auto rotn = sm::mat<float, 4>::identity();
     //rotn.rotate (sm::vec<>::uz(), sm::mathconst<float>::pi_over_2);
     // or 3x3
-    sm::mat<float, 3> rotn;
+    auto rotn = sm::mat<float, 3>::identity();
     rotn.rotate (sm::vec<>::uz(), sm::mathconst<float>::pi_over_2);
 
     // A reflection as a 4x4

@@ -38,12 +38,12 @@ int main()
     auto cC = v.addVisualModel (cavm);
 
     // Define A's location as a viewmatrix. Apply a rotation (first) then a translation
-    sm::mat<float, 4> A;
+    auto A = sm::mat<float, 4>::identity();
     A.translate (sm::vec<float>{0.2,0.4,0});
     A.rotate (sm::vec<float>::uy(), sm::mathconst<float>::pi_over_4);
 
     // The starting location.
-    sm::mat<float, 4> B;
+    auto B = sm::mat<float, 4>::identity();
     B.translate (sm::vec<float>{1,1,1});
     B.rotate (sm::vec<float>::uz(), sm::mathconst<float>::pi_over_2);
 
@@ -71,7 +71,7 @@ int main()
         float prop = static_cast<float>(count++ % 100) / 100.0f;
 
         // Compute the intermediate translation and rotation, C and apply this to the cC coordinate arrows
-        sm::mat<float, 4> C;
+        auto C = sm::mat<float, 4>::identity();
         // C is a rotation of the intermediate rotation between rA and rB, then a translation to B +
         // the intermediate delta_x:
         C.translate (B.translation() + prop * delta_x);

@@ -347,7 +347,7 @@ int main()
     /*
      * Row 3
      */
-    sm::mat<float, 2> rotn;
+    auto rotn = sm::mat<float, 2>::identity();
     rotn.rotate (sm::mathconst<float>::pi_over_4);
     hgf1.transform (rotn);
 

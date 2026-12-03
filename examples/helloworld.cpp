@@ -1,3 +1,5 @@
+#include <compare>
+#include <new>
 import mplot.visual;
 import mplot.gl.version;
 

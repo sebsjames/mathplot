@@ -39,18 +39,18 @@ else() # GCC or Clang
   if(CMAKE_CXX_COMPILER_ID MATCHES GNU)
     if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 15.3)
       if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 15.99 AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 16.1)
-        message(WARNING "GCC version 15.3+ or 16.1+ (not 16.0) is required to compile this project (we have ${CMAKE_CXX_COMPILER_VERSION}). Alternatively, try clang-20+")
+        message(WARNING "GCC version 15.3+ or 16.1+ (not 16.0) is required to compile this project (we have ${CMAKE_CXX_COMPILER_VERSION}). Alternatively, try clang-18+")
       else()
         message("-- GCC version ${CMAKE_CXX_COMPILER_VERSION} OK. (require 15.3+ or 16.1+)")
       endif()
     else()
-      message(WARNING "GCC version 15.3+ or 16.1+ (not 16.0) is required to compile this project (we have ${CMAKE_CXX_COMPILER_VERSION}). Alternatively, try clang-20+")
+      message(WARNING "GCC version 15.3+ or 16.1+ (not 16.0) is required to compile this project (we have ${CMAKE_CXX_COMPILER_VERSION}). Alternatively, try clang-18+")
     endif()
   else() # Clang
-    if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 20.0)
-      message("-- Clang version ${CMAKE_CXX_COMPILER_VERSION} OK. (require 20+)")
+    if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 18) # 18.1.3 tested and compiles most examples
+      message("-- Clang version ${CMAKE_CXX_COMPILER_VERSION} OK. (require 18+)")
     else()
-      message(WARNING "Clang version 20+ is required to compile this project (we have ${CMAKE_CXX_COMPILER_VERSION}).")
+      message(WARNING "Clang version 18+ is required to compile this project (we have ${CMAKE_CXX_COMPILER_VERSION}).")
     endif()
   endif()
   # Warnings we suppress:

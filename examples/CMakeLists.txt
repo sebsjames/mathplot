@@ -93,12 +93,15 @@ mplot_example_executable(model_crawler model_crawler.cpp)
 mplot_example_executable(voronoi_random voronoi_random.cpp)
 mplot_example_executable(voronoi_random_orbit voronoi_random_orbit.cpp)
 
+# The rosenbrock examples don't compile on Clang-18 (not sure about 19)
+if(NOT (CMAKE_CXX_COMPILER_ID MATCHES Clang AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 20.1))
+  mplot_example_executable(rosenbrock rosenbrock.cpp)
+  target_compile_definitions(rosenbrock PUBLIC FLT=float)
+  mplot_example_executable(rosenbrock_asa rosenbrock_asa.cpp)
+  target_compile_definitions(rosenbrock_asa PUBLIC FLT=float VISUALISE)
+endif()
 
 mplot_example_executable(visual visual.cpp) # Basic mplot::Visual class example
-mplot_example_executable(rosenbrock rosenbrock.cpp)
-target_compile_definitions(rosenbrock PUBLIC FLT=float)
-mplot_example_executable(rosenbrock_asa rosenbrock_asa.cpp)
-target_compile_definitions(rosenbrock_asa PUBLIC FLT=float VISUALISE)
 mplot_example_executable(convolve convolve.cpp)
 
 # Plots a surface, counts (and shows) the frames per second
@@ -164,7 +167,6 @@ mplot_example_executable(graph_incoming_data graph_incoming_data.cpp)
 mplot_example_executable(graph_incoming_data_rescale graph_incoming_data_rescale.cpp)
 mplot_example_executable(graph_line graph_line.cpp)
 mplot_example_executable(graph_line_xcross graph_line_xcross.cpp)
-mplot_example_executable(graph_histo graph_histo.cpp)
 mplot_example_executable(graph_distributions graph_distributions.cpp)
 mplot_example_executable(graph_dynamic_x2 graph_dynamic_x2.cpp)
 mplot_example_executable(graph_fouraxes graph_fouraxes.cpp)
@@ -180,7 +182,12 @@ target_sources(graph_randomwalk PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_
   ${PROJECT_SOURCE_DIR}/maths/sm/random_walk.cppm
 )
 mplot_example_executable(linregr linregr.cpp)
-mplot_example_executable(randvec randvec.cpp)
+# A selection of graph programs don't compile on Clang-18 (not sure about 19)
+if(NOT (CMAKE_CXX_COMPILER_ID MATCHES Clang AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 20.1))
+  mplot_example_executable(graph_histo graph_histo.cpp)
+  mplot_example_executable(randvec randvec.cpp)
+  mplot_example_executable(vonmises vonmises.cpp)
+endif()
 
 ##### End graph examples
 
@@ -341,7 +348,6 @@ mplot_example_executable(sph_to_cart sph_to_cart.cpp)
 mplot_example_executable(polar polar.cpp)
 mplot_example_executable(zernike_radial zernike_radial.cpp)
 mplot_example_executable(zernike zernike.cpp)
-mplot_example_executable(vonmises vonmises.cpp)
 mplot_example_executable(trace_boundary trace_boundary.cpp)
 mplot_example_executable(ellipse_pca ellipse_pca.cpp)
 

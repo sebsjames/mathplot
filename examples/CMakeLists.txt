@@ -98,9 +98,13 @@ add_executable(grid_layout grid_layout.cpp)
 if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
   target_include_directories(grid_layout AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
 endif()
-target_sources(grid_layout PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
-  FILES ${MPLOT_MATHS_CORE_MODULES}
+set(GRID_LAYOUT_MODULES
+  ${MPLOT_MATHS_CORE_MODULES}
   ${SM_GRID_MODULES}
+)
+list(REMOVE_DUPLICATES GRID_LAYOUT_MODULES)
+target_sources(grid_layout PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
+  FILES ${GRID_LAYOUT_MODULES}
 )
 
 if(NOT APPLE)
@@ -451,9 +455,7 @@ target_link_libraries(sphere mathplot_examples)
 add_executable(icosahedron icosahedron.cpp)
 target_link_libraries(icosahedron mathplot_examples)
 
-add_executable(testce testce.cpp)
-target_sources(testce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
-  FILES
+set(TESTCE_MODULES
   ${SM_MATHCONST_MODULES}
   ${SM_CONSTEXPR_MATH_MODULES}
   ${SM_INTERVAL_MODULES}
@@ -465,6 +467,11 @@ target_sources(testce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR
   ${SM_ALGO_MODULES}
   ${SM_QUATERNION_MODULES}
   ${SM_GEOMETRY_POLYHEDRA_MODULES}
+)
+list(REMOVE_DUPLICATES TESTCE_MODULES)
+add_executable(testce testce.cpp)
+target_sources(testce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
+  FILES ${TESTCE_MODULES}
 )
 if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
   target_include_directories(testce AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)

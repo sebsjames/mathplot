@@ -721,7 +721,9 @@ export namespace mplot
         {
             mplot::VisualResources<glver>::i().setContext (this->parentVis); // need context? yes for text.
             this->initializeVertices();
-            for (auto mg : this->extra_meshgroups) { this->computeMeshgroup (mg); }
+            for (std::uint32_t i = 0; i < this->extra_meshgroups.size(); ++i) { // GCC15 workaround
+                this->computeMeshgroup (this->extra_meshgroups[i]);
+            }
             this->update_bb();
             this->flags.set (vm_bools::postVertexInitRequired, true);
             // Release context after creating and finalizing this VisualModel. On Visual::render(),
@@ -822,7 +824,7 @@ export namespace mplot
                 glfn->PolygonMode (GL_FRONT_AND_BACK, GL_FILL);
             }
             auto ti = this->texts.begin();
-            while (ti != this->texts.end()) { (*ti)->render(); ti++; }
+            for (std::uint32_t i = 0; i < this->texts.size(); ++i) { (*ti)->render(); ti++; } // GCC15 workaround
 
             glfn->UseProgram (prev_shader);
             mplot::gl::Util::checkError (__FILE__, __LINE__, glfn);

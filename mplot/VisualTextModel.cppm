@@ -58,7 +58,7 @@ export namespace mplot
 
         ~VisualTextModel()
         {
-            if (this->vbos != nullptr) {
+            if (!(this->vbos == nullptr)) { // GCC15 workaround
                 // To be a visualresources get
                 GladGLContext* _glfn = mplot::VisualResources<glver>::i().get_glfn (this->parentVis);
                 _glfn->DeleteBuffers (this->numVBO, this->vbos.get());
@@ -127,7 +127,8 @@ export namespace mplot
             // First convert string from ASCII/UTF-8 into Unicode.
             std::basic_string<char32_t> utxt = mplot::unicode::fromUtf8(_txt);
             // on g++ 15 there's an issue with operator!= when used in a module
-            for (std::basic_string<char32_t>::const_iterator c = utxt.cbegin(); c != utxt.cend(); c++) {
+            // !(c == utxt.cend()) is a workaround for c != utxt.cend()
+            for (std::basic_string<char32_t>::const_iterator c = utxt.cbegin(); !(c == utxt.cend()); c++) { // GCC15 workaround
                 mplot::visgl::CharInfo ci = this->face->glchars[*c];
                 float drop = (ci.size.y() - ci.bearing.y()) * this->fontscale;
                 geom.max_drop = (drop > geom.max_drop) ? drop : geom.max_drop;
@@ -149,7 +150,7 @@ export namespace mplot
                 this->face = VisualResources<glver>::i().getVisualFace (this->tf, this->parentVis, _glfn);
             }
 
-            for (std::basic_string<char32_t>::const_iterator c = this->txt.begin(); c != this->txt.end(); c++) {
+            for (std::basic_string<char32_t>::const_iterator c = this->txt.begin(); !(c == this->txt.end()); c++) { // GCC15 workaround
                 mplot::visgl::CharInfo ci = this->face->glchars[*c];
                 float drop = (ci.size.y() - ci.bearing.y()) * this->fontscale;
                 geom.max_drop = (drop > geom.max_drop) ? drop : geom.max_drop;
@@ -204,7 +205,7 @@ export namespace mplot
             float letter_pos = 0.0f;
             float letter_y = 0.0f;
             float text_epsilon = 0.0f;
-            for (std::basic_string<char32_t>::const_iterator c = this->txt.begin(); c != this->txt.end(); c++) {
+            for (std::basic_string<char32_t>::const_iterator c = this->txt.begin(); !(c == this->txt.end()); c++) { // GCC15 workaround
 
                 if (*c == '\n') {
                     // Skip newline, but add a y offset and reset letter_pos

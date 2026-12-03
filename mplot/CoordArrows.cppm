@@ -55,14 +55,14 @@ export namespace mplot
         {
             // For now, only worry about the centresphere:
             std::array<float, 3> cscol = { 1.0f - bgcolour[0], 1.0f - bgcolour[1], 1.0f - bgcolour[2] };
-            if (!(cscol == this->centresphere_col)) { // GCC15 workaround
+            if (cscol != this->centresphere_col) {
                 this->centresphere_col = cscol;
                 this->reinit(); // sets context, does not release it
 
                 // Give the text labels a suitable, visible colour
                 mplot::VisualResources<glver>::i().setContext (this->parentVis);
                 auto ti = this->texts.begin();
-                for (std::uint32_t i = 0; i < this->texts.size(); ++i) { // GCC15 workaround
+                while (ti != this->texts.end()) {
                     (*ti)->setVisibleOn (bgcolour);
                     ti++;
                 }

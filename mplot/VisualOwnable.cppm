@@ -566,7 +566,7 @@ export namespace mplot
             }
 
             auto vmi = this->vm.begin();
-            for (std::uint32_t vmii = 0; vmii < this->vm.size(); ++vmii) { // GCC15 workaround
+            while (vmi != this->vm.end()) {
                 if ((*vmi)->twodimensional() == true) {
                     // It's a two-d thing. Use the companion 'scene trans only' matrix, which avoids any rotations
                     (*vmi)->setSceneMatrix (this->sceneview_tr);
@@ -586,7 +586,7 @@ export namespace mplot
             }
 
             auto ti = this->texts.begin();
-            for (std::uint32_t tii = 0; tii < this->texts.size(); ++tii) { // GCC15 workaround
+            while (ti != this->texts.end()) {
                 (*ti)->setSceneTranslation (v0);
                 (*ti)->setVisibleOn (this->bgcolour);
                 (*ti)->render();

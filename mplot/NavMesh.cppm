@@ -18,6 +18,7 @@ module;
 #include <array>
 #include <vector>
 #include <set>
+#include <algorithm>
 #include <map>
 #include <bitset>
 #include <stdexcept>
@@ -32,6 +33,24 @@ import sm.mat;
 import sm.geometry;
 import sm.util;
 import sm.interval;
+
+/*
+ * Workaround for GCC 15.2 (fixed in 15.3): The default comparison of std::set<std::set<uint32_t>>
+ * deduces the auto return type of std::set<uint32_t>'s hidden-friend operator<=>. Other modules
+ * (e.g. sm.cartgrid) contain std::set<uint32_t> with that operator<=> undeduced, and GCC 15.2 then
+ * reports "conflicting deduced return type for imported declaration" in a TU that imports both.
+ * Using this explicit comparator means operator<=> is never needed.
+ */
+namespace mplot::navmesh_detail
+{
+    struct set_less
+    {
+        bool operator() (const std::set<std::uint32_t>& l, const std::set<std::uint32_t>& r) const
+        {
+            return std::lexicographical_compare (l.begin(), l.end(), r.begin(), r.end());
+        }
+    };
+}
 
 export namespace mplot
 {
@@ -1629,7 +1648,7 @@ export namespace mplot
             // for each vertex in ti0...
             uint32_t _ti = this->ti0;
 
-            std::set<std::set<uint32_t>> tested;
+            std::set<std::set<uint32_t>, mplot::navmesh_detail::set_less> tested;
             tested.insert (this->triangle_indices (this->ti0)); // never test ti0
 
             for (uint32_t i = 0; i < 3; ++i) {

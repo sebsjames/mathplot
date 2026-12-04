@@ -474,41 +474,45 @@ target_link_libraries(draw_triangles mathplot_examples)
 add_executable(draw_triangles_intersections draw_triangles_intersections.cpp)
 target_link_libraries(draw_triangles_intersections mathplot_examples)
 
-add_executable(voronoi_random voronoi_random.cpp)
-target_link_libraries(voronoi_random mathplot_examples)
+# GCC 15.2 fails on the voronoi code with an internal compiler error. Probably related to
+# the use of memset() in sm/jc_voronoi.cppm
+if(NOT (CMAKE_CXX_COMPILER_ID MATCHES GNU AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 15.3))
+  add_executable(voronoi_random voronoi_random.cpp)
+  target_link_libraries(voronoi_random mathplot_examples)
 
-add_executable(voronoi_random_orbit voronoi_random_orbit.cpp)
-target_link_libraries(voronoi_random_orbit mathplot_examples)
+  add_executable(voronoi_random_orbit voronoi_random_orbit.cpp)
+  target_link_libraries(voronoi_random_orbit mathplot_examples)
 
-add_executable(voronoi_boundary voronoi_boundary.cpp)
-target_link_libraries(voronoi_boundary mathplot_examples)
+  add_executable(voronoi_boundary voronoi_boundary.cpp)
+  target_link_libraries(voronoi_boundary mathplot_examples)
 
-add_executable(voronoi_rectangular voronoi_rectangular.cpp)
-target_link_libraries(voronoi_rectangular mathplot_examples)
+  add_executable(voronoi_rectangular voronoi_rectangular.cpp)
+  target_link_libraries(voronoi_rectangular mathplot_examples)
 
-add_executable(voronoi_vectordata voronoi_vectordata.cpp)
-target_link_libraries(voronoi_vectordata mathplot_examples)
+  add_executable(voronoi_vectordata voronoi_vectordata.cpp)
+  target_link_libraries(voronoi_vectordata mathplot_examples)
 
-add_executable(voronoi_function voronoi_function.cpp)
-target_link_libraries(voronoi_function mathplot_examples)
+  add_executable(voronoi_function voronoi_function.cpp)
+  target_link_libraries(voronoi_function mathplot_examples)
 
-add_executable(voronoi_function_flat voronoi_function_flat.cpp)
-target_link_libraries(voronoi_function_flat mathplot_examples)
+  add_executable(voronoi_function_flat voronoi_function_flat.cpp)
+  target_link_libraries(voronoi_function_flat mathplot_examples)
 
-add_executable(voronoi_delaunay voronoi_delaunay.cpp)
-target_link_libraries(voronoi_delaunay mathplot_examples)
+  add_executable(voronoi_delaunay voronoi_delaunay.cpp)
+  target_link_libraries(voronoi_delaunay mathplot_examples)
 
-add_executable(voronoi_fixed voronoi_fixed.cpp)
-target_link_libraries(voronoi_fixed mathplot_examples)
+  add_executable(voronoi_fixed voronoi_fixed.cpp)
+  target_link_libraries(voronoi_fixed mathplot_examples)
 
-add_executable(voronoi_fixed_xz voronoi_fixed_xz.cpp)
-target_link_libraries(voronoi_fixed_xz mathplot_examples)
+  add_executable(voronoi_fixed_xz voronoi_fixed_xz.cpp)
+  target_link_libraries(voronoi_fixed_xz mathplot_examples)
 
-add_executable(voronoi_fixed_nearlyz voronoi_fixed_nearlyz.cpp)
-target_link_libraries(voronoi_fixed_nearlyz mathplot_examples)
+  add_executable(voronoi_fixed_nearlyz voronoi_fixed_nearlyz.cpp)
+  target_link_libraries(voronoi_fixed_nearlyz mathplot_examples)
 
-add_executable(healpix healpix.cpp)
-target_link_libraries(healpix mathplot_examples)
+  add_executable(healpix healpix.cpp)
+  target_link_libraries(healpix mathplot_examples)
+endif()
 
 add_executable(rectangle rectangle.cpp)
 target_link_libraries(rectangle mathplot_examples)

@@ -1,5 +1,5 @@
 ---
-title: morph::QuiverVisual
+title: mplot::QuiverVisual
 parent: VisualModel classes
 grand_parent: Reference
 permalink: /ref/visualmodels/quivervisual
@@ -7,9 +7,9 @@ layout: page
 nav_order: 20
 ---
 ```c++
-#include <morph/QuiverVisual.h>
+import mplot.quivervisual;
 ```
 
 # Quiver plots
 
-`morph::QuiverVisual` is a class for drawing quiver plots.
+`mplot::QuiverVisual` is a class for drawing quiver plots.

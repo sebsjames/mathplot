@@ -25,7 +25,7 @@ public:
     {
         auto sizer = new wxBoxSizer(wxVERTICAL);
 
-        // Adding the GL canvas, where all the mplotologica stuff will be drawn
+        // Adding the GL canvas, where all the mathplot stuff will be drawn
         sizer->Add (this->canvas, 1, wxEXPAND);
 
         auto bottomSizer = new wxBoxSizer(wxHORIZONTAL);
@@ -77,7 +77,7 @@ public:
             // This mandatory line of boilerplate code sets the parent pointer in GraphVisual and binds some functions
             this->canvas->v.bindmodel (gv);
             // Allow 3D
-            gv->twodimensional = false;
+            gv->twodimensional (false);
             // This works like numpy's linspace() (the 3 args are "start", "end" and "num"):
             this->x.linspace (-sm::mathconst<double>::pi, sm::mathconst<double>::pi, 100);
 

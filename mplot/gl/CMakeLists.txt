@@ -1,5 +1,10 @@
 # Header installation
 install(
-  FILES compute_manager.h shaders.h loadshaders_nomx.h loadshaders_mx.h texture.h version.h compute_manager_cli.h compute_shaderprog.h ssbo.h util_nomx.h util_mx.h
+  FILES
+  shaders.h
+  version.cppm
+  ssbo_mx.h
+  loadshaders_mx.h
+  util_mx.cppm
   DESTINATION ${CMAKE_INSTALL_PREFIX}/include/mplot/gl
   )

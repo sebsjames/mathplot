@@ -2,29 +2,30 @@
 // distributions and results of bootstrap. Edit examples/bootstrap.json to change the distribution
 // parameters.
 
+#include <memory>
+#include <iostream>
 #include <string>
+#include <cmath>
 #include <sstream>
+#include <random>
 
-#include <sm/vvec>
-#include <sm/bootstrap>
-#include <sm/random>
-#include <sm/histo>
+import sm.vvec;
+import sm.bootstrap;
+import sm.random;
+import sm.histo;
 
-#include <mplot/Visual.h>
-#include <mplot/GraphVisual.h>
-#include <sm/config>
+import mplot.visual;
+import mplot.graphvisual;
 
+// Test bootstrap computation of standard error of the mean for a distribution.
 int main()
 {
     int rtn = -1;
 
-    // Test bootstrap computation of standard error of the mean for a distribution.
-    sm::config conf ("../examples/bootstrap.json");
-
     // First, generate numbers from a normal distribution. Args of rand_normal constructor are mean, sigma.
-    double dist1_mean = conf.get<double>("dist1_mean", 5.0);
-    double dist1_sigma = conf.get<double>("dist1_sigma", 2.0);
-    unsigned int dist1_n = conf.get<unsigned int>("dist1_n", 1000);
+    double dist1_mean = 5.0;
+    double dist1_sigma = 1.0;
+    unsigned int dist1_n = 1000;
     sm::rand_normal<double, std::mt19937_64> rnorm (dist1_mean, dist1_sigma);
     sm::vvec<double> dist;
     dist.set_from (rnorm.get(dist1_n));
@@ -35,8 +36,8 @@ int main()
               << (dist.std()/std::sqrt(dist.size())) << std::endl;
 
     // Invoke the bootstrap to compute the standard error of the mean
-    unsigned int num_resamples = conf.get<unsigned int>("num_resamples", 1024);
-    double eom = sm::bootstrap<double>::error_of_mean (dist, num_resamples);
+    unsigned int num_resamples = 1024;
+    double eom = sm::bootstrap::error_of_mean<double> (dist, num_resamples);
     std::cout << "The bootstrapped, standard error of the mean is " << eom << std::endl;
 
     // Graph the distribution, with labels
@@ -46,7 +47,7 @@ int main()
     // GraphVisual<float> to display histo<T, float>
     sm::histo<double, float> h(dist, 100);
     auto gv = std::make_unique<mplot::GraphVisual<float>> (sm::vec<float>({-2,0,0}));
-    v.bindmodel (gv);
+    gv->set_parent (v.get_id());
     gv->setdata (h);
     gv->xlabel = "Value";
     gv->ylabel = "Proportion";
@@ -68,21 +69,21 @@ int main()
     }
 
     // Bootstrapped t-test
-    double dist2_mean = conf.get<double>("dist2_mean", 5.0);
-    double dist2_sigma = conf.get<double>("dist2_sigma", 2.0);
-    unsigned int dist2_n = conf.get<unsigned int>("dist2_n", 1000);
+    double dist2_mean = 5.2;
+    double dist2_sigma = 1.0;
+    unsigned int dist2_n = 1000;
     sm::rand_normal<double, std::mt19937_64> rnorm2 (dist2_mean, dist2_sigma);
     sm::vvec<double> dist2;
     dist2.set_from (rnorm2.get(dist2_n));
-    double eom2 = sm::bootstrap<double>::error_of_mean (dist2, num_resamples);
+    double eom2 = sm::bootstrap::error_of_mean<double> (dist2, num_resamples);
     std::cout << "Bootstrapped error of mean of dist2 is " << eom2 << std::endl;
 
-    sm::vec<double,2> asl = sm::bootstrap<double>::ttest_equalityofmeans (dist, dist2, num_resamples);
+    sm::vec<double,2> asl = sm::bootstrap::ttest_equalityofmeans<double> (dist, dist2, num_resamples);
     std::cout << "Achieved significance level: " << asl[0] << " (with minasl: " << asl[1] << ")\n";
 
     sm::histo<double, float> h2(dist2, 100);
     auto gv2 = std::make_unique<mplot::GraphVisual<float>> (sm::vec<float>({0,0,0}));
-    v.bindmodel (gv2);
+    gv2->set_parent (v.get_id());
     gv2->setdata(h); // Add both to second graph
     gv2->setdata (h2);
     gv2->xlabel = "Value";
@@ -104,7 +105,7 @@ int main()
         gv2->addLabel (bslbl, sm::vec<float>({1.1, 0.42, 0}), mplot::TextFeatures(0.05f));
         gv2->addLabel (std::string("ASL: ") + asl.str(), sm::vec<float>({1.1, 0.34, 0}), mplot::TextFeatures(0.05f));
         // A significance statement label
-        double sig_level = conf.get<double>("chosen_significance_level", 0.01);
+        double sig_level = 0.01;
         std::stringstream signif;
         if (asl[0] < asl[1]) {
             signif << "Discard the null hypothesis with significance level " << sig_level << ".\n"

@@ -1,14 +1,15 @@
 /*
  * Draw a line (made of a few segments)
  */
+#include <memory>
 
-#include <sm/vec>
-#include <sm/vvec>
-#include <mplot/Visual.h>
-#include <mplot/VisualModel.h>
+import sm.vec;
+import sm.vvec;
+import mplot.visual;
+import mplot.visualmodel;
 
-namespace mplot {
-
+namespace mplot
+{
     // A test VisualModel which draws some lines
     template<int glver = mplot::gl::version_4_1>
     struct LinestestVisual : public VisualModel<glver>
@@ -29,16 +30,16 @@ namespace mplot {
 
             this->computeFlatLine (p[0],        p[1],
                                    p[0],        p[2],
-                                   this->uz, mplot::colour::black, lth);
+                                   sm::vec<>::uz(), mplot::colour::black, lth);
             this->computeFlatLine (p[1],        p[2],
                                    p[0],        p[3],
-                                   this->uz, mplot::colour::crimson, lth);
+                                   sm::vec<>::uz(), mplot::colour::crimson, lth);
             this->computeFlatLine (p[2],        p[3],
                                    p[1],        p[4],
-                                   this->uz, mplot::colour::goldenrod1, lth);
+                                   sm::vec<>::uz(), mplot::colour::goldenrod1, lth);
             this->computeFlatLine (p[3],        p[4],
                                    p[2],        p[4],
-                                   this->uz, mplot::colour::dodgerblue2, lth);
+                                   sm::vec<>::uz(), mplot::colour::dodgerblue2, lth);
 #else
             p[0] = {0,    0,   0};
             p[1] = {1,    0,   1};
@@ -46,10 +47,10 @@ namespace mplot {
 
             this->computeFlatLine (p[0],        p[1],
                                    p[0],        p[2],
-                                   this->uy, mplot::colour::black, lth);
+                                   sm::vec<>::uy(), mplot::colour::black, lth);
             this->computeFlatLine (p[1],        p[2],
                                    p[0],        p[2],
-                                   this->uy, mplot::colour::crimson, lth);
+                                   sm::vec<>::uy(), mplot::colour::crimson, lth);
 
 #endif
         }
@@ -63,9 +64,8 @@ int main()
     mplot::Visual v(1024, 768, "Lines");
     v.coordArrowsInScene (true);
     auto vm = std::make_unique<mplot::LinestestVisual<>>();
-    v.bindmodel (vm);
+    vm->set_parent (v.get_id());
     vm->finalize();
     v.addVisualModel (vm);
     v.keepOpen();
-    return 0;
 }

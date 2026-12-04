@@ -5,14 +5,18 @@
 #include <array>
 #include <stdexcept>
 #include <string>
+#include <memory>
 
-#include <sm/vec>
-#include <sm/quaternion>
-#include <sm/mat44>
+import sm.vec;
+import sm.quaternion;
+import sm.mat;
 
-#include <mplot/Visual.h>
-#include <mplot/ColourMap.h>
-#include <mplot/VectorVisual.h>
+import mplot.visual;
+import mplot.colour;
+import mplot.colourmap;
+import mplot.textfeatures;
+
+import mplot.vectorvisual;
 
 int main()
 {
@@ -24,7 +28,7 @@ int main()
     sm::vec<float> offset = {1,0,0};
 
     auto vvm = std::make_unique<mplot::VectorVisual<float, 3>>(offset);
-    v.bindmodel (vvm);
+    vvm->set_parent (v.get_id());
     vvm->thevec = {1,1,1};
     vvm->fixed_colour = true;
     vvm->single_colour = mplot::colour::crimson;
@@ -33,11 +37,11 @@ int main()
     auto ptr = v.addVisualModel (vvm);
 
     vvm = std::make_unique<mplot::VectorVisual<float, 3>>(-offset);
-    v.bindmodel (vvm);
+    vvm->set_parent (v.get_id());
     vvm->thevec = {1,1,1};
     vvm->fixed_colour = true;
     vvm->single_colour = mplot::colour::royalblue;
-    vvm->addLabel ("Rotn by mat44", {-0.8, -0.5, 0}, mplot::TextFeatures(0.1f));
+    vvm->addLabel ("Rotn by 4x4 mat", {-0.8, -0.5, 0}, mplot::TextFeatures(0.1f));
     vvm->finalize();
     auto ptr2 = v.addVisualModel (vvm);
 
@@ -49,7 +53,7 @@ int main()
     // Set up a rotation about the z axis
     sm::quaternion<float> qr (axis, angle_per_frame);
 
-    sm::mat44<float> tf;
+    auto tf = sm::mat<float, 4>::identity();
     tf.rotate (axis, angle_per_frame);
 
     while (!v.readyToFinish()) {

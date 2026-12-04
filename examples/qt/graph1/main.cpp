@@ -9,8 +9,8 @@ int main (int argc, char **argv)
     QApplication app(argc, argv);
 
     // Create widget. The GL version to be used is set inside viswidget. It's accessible as
-    // mplot::qt::gl_version.
-    mplot::qt::viswidget widget;
+    // mplot::qt::gl_version. You have to give an index to your widget (0 for the first, 1 for the next one, etc)
+    mplot::qt::viswidget<0> widget;
     // Calling show ensures initializeGL() method gets called. The alternative to
     // calling show() at the start of the main() function, is to set viswidget's
     // buildmodels callback (see app2).
@@ -23,7 +23,7 @@ int main (int argc, char **argv)
     // This mandatory line of boilerplate code sets the parent pointer in GraphVisual and binds some functions
     widget.v.bindmodel (gv);
     // Allow 3D
-    gv->twodimensional = false;
+    gv->twodimensional (false);
     // Data for the x axis. A vvec is like std::vector, but with built-in maths methods
     sm::vvec<double> x;
     // This works like numpy's linspace() (the 3 args are "start", "end" and "num"):

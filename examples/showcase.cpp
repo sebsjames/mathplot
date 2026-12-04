@@ -1,17 +1,22 @@
 // A showcase of different visual models
+#include <memory>
+#include <string>
+#include <cmath>
+#include <vector>
 
-#include <sm/vvec>
-#include <sm/mathconst>
-#include <sm/hexgrid>
-#include <sm/grid>
+import sm.mathconst;
+import sm.vvec;
+import sm.grid;
+import sm.hexgrid;
 
-#include <mplot/loadpng.h>
-#include <mplot/Visual.h>
-#include <mplot/GraphVisual.h>
-#include <mplot/HexGridVisual.h>
-#include <mplot/GridVisual.h>
-#include <mplot/TriaxesVisual.h>
-#include <mplot/ScatterVisual.h>
+import mplot.loadpng;
+import mplot.unicode;
+import mplot.visual;
+import mplot.graphvisual;
+import mplot.hexgridvisual;
+import mplot.gridvisual;
+import mplot.axesvisual;
+import mplot.scattervisual;
 
 // A simple Izhikevich neuron model class used below
 struct izhi
@@ -84,7 +89,7 @@ int main()
 {
     namespace uc = mplot::unicode;
 
-    mplot::Visual v(1920, 1080, "mplotologica showcase");
+    mplot::Visual v(1920, 1080, "mathplot showcase");
     v.setSceneTrans (sm::vec<float,3>({1.30124f, -0.730136f, -8.2f}));
     v.lightingEffects();
 
@@ -93,7 +98,7 @@ int main()
      */
     {
         auto gv1 = std::make_unique<mplot::GraphVisual<double>> (sm::vec<float>({0,1,0}));
-        v.bindmodel (gv1);
+        gv1->set_parent (v.get_id());
         gv1->axisstyle = mplot::axisstyle::twinax;
         gv1->setsize (1.6, 1.6);
         sm::vvec<double> x;
@@ -114,18 +119,18 @@ int main()
      */
     {
         sm::hexgrid hg(0.06f, 3.0f, 0.0f);
-        hg.setCircularBoundary (0.6f);
+        hg.set_circular_boundary (0.6f);
         // Make some dummy data (a sine wave) to make an interesting surface
         std::vector<float> data(hg.num(), 0.0f);
-        for (unsigned int ri=0; ri<hg.num(); ++ri) {
+        for (unsigned int ri = 0; ri < hg.num(); ++ri) {
             data[ri] = 0.05f + 0.15f*std::sin(10.0f*hg.d_x[ri]) * std::sin(1.8f*hg.d_y[ri]) ; // Range 0->1
         }
-        auto hgv = std::make_unique<mplot::HexGridVisual<float,mplot::gl::version_4_1>>(&hg, sm::vec<float>({-2,-0.5,0}));
-        v.bindmodel (hgv);
+        auto hgv = std::make_unique<mplot::HexGridVisual<float, sm::hexalign::point_up, mplot::gl::version_4_1>>(&hg, sm::vec<float>{-2.0f, -0.5f, 0.0f});
+        hgv->set_parent (v.get_id());
         hgv->setScalarData (&data);
         hgv->cm.setType (mplot::ColourMapType::Inferno);
         hgv->hexVisMode = mplot::HexVisMode::HexInterp; // Or mplot::HexVisMode::Triangles for a smoother surface plot
-        hgv->addLabel ("mplot::HexGridVisual", sm::vec<float>({0,-0.7,0}), mplot::TextFeatures(0.05));
+        hgv->addLabel ("mplot::HexGridVisual", sm::vec<float>{0.0f, -0.7f, 0.0f}, mplot::TextFeatures(0.05f));
         hgv->finalize();
         v.addVisualModel (hgv);
     }
@@ -148,7 +153,7 @@ int main()
         }
         sm::vec<float, 3> offset = { -1.1f, -1.0f, 0.0f };
         auto gv = std::make_unique<mplot::GridVisual<float>>(&grid, offset);
-        v.bindmodel (gv);
+        gv->set_parent (v.get_id());
         gv->gridVisMode = mplot::GridVisMode::Columns;
         gv->setScalarData (&data);
         gv->cm.setType (mplot::ColourMapType::Twilight);
@@ -172,7 +177,7 @@ int main()
 
         // Now visualise with a GridVisual
         auto gv2 = std::make_unique<mplot::GridVisual<float>>(&g2, sm::vec<float>({0.2,-0.5,0}));
-        v.bindmodel (gv2);
+        gv2->set_parent (v.get_id());
         gv2->gridVisMode = mplot::GridVisMode::Pixels;
         gv2->setScalarData (&image_data);
         gv2->cm.setType (mplot::ColourMapType::GreyscaleInv);
@@ -181,12 +186,12 @@ int main()
         gv2->finalize();
         v.addVisualModel (gv2);
         auto gv3 = std::make_unique<mplot::GridVisual<float>>(&g2, sm::vec<float>({0.2,-1,0}));
-        v.bindmodel (gv3);
+        gv3->set_parent (v.get_id());
         gv3->gridVisMode = mplot::GridVisMode::Columns;
         gv3->interpolate_colour_sides (true);
         gv3->setScalarData (&image_data);
         gv3->cm.setType (mplot::ColourMapType::Plasma);
-        gv3->zScale.setParams (0.1, 0); // Reduce height in 'z'
+        gv3->zScale.set_params (0.1, 0); // Reduce height in 'z'
         gv3->addLabel ("mplot::GridVisual (columns)", sm::vec<float>({0,-0.1,0}), mplot::TextFeatures(0.05));
         gv3->finalize();
         v.addVisualModel (gv3);
@@ -201,8 +206,8 @@ int main()
      */
     // First the Triaxes:
     auto scat_offs = sm::vec<float>({-4,-1.0,0});
-    auto tav = std::make_unique<mplot::TriaxesVisual<float>>(scat_offs);
-    v.bindmodel (tav);
+    auto tav = std::make_unique<mplot::AxesVisual<float, 3>>(scat_offs);
+    tav->set_parent (v.get_id());
     tav->axisstyle = mplot::axisstyle::L;
     // Specify axes min and max with a min and max vector
     //                                         x      y       z
@@ -216,7 +221,7 @@ int main()
     v.addVisualModel (tav);
     // Second the scatter vis:
     auto sv = std::make_unique<mplot::ScatterVisual<float>> (scat_offs);
-    v.bindmodel (sv);
+    sv->set_parent (v.get_id());
     sm::vvec<sm::vec<float, 3>> points(20*20);
     sm::vvec<float> data(20*20);
     sv->setDataCoords (&points);
@@ -280,8 +285,8 @@ int main()
     // Graph membrane voltage vs. time
     sm::vec<float> izoff = {-4, 1, 0};
     auto gv = std::make_unique<mplot::GraphVisual<float>> (sm::vec<float>({0,0,0})+izoff);
-    v.bindmodel (gv);
-    gv->twodimensional = twodee;
+    gv->set_parent (v.get_id());
+    gv->twodimensional (twodee);
     gv->setsize (1,0.8);
     gv->xlabel = "t";
     gv->ylabel = "v";
@@ -294,8 +299,8 @@ int main()
 
     // Graph u(t)
     auto gu = std::make_unique<mplot::GraphVisual<float>> (sm::vec<float>({0,1.1,0})+izoff);
-    v.bindmodel (gu);
-    gu->twodimensional = twodee;
+    gu->set_parent (v.get_id());
+    gu->twodimensional (twodee);
     gu->setsize (1,0.5);
     gu->xlabel = "t";
     gu->ylabel = "u";
@@ -311,8 +316,8 @@ int main()
     // Graph nullclines, u vs v and vector field
     ds.showlines = false;
     auto gp = std::make_unique<mplot::GraphVisual<float>> (sm::vec<float>({1.5,0,0})+izoff);
-    v.bindmodel (gp);
-    gp->twodimensional = twodee;
+    gp->set_parent (v.get_id());
+    gp->twodimensional (twodee);
     gp->setsize (1.6, 1.6);
     gp->xlabel = "v";
     gp->ylabel = "u";
@@ -331,8 +336,9 @@ int main()
     // Plot quivs within graphvisual
     ds.datalabel = "quivs";
     ds.quiver_gain = { 0.08f, 0.8f, 1.0f };
+    ds.quiver_gain *= 12.0f;
     gp->quiver_setlog();
-    ds.quiver_colourmap.setType (mplot::ColourMapType::Jet);
+    ds.colourmap.setType (mplot::ColourMapType::Jet);
     ds.quiver_conewidth = 1.8f;
     //ds.quiver_thickness_gain = 0.6f; // make arrows a bit thinner
     ds.markerstyle = mplot::markerstyle::quiver;

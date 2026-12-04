@@ -5,98 +5,83 @@
 # Header installation (list from ls *.h* -1, then re-ordered into functionality groups)
 install(
   FILES
-  colour.h
-  ColourMap.h
-  ColourMap_Lists.h
-  colourmaps_cet.h
-  colourmaps_crameri.h
-  GridFeatures.h
-  keys.h
+  AxesVisual.cppm
+  BezCurvePathVisual.cppm
+  BoolVisual.cppm
+  CartGridVisual.cppm
+  CMakeLists.txt
+  ColourBarVisual.cppm
+  colour.cppm
+  ColourMap.cppm
+  ColourMap_Lists.cppm
+  colourmaps_cet.cppm
+  colourmaps_crameri.cppm
+  ConeVisual.cppm
+  CoordArrows.cppm
+  CurvyTellyVisual.cppm
+  CyclicColourVisual.cppm
+  DatasetStyle.cppm
+  DoubleHexGridVisual.cppm
+  GeodesicVisualCE.cppm
+  GeodesicVisual.cppm
+  graphing.cppm
+  graphstyles.cppm
+  GraphVisual.cppm
+  GratingVisual.cppm
+  GridVisual.cppm
+  HealpixVisual.cppm
+  HexGridVisual.cppm
+  HSVWheelVisual.cppm
+  IcosaVisual.cppm
+  InstancedScatterVisual.cppm
+  keys.cppm
+  LengthscaleVisual.cppm
   lenthe_colormap.hpp
-  loadpng.h
+  loadpng.cppm
   lodepng.h
-  Mnist.h
-  ReadCurves.h
-  tools.h
-  unicode.h
-  version.h
-
-  DatasetStyle.h
-  graphing.h
-  graphstyles.h
-  TextFeatures.h
-  TextGeometry.h
-
-  VisualCommon.h
-  VisualFont.h
-  VisualDefaultShaders.h
-
-  VisualFaceBase.h
-  VisualFaceNoMX.h
-  VisualFaceMX.h
-
-  VisualResourcesBase.h
-  VisualResourcesNoMX.h
-  VisualResourcesMX.h
-
-  VisualGlfw.h
-
-  VisualBase.h
-  VisualOwnableNoMX.h
-  VisualOwnableMX.h
-  VisualNoMX.h
-  VisualMX.h
-  Visual.h
-
-  VisualModelBase.h
-  VisualModelImplNoMX.h
-  VisualModelImplMX.h
-  VisualModel.h
-
-  VisualDataModel.h
-
-  VisualTextModelBase.h
-  VisualTextModelImplNoMX.h
-  VisualTextModelImplMX.h
-  VisualTextModel.h
-
-  CartGridVisual.h
-  ColourBarVisual.h
-  ConeVisual.h
-  ConfigVisual.h
-  CoordArrows.h
-  CurvyTellyVisual.h
-  CyclicColourVisual.h
-  GeodesicVisualCE.h
-  GeodesicVisual.h
-  GraphVisual.h
-  GratingVisual.h
-  GridVisual.h
-  HealpixVisual.h
-  HexGridVisual.h
-  HSVWheelVisual.h
-  IcosaVisual.h
-  LengthscaleVisual.h
-  PointRowsMeshVisual.h
-  PointRowsVisual.h
-  PolarVisual.h
-  PolygonVisual.h
-  QuadsMeshVisual.h
-  QuadsVisual.h
-  QuiverVisual.h
-  RectangleVisual.h
-  RhomboVisual.h
-  RingVisual.h
-  RodVisual.h
-  ScatterVisual.h
-  SphereVisual.h
-  TriangleVisual.h
-  TriaxesVisual.h
-  TriFrameVisual.h
-  TxtVisual.h
-  VectorVisual.h
-  VerticesVisual.h
-  VoronoiVisual.h
+  mathplot-config.cmake
+  NavMesh.cppm
+  NormalsVisual.cppm
+  PointRowsMeshVisual.cppm
+  PointRowsVisual.cppm
+  PolarVisual.cppm
+  PolygonVisual.cppm
+  QuadsMeshVisual.cppm
+  QuadsVisual.cppm
+  QuiverVisual.cppm
+  RectangleVisual.cppm
+  RhomboVisual.cppm
+  RingVisual.cppm
+  RodVisual.cppm
+  ScalarVisual.cppm
+  ScatterVisual.cppm
+  SphereVisual.cppm
+  SphericalProjectionVisual.cppm
+  TextFeatures.cppm
+  TextGeometry.cppm
+  tools.cppm
+  TriangleVisual.cppm
+  TriFrameVisual.cppm
+  TxtVisual.cppm
+  unicode.cppm
+  VectorVisual.cppm
+  version.cppm
+  VerticesVisual.cppm
+  VisualCommon.cppm
+  Visual.cppm
+  VisualDataModel.cppm
+  VisualDefaultShaders.hpp
+  VisualFaceAsm.cpp
+  VisualFaceAsm.hpp
+  VisualFace.cppm
+  VisualFont.cppm
+  VisualGlfw.cppm
+  VisualModel.cppm
+  VisualOwnable.cppm
+  VisualResources.cppm
+  VisualTextModel.cppm
+  VoronoiVisual.cppm
+  win_t.cppm
 
   DESTINATION ${CMAKE_INSTALL_PREFIX}/include/mplot
 )
@@ -106,21 +91,21 @@ if(WIN32)
   add_subdirectory(fonts)
 endif()
 
+# Build a small library containing the mathplot font binaries
+add_library(mplot_fontdata VisualFaceAsm.cpp)
+target_include_directories(mplot_fontdata AFTER PRIVATE ${PROJECT_SOURCE_DIR})
+
 # There are also headers in sub directories
 add_subdirectory(gl) # GL common and compute code
 add_subdirectory(glad) # GLAD header library
-add_subdirectory(healpix) # Public, but slightly modified HEALPix headers
-
-# And the jcvoronoi code
-add_subdirectory(jcvoronoi)
 
 # The Visual-in-a-Qt-Widget code
 add_subdirectory(qt)
 # wxWindows
 add_subdirectory(wx)
 
-# Compound ray glue code
-add_subdirectory(compoundray)
+# FPS profiling
+add_subdirectory(fps)
 
 # Install the EXPORT so that mathplot has its own .cmake file and find_package(mathplot) should work
 install(FILES mathplot-config.cmake DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/cmake/mathplot)

@@ -2,13 +2,15 @@
  * Histogram example
  */
 
+#include <memory>
 #include <iostream>
-#include <sm/mathconst>
-#include <sm/vec>
-#include <sm/vvec>
-#include <sm/histo>
-#include <mplot/Visual.h>
-#include <mplot/GraphVisual.h>
+#include <cmath>
+#include <format>
+#include <sstream>
+
+import sm.vvec;
+import mplot.visual;
+import mplot.graphvisual;
 
 int main()
 {
@@ -29,20 +31,43 @@ int main()
     sm::histo<int, float> h(inumbers, 30);
 #if 0
     // Setting a manual datarange can be useful if you are comparing histograms with different data:
-    sm::histo<int, float> h(inumbers, 30, sm::range<int>{-2000, 2000});
+    sm::histo<int, float> h(inumbers, 30, sm::interval<int>{-2000, 2000});
 #endif
 
     // Set up a mplot::Visual for a graph
-    mplot::Visual v(1024, 768, "Histogram");
+    mplot::Visual v(1024, 768, "Histograms");
     v.setSceneTrans (sm::vec<float,3>({-0.539211f, -0.401911f, -2.8f}));
 
-    // Create a new GraphVisual with offset within the scene of 0,0,0. Note the type for
-    // the GraphVisual has to match the *second* template type for the histo.
-    auto gv = std::make_unique<mplot::GraphVisual<float>> (sm::vec<float>({0,0,0}));
-    v.bindmodel (gv);
-    gv->setdata (h); // to become gv->add_bargraph (h [,mplot::colour::darkorchid1] [,mplot::colour::orchid2])
+    constexpr float gw = 1.4f;
+
+    // Create a new GraphVisual. Note the type for the GraphVisual has to match the *second*
+    // template type for the histo.
+    auto gv = std::make_unique<mplot::GraphVisual<float>> (sm::vec<float>{-gw});
+    gv->set_parent (v.get_id());
+
+    // 3rd argument to setdata (histo,...) allows you to choose what will be plotted
+    gv->setdata (h, "", mplot::histo_view::counts);
+    gv->ylabel = std::format("Counts (sum {})", h.counts.sum()) ;
     gv->xlabel = "1000 sin(x)";
-    gv->ylabel = "Proportion";
+    gv->finalize();
+    v.addVisualModel (gv);
+
+    gv = std::make_unique<mplot::GraphVisual<float>> (sm::vec<float>{0});
+    gv->set_parent (v.get_id());
+    // In this graph, plot probabilty densities (== proportions / bin_width)
+    gv->setdata (h, "", mplot::histo_view::densities);
+    gv->ylabel = std::format("Prob. density (sum {})", h.densities.sum());
+    gv->xlabel = "1000 sin(x)";
+    gv->finalize();
+    v.addVisualModel (gv);
+
+    gv = std::make_unique<mplot::GraphVisual<float>> (sm::vec<float>{gw});
+    gv->set_parent (v.get_id());
+    // gv->setdata (h) is equivalent to gv->setdata (h, "", mplot::histo_view::proportions)
+    gv->setdata (h);
+    gv->ylabel = "Count proportions";
+    gv->ylabel = std::format("Count proportions (sum {})", h.proportions.sum()) ;
+    gv->xlabel = "1000 sin(x)";
     gv->finalize();
     v.addVisualModel (gv);
 

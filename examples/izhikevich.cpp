@@ -3,14 +3,12 @@
  * equations as published in Izhikevich, Simple Model of Spiking Neurons, IEEE Transactions on
  * Neural Networks, Vol. 14. No. 6, 2003.
  */
+#include <cstdint>
+#include <memory>
+#include <string>
 
-#include <sm/vec>
-#include <sm/vvec>
-#include <sm/range>
-#include <sm/grid>
-#include <mplot/Visual.h>
-#include <mplot/GraphVisual.h>
-#include <sm/config>
+import mplot.visual;
+import mplot.graphvisual;
 
 // A simple Izhikevich neuron model class
 struct izhi
@@ -52,7 +50,7 @@ struct izhi
     {
         u_nc.resize (Vn.size(), 0.0f);
         v_nc.resize (Vn.size(), 0.0f);
-        for (unsigned int i = 0; i < Vn.size(); ++i) {
+        for (std::uint32_t i = 0; i < Vn.size(); ++i) {
             v_nc[i] = A * Vn[i] * Vn[i] + B * Vn[i] + C + I / SI;
             u_nc[i] = Vn[i] * b;
         }
@@ -63,9 +61,9 @@ struct izhi
     {
         if (_u.size() != _v.size()) { return; }
         vecfield.resize (_u.size() * _v.size(), {0,0});
-        for (unsigned int j = 0; j < _u.size(); ++j) {
-            unsigned int shft = j * _v.size();
-            for (unsigned int i = 0; i < _v.size(); ++i) {
+        for (std::uint32_t j = 0; j < _u.size(); ++j) {
+            std::uint32_t shft = j * _v.size();
+            for (std::uint32_t i = 0; i < _v.size(); ++i) {
                 vecfield[i + shft] = { this->dv (_u[j], _v[i]), this->du (_u[j], _v[i]) };
             }
         }
@@ -75,7 +73,7 @@ struct izhi
 
 int main()
 {
-    constexpr unsigned int N = 1000; // How many steps to run
+    constexpr std::uint32_t N = 1000; // How many steps to run
     constexpr bool twodee = false;   // Should graphs be 2D only or rotatable?
 
     /*
@@ -87,36 +85,16 @@ int main()
     sm::vvec<float> v(N, 0.0f);
     izhi iz;
 
-    // Set izhi params from config
-    std::string jsonfile ("../examples/izhikevich.json");
-    sm::config config(jsonfile);
-    if (config.ready) {
-        // Parameters
-        iz.a = config.getFloat ("a", iz.a);
-        iz.b = config.getFloat ("b", iz.b);
-        iz.c = config.getFloat ("c", iz.c);
-        iz.d = config.getFloat ("d", iz.d);
-        iz.A = config.getFloat ("A", iz.A);
-        iz.B = config.getFloat ("B", iz.B);
-        iz.C = config.getFloat ("C", iz.C);
-        iz.T = config.getFloat ("T", iz.C);
-        iz.SI = config.getFloat ("SI", iz.SI);
-        iz.vpeak = config.getFloat ("vpeak", iz.vpeak);
-        // Initial values of state vars
-        iz.u = config.getFloat ("u0", iz.u);
-        iz.v = config.getFloat ("v0", iz.v);
-    }
-
     // Run sim
-    for (unsigned int i = 0; i < N; ++i) {
+    for (std::uint32_t i = 0; i < N; ++i) {
         iz.step();
         v[i] = iz.v;
         u[i] = iz.u;
     }
     // Find range of the state variables u and v for plotting
-    sm::range<float> v_range = v.range();
+    sm::interval<float> v_range = v.range();
     if (v_range.max > iz.vpeak) { v_range.max = iz.vpeak; }
-    sm::range<float> u_range = u.range();
+    sm::interval<float> u_range = u.range();
 
     /*
      * Compute nullclines
@@ -132,7 +110,7 @@ int main()
      * Compute du/dv vector field
      */
 
-    static constexpr size_t qN = 50;
+    static constexpr std::uint32_t qN = 50;
     sm::vvec<float> qurng; // y axis
     sm::vvec<float> qvrng; // x axis
     qvrng.linspace (v_range.min, v_range.max, qN);
@@ -145,7 +123,7 @@ int main()
         (u_range.span()) / (qN-1)
     };
     sm::vec<float, 2> gridzero = { v_range.min, u_range.min };
-    sm::grid<unsigned int, float> grid (qN, qN, gridspacing, gridzero);
+    sm::grid<std::uint32_t, float> grid (qN, qN, gridspacing, gridzero);
 
     /*
      * Visualize results
@@ -168,8 +146,8 @@ int main()
 
     // Graph membrane voltage vs. time
     auto gv = std::make_unique<mplot::GraphVisual<float>> (sm::vec<float>({-0.5,-0.5,0}));
-    vis.bindmodel (gv);
-    gv->twodimensional = twodee;
+    gv->set_parent (vis.get_id());
+    gv->twodimensional (twodee);
     gv->setsize (1,0.8);
     gv->xlabel = "t";
     gv->ylabel = "v";
@@ -180,8 +158,8 @@ int main()
 
     // Graph u(t)
     auto gu = std::make_unique<mplot::GraphVisual<float>> (sm::vec<float>({-0.5,0.6,0}));
-    vis.bindmodel (gu);
-    gu->twodimensional = twodee;
+    gu->set_parent (vis.get_id());
+    gu->twodimensional (twodee);
     gu->setsize (1,0.5);
     gu->xlabel = "t";
     gu->ylabel = "u";
@@ -194,8 +172,8 @@ int main()
     // Graph nullclines, u vs v and vector field
     ds.showlines = false;
     auto gp = std::make_unique<mplot::GraphVisual<float>> (sm::vec<float>({0.9,-0.5,0}));
-    vis.bindmodel (gp);
-    gp->twodimensional = twodee;
+    gp->set_parent (vis.get_id());
+    gp->twodimensional (twodee);
     gp->setsize (1.6,1.6);
 
     // Fix plotting range
@@ -226,13 +204,13 @@ int main()
     ds.quiver_gain = { 0.01f, 0.1f, 1.0f };
     // ...and then if the lengths should be log-scaled, call quiver_setlog()
     gp->quiver_setlog();
-    ds.quiver_colourmap.setType (mplot::ColourMapType::Batlow);
+    ds.colourmap.setType (mplot::ColourMapType::Batlow);
     ds.quiver_conewidth = 1.8f;
     ds.quiver_arrowhead_prop = 0.35f;
     ds.quiver_thickness_gain = 1.5f;
     ds.markerstyle = mplot::markerstyle::quiver;
-    //ds.quiver_flagset.set (static_cast<unsigned int>(mplot::quiver_flags::show_zeros));
-    //ds.quiver_flagset.set (static_cast<unsigned int>(mplot::quiver_flags::marker_sphere));
+    //ds.quiver_flagset.set (static_cast<std::uint32_t>(mplot::quiver_flags::show_zeros));
+    //ds.quiver_flagset.set (static_cast<std::uint32_t>(mplot::quiver_flags::marker_sphere));
     gp->setdata (grid, du_dv_vecfield, ds);
     gp->finalize();
     vis.addVisualModel (gp);

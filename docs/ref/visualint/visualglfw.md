@@ -1,5 +1,5 @@
 ---
-title: morph::VisualGlfw
+title: mplot::VisualGlfw
 parent: Internal classes
 grand_parent: Reference
 permalink: /ref/visualint/visualglfw
@@ -7,11 +7,11 @@ layout: page
 nav_order: 7
 ---
 ```c++
-#include <morph/VisualGlfw.h>
+import mplot.visualglfw;
 ```
 
 `VisualGlfw` is a singleton class that manages start up and shutdown
 of the GLFW3 windowing system.
 
-This class is a morphologica-internal class and there is typically no
-access of its methods in morphologica client code.
+This class is a mathlplot-internal class and there is typically no
+access of its methods in mathplot client code.

@@ -1,7 +1,6 @@
 {
     "name": "mathplot",
     "dependencies": [
-        "armadillo",
         {
           "name": "egl",
           "platform": "linux"
@@ -12,9 +11,6 @@
         },
         "freetype",
         "glfw3",
-        "hdf5",
-        "nlohmann-json",
-        "opengl",
-        "rapidxml"
+        "opengl"
     ]
 }

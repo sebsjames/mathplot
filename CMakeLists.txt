@@ -1,4 +1,5 @@
-cmake_minimum_required(VERSION 3.14)
+# 3.28.5: C++20 modules support 3.30 gives C++23 import std;
+cmake_minimum_required(VERSION 3.28.5)
 
 # --- vcpkg
 if(DEFINED ENV{VCPKG_ROOT} AND NOT DEFINED CMAKE_TOOLCHAIN_FILE)
@@ -6,72 +7,60 @@ if(DEFINED ENV{VCPKG_ROOT} AND NOT DEFINED CMAKE_TOOLCHAIN_FILE)
     set(CMAKE_TOOLCHAIN_FILE "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake" CACHE STRING "")
 endif()
 
-project(mathplot)
+# For future import std; support
+# set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "d0edc3af-4c50-42ea-a356-e2862fe7a444")
+
+project(mathplot LANGUAGES CXX C)
+
 # Note that the project version is encoded in mplot/version.h and not in this CMakeLists.txt
 
 message(STATUS "Install prefix: ${CMAKE_INSTALL_PREFIX}")
 message(STATUS "  (This can be changed with `cmake -DCMAKE_INSTALL_PREFIX=/some/place`")
 
-#
-# The base C++ version in mathplot is current C++-17 but I am considering C++20 or 23
-#
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)
 
-include(CheckIncludeFileCXX) # CHECK_INCLUDE_FILE_CXX will be used in later scripts
-
-# If I *require* std::format, I can start using it across mathplot. That
-# limits us to gcc-13 on Ubuntu (though it's the libc++ that contains
-# <format>). For now, test and use it only in examples.
-check_include_file_cxx(format HAVE_STD_FORMAT)
-if(NOT HAVE_STD_FORMAT)
-  message(INFO " Your compiler does not appear to provide std::format, some examples won't build.")
-  message(INFO " In future, <format> may be required across mathplot.")
-endif()
+# For future import std; support
+# set(CMAKE_CXX_EXTENSIONS ON)
+# Tell CMake that we explicitly want `import std`. This will initialize the
+# property on all targets declared after this to 1
+# set(CMAKE_CXX_MODULE_STD 1)
 
 # Add the host definition to CXXFLAGS along with other switches
-if (APPLE)
-  set(CMAKE_CXX_FLAGS "-Wall -g -O3")
-else()
-  if(CMAKE_CXX_COMPILER_ID MATCHES MSVC OR CMAKE_CXX_COMPILER_FRONTEND_VARIANT MATCHES MSVC)
-    # Set flags for Windows.
-    # -DNOMINMAX to prefer std::min and std::max
-    # /EHsc required for use of exceptions
-    # /Zc:__cplusplus ensures __cplusplus define does not lie
-    # /constexpr:steps is equivalent to -fconstexpr-steps or -fconstexpr-ops-limit
-    if(CMAKE_CXX_COMPILER_ID MATCHES MSVC)
-      set(CMAKE_CXX_FLAGS "-DNOMINMAX /EHsc /Zc:__cplusplus /constexpr:steps500000000")
+if(CMAKE_CXX_COMPILER_ID MATCHES MSVC OR CMAKE_CXX_COMPILER_FRONTEND_VARIANT MATCHES MSVC)
+  # Set flags for Windows.
+  # -DNOMINMAX to prefer std::min and std::max
+  # /EHsc required for use of exceptions
+  # /Zc:__cplusplus ensures __cplusplus define does not lie
+  # /constexpr:steps is equivalent to -fconstexpr-steps or -fconstexpr-ops-limit
+  if(CMAKE_CXX_COMPILER_ID MATCHES MSVC)
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DNOMINMAX /EHsc /Zc:__cplusplus /constexpr:steps500000000")
+  else()
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DNOMINMAX /EHsc /Zc:__cplusplus /clang:-fconstexpr-steps=500000000")
+  endif()
+elseif(CMAKE_CXX_COMPILER_ID MATCHES Intel)
+  # To use Intel compiler, you can call cmake as: `cmake -DCMAKE_CXX_COMPILER=icpc ..` or `CXX=icpc cmake ..`
+  message(WARNING "Intel compiler has not been tested for some time")
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -g -std=c++20 -xHOST -O3")
+else() # GCC or Clang
+  if(CMAKE_CXX_COMPILER_ID MATCHES GNU)
+    if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 15.2)
+      message("-- GCC version OK. (require 15.2+)")
     else()
-      set(CMAKE_CXX_FLAGS "-DNOMINMAX /EHsc /Zc:__cplusplus /clang:-fconstexpr-steps=500000000")
-    endif()
-  elseif(CMAKE_CXX_COMPILER_ID MATCHES Intel)
-    # To use Intel compiler, you can call cmake as: `cmake -DCMAKE_CXX_COMPILER=icpc ..` or `CXX=icpc cmake ..`
-    message(WARNING "Intel compiler has not been tested for some time")
-    set(CMAKE_CXX_FLAGS "-Wall -g -std=c++20 -xHOST -O3")
-  else() # GCC or Clang
-    if(CMAKE_CXX_COMPILER_ID MATCHES GNU)
-      # Add compiler version check, to ensure gcc is version 11 or later.
-      if(CMAKE_CXX_COMPILER_VERSION VERSION_LESS 11)
-        message(FATAL_ERROR "GCC version must be at least 11")
-      else()
-        message(STATUS "GCC version ${CMAKE_CXX_COMPILER_VERSION} OK!")
-      endif()
-    endif()
-    set(COMPREHENSIVE_WARNING_FLAGS "-Wall -Wextra -Wpedantic -pedantic-errors -Werror -Wfatal-errors -Wno-psabi")
-    set(CMAKE_CXX_FLAGS "-g ${COMPREHENSIVE_WARNING_FLAGS} -O3")
-    if(CMAKE_CXX_COMPILER_ID MATCHES GNU)
-      # Make it possible to compile complex constexpr functions (gcc only)
-      set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fconstexpr-ops-limit=5000000000")
-    else()
-      set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fconstexpr-steps=500000000")
+      message(WARNING "GCC version 15.2+ is required to compile this project. Alternatively, try clang-20+")
     endif()
   endif()
-endif()
-
-# If you tell the code you have std::format, then it may use it
-if(HAVE_STD_FORMAT)
-  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DMPLOT_HAVE_STD_FORMAT")
+  # Warnings we suppress:
+  # -Wpsabi -- Reason forgotten
+  # -Wunknown-pragmas -- because sm::grid has some '#pragma omp' accelerated methods that we don't need in these examples
+  set(COMPREHENSIVE_WARNING_FLAGS "-Wall -Wextra -Wpedantic -pedantic-errors -Werror -Wfatal-errors -Wno-psabi -Wno-unknown-pragmas")
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g ${COMPREHENSIVE_WARNING_FLAGS} -O3")
+  if(CMAKE_CXX_COMPILER_ID MATCHES GNU)
+    # Make it possible to compile complex constexpr functions (gcc only)
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fconstexpr-ops-limit=5000000000")
+  else()
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fconstexpr-steps=500000000")
+  endif()
 endif()
 
 # In Visual Studio, if CMAKE_BUILD_TYPE is "Debug", some programs will run very slowly
@@ -90,20 +79,10 @@ else()
   set(ARRAY_LITERAL_TEMPL_ARGS_ARE_OK 1)
 endif()
 
-# Note that we require OpenMP version 3 or above for ability to use
-# unsigned integral types in parallel for loops. At time of writing,
-# Visual Studio 2019 offers OpenMP 2 by default and 3 with the special
-# switch -openmp:llvm. I don't know how to get cmake to use the
-# special version, so OpenMP will not work at present on
-# Windows/VS2019. But then, you wouldn't use Windows for serious
-# numerical work anyway.
-find_package(OpenMP 3)
-if(OpenMP_CXX_FOUND)
-  message(STATUS "Found OpenMP version ${OpenMP_C_VERSION}")
-  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${OpenMP_CXX_FLAGS}")
-  if(APPLE)
-    # FIXME: Check the OpenMP root environment variable, which is required on some Mac versions
-  endif()
+# OpenMP only used for the fps targets
+option(USE_OPENMP "Search for, and use OpenMP in sm::grid and the fps example" OFF)
+if(USE_OPENMP)
+  find_package(OpenMP 3)
 endif()
 
 # The code in VisualFace which builds the Vera family truetype fonts
@@ -126,34 +105,17 @@ else()
   find_package(OpenGL REQUIRED EGL) # GL ES 3.1 used in one gl compute example
 endif()
 
-find_package(glfw3 3.2...3.4 REQUIRED)
-# Find the HDF5 library. To prefer the use of static linking of HDF5, set HDF5_USE_STATIC_LIBRARIES first
-#set(HDF5_USE_STATIC_LIBRARIES ON)
-find_package(HDF5)
-if(HDF5_FOUND)
-  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${HDF5_DEFINITIONS}")
-endif()
-find_package(Armadillo)
-
-include_directories(${OPENGL_INCLUDE_DIR})
-if(HDF5_FOUND)
-  include_directories(${HDF5_INCLUDE_DIR})
-endif()
-if(ARMADILLO_FOUND)
-  # Two possible values for the armadillo include dirs
-  include_directories(${ARMADILLO_INCLUDE_DIR} ${ARMADILLO_INCLUDE_DIRS})
-endif()
-include_directories(${GLFW3_INCLUDE_DIR})
+find_package(glfw3 3.2 REQUIRED)
+# GLFW does not set an include directory from find_package. On Linux,
+# this usually is ok, because GLFW is found in /usr/include or
+# /usr/local/include. However, on a Mac where GLFW was installed with
+# homebrew, the user may need to set the include directory so that the
+# compiler can find GLFW/glfw.h. Set /opt/homebrew/include for github
+# Mac CI.
+option(GLFW3_INCLUDE_DIR "Provide the path to the directory that holds the GLFW header directory" "")
 
 # New, text rendering dependencies
 find_package(Freetype REQUIRED)
-include_directories(${FREETYPE_INCLUDE_DIRS})
-
-# Include the maths subdirectory (sebsjames/maths is git-submoduled)
-include_directories(${PROJECT_SOURCE_DIR}/maths)
-
-# Use packaged nlohmann json
-find_package(nlohmann_json REQUIRED)
 
 # If Qt5 is present, then some optional Qt examples will be compiled
 find_package(Qt5 QUIET COMPONENTS Gui Core Widgets)
@@ -173,11 +135,17 @@ else()
   message(STATUS "NOT compiling wx examples (no wxWidgets library found)")
 endif()
 
-# rapidxml is bundled in the source, but prefer packaged header
-check_include_file_cxx ("rapidxml/rapidxml.hpp" HAVE_RAPIDXML)
-if (NOT HAVE_RAPIDXML)
-  include_directories("${PROJECT_SOURCE_DIR}/include/rapidxml-1.13")
-endif() # else we have it in a directory included by default in the path
+#
+# sebsjames/maths module groups
+#
+
+# Include maths module defs
+include(${PROJECT_SOURCE_DIR}/maths/cmake/module_definitions.cmake)
+setup_module_variables_for_maths (${PROJECT_SOURCE_DIR}/maths)
+
+# Include our own module defs
+include(${PROJECT_SOURCE_DIR}/cmake/module_definitions.cmake)
+setup_module_variables_for_mathplot (${PROJECT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/maths)
 
 # All the mathplot headers are here
 add_subdirectory(mplot)
@@ -185,9 +153,20 @@ add_subdirectory(mplot)
 # Unit testing using the ctest framework
 option(BUILD_TESTS "Build tests" OFF)
 if(BUILD_TESTS)
+  message ("-- Building test programs (-DBUILD_TESTS=ON)")
   enable_testing()
   add_subdirectory(tests)
 endif(BUILD_TESTS)
+
+option(BUILD_BUGREP "Build bugrep" OFF)
+if(BUILD_BUGREP)
+  # bug reproduction
+  message ("-- Building bug report programs (-DBUILD_BUGREP=ON)")
+  if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -freport-bug")
+  endif()
+  add_subdirectory(bugrep)
+endif(BUILD_BUGREP)
 
 # incbin for Visual Studio; code-generation for colour tables
 option(BUILD_UTILS "Build developer utils" OFF)
@@ -207,6 +186,10 @@ endif(BUILD_EXAMPLES)
 
 # Additional examples (requires BUILD_EXAMPLES ON)
 option(BUILD_DOC_SCREENSHOTS "Build documentation screenshot examples" OFF)
+
+# Some examples may require additional dependencies such as libgbm that can't be detected via
+# a typical find_package() call. Make these optional with a cmake flag.
+option(BUILD_OPTIONAL_EXAMPLES "Build examples that require additional non-find_package-able dependencies" OFF)
 
 # first we can indicate the documentation build as an option and set it to ON by default
 option(BUILD_DOC "Build documentation" OFF)

@@ -99,9 +99,9 @@ INCBIN(dvsansbi, "./fonts/dejavu/DejaVuSans-BoldOblique.ttf");
 # error "Inline assembly code for including truetype fonts in the binary only work on Linux/MacOS (and then, probably only on Intel compatible compilers. Sorry about that!"
 #endif
 
-#ifdef _MSC_VER
+#ifndef _MSC_VER
 # include <mplot/VisualFaceAsm.hpp>
-#endif
-
+#else
 // Dummy function
 int meaningless::function() { return 42; }
+#endif

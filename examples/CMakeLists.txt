@@ -131,16 +131,11 @@ target_link_libraries(hexgrid_boundary mathplot_examples)
 add_executable(hexgrid_fft hexgrid_fft.cpp)
 target_link_libraries(hexgrid_fft mathplot_examples)
 
-# GCC 15.2 (upstream) fails to compile hexgrid_transforms (trips up on
-# a mathconst constant). Ubuntu's gcc-15 succeeds here (it's a patched
-# 15.2)
-if(NOT (CMAKE_CXX_COMPILER_ID MATCHES GNU AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 15.3))
-  add_executable(hexgrid_transforms hexgrid_transforms.cpp)
-  target_link_libraries(hexgrid_transforms mathplot_examples)
+add_executable(hexgrid_transforms hexgrid_transforms.cpp)
+target_link_libraries(hexgrid_transforms mathplot_examples)
 
-  add_executable(frames frames.cpp)
-  target_link_libraries(frames mathplot_examples)
-endif()
+add_executable(frames frames.cpp)
+target_link_libraries(frames mathplot_examples)
 
 add_executable(model_crawler model_crawler.cpp)
 target_link_libraries(model_crawler mathplot_examples)

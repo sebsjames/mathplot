@@ -40,12 +40,14 @@ int main()
     // Define A's location as a viewmatrix. Apply a rotation (first) then a translation
     auto A = sm::mat<float, 4>::identity();
     A.translate (sm::vec<float>{0.2,0.4,0});
-    A.rotate (sm::vec<float>::uy(), sm::mathconst<float>::pi_over_4);
+    float angle = sm::mathconst<float>::pi_over_4;
+    A.rotate (sm::vec<float>::uy(), angle);
 
     // The starting location.
     auto B = sm::mat<float, 4>::identity();
     B.translate (sm::vec<float>{1,1,1});
-    B.rotate (sm::vec<float>::uz(), sm::mathconst<float>::pi_over_2);
+    angle = sm::mathconst<float>::pi_over_2;
+    B.rotate (sm::vec<float>::uz(), angle);
 
     // From A and B find the pure translation between the two
     sm::vec<float> delta_x = A.translation() - B.translation();

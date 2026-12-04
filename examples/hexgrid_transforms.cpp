@@ -135,7 +135,8 @@ void draw (mplot::Visual<mplot::gl::version_4_1>& v, sm::vec<> offset)
 
     sm::hexgrid<float, halign> hg1_3d = hg1;
     rotn.set_identity();
-    rotn.rotate (sm::vec<>::uy(), sm::mathconst<float>::pi_over_4);
+    const float angle = sm::mathconst<float>::pi_over_4;
+    rotn.rotate (sm::vec<>::uy(), angle);
     hg1_3d.transform (rotn);
     offset[0] += 0.3f;
     draw_one (v, hg1_3d, &data1, offset, "3D rotns act up");

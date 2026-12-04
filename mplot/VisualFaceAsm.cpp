@@ -101,7 +101,7 @@ INCBIN(dvsansbi, "./fonts/dejavu/DejaVuSans-BoldOblique.ttf");
 
 #ifndef _MSC_VER
 # include <mplot/VisualFaceAsm.hpp>
-#else
+#endif
+
 // Dummy function
 int meaningless::function() { return 42; }
-#endif

@@ -2,10 +2,10 @@
 
 ![A banner image mathplot VisualModels](https://github.com/sebsjames/mathplot/blob/main/examples/screenshots/banner2.png?raw=true)
 
-<!-- Currently these two are expected failures - compilers are rejecting valid C++:
-![Windows 25 build test](https://github.com/sebsjames/mathplot/actions/workflows/cmake-windows-2025.yml/badge.svg)
+<!-- gcc 16 on this runner is too old (it's a pre-release):
 ![Ubuntu gcc 16 build test](https://github.com/sebsjames/mathplot/actions/workflows/ubuntu-cmakeninja-gcc16.yml/badge.svg)
 -->
+![Windows 25 build test](https://github.com/sebsjames/mathplot/actions/workflows/cmake-windows-2025.yml/badge.svg)
 ![Mac OS homebrew clang build test](https://github.com/sebsjames/mathplot/actions/workflows/mac-cmakeninja-clang.yml/badge.svg)
 ![Ubuntu clang 20 build test](https://github.com/sebsjames/mathplot/actions/workflows/ubuntu-cmakeninja-clang20.yml/badge.svg)
 ![Ubuntu clang 22 build test](https://github.com/sebsjames/mathplot/actions/workflows/ubuntu-cmakeninja-clang22.yml/badge.svg)
@@ -28,12 +28,10 @@ Mathplot's built in scientific primitives and colourmaps make it a better choice
 ## Compatibility
 
 Mathplot is compatible with **Linux** (including **Raspberry Pi**), **Mac OS** and **Windows**.
-Compiler support for C++ module code has been difficult to develop, but they are all now usable, albeit with a requirement for the client developer to code the odd workaround.
-You will need to use one of:
-* Clang versions 20 and up
-* GCC version 15.2 and up
-
-On Windows, [VisualStudio has a modules-related bug](https://github.com/sebsjames/mathplot/issues/149) that I've not yet worked around.
+You will need to use one of the following compilers:
+* Clang version 20 or higher
+* GCC version 15.2 or higher
+* VisualStudio 2025 or higher
 
 You'll find all of the **library code** in the [**mplot**](https://github.com/sebsjames/mathplot/tree/main/mplot) directory and you can find **example code** [here](https://github.com/sebsjames/mathplot/tree/main/examples). There is also a **template project** [that uses mathplot](https://github.com/sebsjames/mathplot_template) to help you incorporate the library into your own work.
 
@@ -54,9 +52,8 @@ Mathplot can be **integrated with GUI frameworks** including [Qt](https://doc.qt
 * gcc-16
 * gcc-17
 
-### Compilers that are almost there
-
-* VisualStudio
+* VisualStudio 2025
+* VisualStudio 2026
 
 ### Dependencies
 

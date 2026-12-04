@@ -1093,6 +1093,10 @@ export namespace mplot
         //! Save all the VisualModels in this Visual out to a GLTF format file
         virtual void savegltf (const std::string& gltf_file)
         {
+            // VisualStudio workaround. non-member operator<< declared in the GMF is not found when
+            // this template is instantiated in an importing TU.
+            using std::operator<<;
+
             std::ofstream fout (gltf_file, std::ios::out|std::ios::trunc);
             if (!fout.is_open()) { throw std::runtime_error ("Visual::savegltf(): Failed to open file for writing"); }
             fout << "{\n  \"scenes\" : [ { \"nodes\" : [ ";

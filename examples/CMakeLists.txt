@@ -125,14 +125,22 @@ target_link_libraries(hexgrid_single mathplot_examples)
 add_executable(hexgrid_draw_ellipse hexgrid_draw_ellipse.cpp)
 target_link_libraries(hexgrid_draw_ellipse mathplot_examples)
 
-add_executable(hexgrid_transforms hexgrid_transforms.cpp)
-target_link_libraries(hexgrid_transforms mathplot_examples)
-
 add_executable(hexgrid_boundary hexgrid_boundary.cpp)
 target_link_libraries(hexgrid_boundary mathplot_examples)
 
 add_executable(hexgrid_fft hexgrid_fft.cpp)
 target_link_libraries(hexgrid_fft mathplot_examples)
+
+# GCC 15.2 (upstream) fails to compile hexgrid_transforms (trips up on
+# a mathconst constant). Ubuntu's gcc-15 succeeds here (it's a patched
+# 15.2)
+if(NOT (CMAKE_CXX_COMPILER_ID MATCHES GNU AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 15.3))
+  add_executable(hexgrid_transforms hexgrid_transforms.cpp)
+  target_link_libraries(hexgrid_transforms mathplot_examples)
+
+  add_executable(frames frames.cpp)
+  target_link_libraries(frames mathplot_examples)
+endif()
 
 add_executable(model_crawler model_crawler.cpp)
 target_link_libraries(model_crawler mathplot_examples)
@@ -149,8 +157,22 @@ add_executable(rosenbrock_asa rosenbrock_asa.cpp)
 target_compile_definitions(rosenbrock_asa PUBLIC FLT=float VISUALISE)
 target_link_libraries(rosenbrock_asa mathplot_examples)
 
-add_executable(convolve_rect convolve_rect.cpp)
-target_link_libraries(convolve_rect mathplot_examples)
+# GCC 15.2 compiled from source fails on targets that use cartgrid
+# with a linker error saying that some deconstructors (~list,
+# ~_Vector_impl) are not found. The Ubuntu-bundled GCC 15.2, which has
+# some additional patches succeeds on these targets. Disabling for
+# 15.2 to avoid build failures on upstream GCC
+if(NOT (CMAKE_CXX_COMPILER_ID MATCHES GNU AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 15.3))
+  add_executable(convolve_rect convolve_rect.cpp)
+  target_link_libraries(convolve_rect mathplot_examples)
+
+  add_executable(cartgrid cartgrid.cpp)
+  target_link_libraries(cartgrid mathplot_examples)
+
+  # Repeated removal and re-addition of VisualModels to check memory stability
+  add_executable(cartgrid_colourbar_repeat cartgrid_colourbar_repeat.cpp)
+  target_link_libraries(cartgrid_colourbar_repeat mathplot_examples)
+endif()
 
 add_executable(convolve convolve.cpp)
 target_link_libraries(convolve mathplot_examples)
@@ -171,13 +193,6 @@ if(OpenMP_CXX_FOUND)
 else()
   target_link_libraries(fps_with_profiler mathplot_examples)
 endif()
-
-add_executable(cartgrid cartgrid.cpp)
-target_link_libraries(cartgrid mathplot_examples)
-
-# Repeated removal and re-addition of VisualModels to check memory stability
-add_executable(cartgrid_colourbar_repeat cartgrid_colourbar_repeat.cpp)
-target_link_libraries(cartgrid_colourbar_repeat mathplot_examples)
 
 # Adaptive Simulated Annealing algo on a made up objective
 add_executable(anneal_asa anneal_asa.cpp)
@@ -616,9 +631,6 @@ endif()
 
 add_executable(coordarrows coordarrows.cpp)
 target_link_libraries(coordarrows mathplot_examples)
-
-add_executable(frames frames.cpp)
-target_link_libraries(frames mathplot_examples)
 
 add_executable(sph_to_cart sph_to_cart.cpp)
 target_link_libraries(sph_to_cart mathplot_examples)

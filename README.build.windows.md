@@ -1,11 +1,33 @@
-﻿# Building with Visual Studio
+﻿# Building with Visual Studio/VSCode
 
-It is possible to build the examples and test programs using Visual Studio.
+It is possible to build the examples and test programs using Visual Studio/VSCode.
 
-You first have to install vcpkg.
+## *Required* : Install dependencies
 
-You open the cmake folder from Visual Studio, and make use of [vcpkg](https://github.com/microsoft/vcpkg) to get dependencies in place. There is a vcpkg.json file in the repository at [vcpkg/vcpkg.json](https://github.com/sebsjames/mathplot/blob/main/vcpkg/vcpkg.json).
+On Windows, we use [vcpkg](https://github.com/microsoft/vcpkg) to install the dependencies for mathplot, which are OpenGL, Freetype and GLFW3.
 
-# Building on Windows Subsystem for Linux
+### Install vcpkg
 
-WSL is able to compile a program with OpenGL and display the graphics. In a recent (Feb 2025) test, it appeared to use software rendering, so the frame rate was slow, but, it *did* work.
+vcpkg is a package manager for C++ libraries. It can be used to download and install the required dependencies for the examples and test programs.
+
+To install vcpkg, follow [Part 1. and Part 2. of Microsoft's instructions here](https://learn.microsoft.com/en-gb/vcpkg/get_started/get-started).
+
+### *Optional* Install Qt5
+
+To use Qt with mathplot, you need to install the Qt SDK using the [official installer](https://download.qt.io/official_releases/online_installers/).
+
+Then add the Qt bin directory to the system PATH environment variable, and set the environment variable `QT5_DIR` to the Qt installation directory.
+
+## Build with VisualStudio
+
+After vcpkg is cloned, bootstrapped and you've set the VCPKG_ROOT environment variable, VisualStudio 2025 or 2026 will use the CMakePresets.json and vcpkg.json files that are part of the mathplot repository.
+
+You should need only to clone mathplot (and its submodules) using a git client of your choice, then open the mathplot folder with VisualStudio.
+VisualStudio should recognise the fact that it's a CMake driven project, and set it up, downloading the dependencies it needs with vcpkg.
+
+Alternatively, you can build in a terminal:
+
+``` cmake
+cmake -B build
+cmake --build build --config Release
+```

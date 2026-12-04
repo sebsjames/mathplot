@@ -21,6 +21,7 @@ module;
 #include <cstdint>
 #include <iostream>
 #include <map>
+#include <tuple>
 #include <memory>
 #include <functional>
 #include <mplot/gl/ssbo_mx.h>
@@ -38,6 +39,18 @@ import sm.vec;
 
 export namespace mplot
 {
+    /*!
+     * Compile a local-to-this-module comparator for the key to a map of VisualFaces (a tuple of
+     * VisualFont, and its IDs). This is an MSVC workaround which not necessary for GCC or Clang but
+     * does no harm.
+     */
+    struct VisualFaceKeyLessthan
+    {
+        bool operator() (const std::tuple<mplot::VisualFont, std::uint32_t, std::uint32_t>& a,
+                         const std::tuple<mplot::VisualFont, std::uint32_t, std::uint32_t>& b) const
+        { return a < b; }
+    };
+
     //! Singleton resource class for mplot::Visual scenes.
     template <std::int32_t glver>
     class VisualResources
@@ -57,7 +70,7 @@ export namespace mplot
         //! VisualFace for each unique combination of VisualFont and fontpixels (the texture
         //! resolution). uint32_t is the 'visual_id' an ID of the Visual instance.
         std::map<std::tuple<mplot::VisualFont, std::uint32_t, std::uint32_t>,
-                 std::unique_ptr<mplot::visgl::VisualFace>> faces;
+                 std::unique_ptr<mplot::visgl::VisualFace>, VisualFaceKeyLessthan> faces;
 
         //! FreeType library object. Keyed by the 'visual_id' an ID of the Visual instance.
         std::map<std::uint32_t, FT_Library> freetypes;

@@ -60,6 +60,27 @@ export import sm.flags;
 import sm.quaternion;
 import sm.mat;
 
+namespace mplot::visual_io
+{
+    /*!
+     * Open \a path for writing, returning the stream as a std::ostream, or nullptr if the file
+     * could not be opened.
+     *
+     * This is a VisualStudio workaround. It's a non-template function so that std::ofstream is
+     * named only within this module. If VisualOwnable's member functions were to construct a
+     * std::ofstream directly, then in an importing TU that has itself #included <string> (and so
+     * <iosfwd>) before 'import mplot.visual', the compiler would use that TU's incomplete forward
+     * declaration of std::basic_ofstream when instantiating the functions (error C2079 'fout' uses
+     * undefined class).
+     */
+    std::unique_ptr<std::ostream> open_output_file (const std::string& path)
+    {
+        auto f = std::make_unique<std::ofstream> (path, std::ios::out | std::ios::trunc);
+        if (!f->is_open()) { return nullptr; }
+        return f;
+    }
+}
+
 export namespace mplot
 {
     //! Here are our boolean state flags
@@ -1093,8 +1114,14 @@ export namespace mplot
         //! Save all the VisualModels in this Visual out to a GLTF format file
         virtual void savegltf (const std::string& gltf_file)
         {
-            std::ofstream fout (gltf_file, std::ios::out|std::ios::trunc);
-            if (!fout.is_open()) { throw std::runtime_error ("Visual::savegltf(): Failed to open file for writing"); }
+            // VisualStudio workaround. non-member operator<< declared in the GMF is not found when
+            // this template is instantiated in an importing TU.
+            using std::operator<<;
+
+            std::unique_ptr<std::ostream> fp = mplot::visual_io::open_output_file (gltf_file);
+            if (!fp) { throw std::runtime_error ("Visual::savegltf(): Failed to open file for writing"); }
+            std::ostream& fout = *fp;
+
             fout << "{\n  \"scenes\" : [ { \"nodes\" : [ ";
             for (std::size_t vmi = 0u; vmi < this->vm.size(); ++vmi) {
                 fout << vmi << (vmi < this->vm.size()-1 ? ", " : "");
@@ -1228,7 +1255,7 @@ export namespace mplot
                  << "    \"version\" : \"2.0\"\n" // This version is the *glTF* version.
                  << "  }\n";
             fout << "}\n";
-            fout.close();
+            fout.flush(); // The file closes when fp goes out of scope
         }
 
         void set_winsize (const std::int32_t _w, const std::int32_t _h) { this->window_w = _w; this->window_h = _h; }
@@ -2161,11 +2188,11 @@ export namespace mplot
 
             // There's an option to write out the bounding box corners to a file that can be
             // displayed with debug_boundingboxes.cpp
-            std::ofstream fout;
+            std::unique_ptr<std::ostream> fout;
             std::uint32_t ci = 0;
             if (options.test (visual_options::boundingBoxesToJson)) {
-                fout.open ("/tmp/mathplot_bounding_boxes.json", std::ios::out | std::ios::trunc);
-                if (fout.is_open()) { fout << "{\n"; }
+                fout = mplot::visual_io::open_output_file ("/tmp/mathplot_bounding_boxes.json");
+                if (fout) { *fout << "{\n"; }
             }
 
             //std::multimap<float, std::tuple<sm::vec<float>, mplot::VisualModel<glver>*> > possible_centres; // tuple: didn't work with g++
@@ -2178,12 +2205,12 @@ export namespace mplot
 
                     sm::vec<float> tr_bb_centre = (this->savedSceneview * (*vmi)->get_viewmatrix_bb_centre()).less_one_dim();
 
-                    if (options.test (visual_options::boundingBoxesToJson) && fout.is_open()) {
+                    if (options.test (visual_options::boundingBoxesToJson) && fout) {
                         sm::interval<sm::vec<float>> modelbb = (*vmi)->bb; // Get the VisualModel bounding box
                         modelbb -= (*vmi)->bb.mid();                    // centre the bounding box about (VM frame's) origin
                         modelbb += tr_bb_centre;
-                        fout << "  \"b" << (ci + 1) << "\": [" << modelbb.min.str_comma_separated() << "],\n";
-                        fout << "  \"b" << (ci + 2) << "\": [" << modelbb.max.str_comma_separated() << "],\n";
+                        *fout << "  \"b" << (ci + 1) << "\": [" << modelbb.min.str_comma_separated() << "],\n";
+                        *fout << "  \"b" << (ci + 2) << "\": [" << modelbb.max.str_comma_separated() << "],\n";
                         ci += 2;
                     }
 
@@ -2203,9 +2230,9 @@ export namespace mplot
                 ++vmi;
             }
 
-            if (options.test (visual_options::boundingBoxesToJson) && fout.is_open()) {
-                fout << "  \"n\": " << ci << "\n}\n";
-                fout.close();
+            if (options.test (visual_options::boundingBoxesToJson) && fout) {
+                *fout << "  \"n\": " << ci << "\n}\n";
+                fout.reset(); // Causes file to close
             }
 
             if (!possible_centres.empty()) {

@@ -13,6 +13,7 @@
 #include <list>
 #include <format>
 #include <tuple>
+#include <string>
 
 import sm.vec;
 import sm.hexgrid;

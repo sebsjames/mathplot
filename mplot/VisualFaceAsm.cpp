@@ -68,8 +68,7 @@ asm("\t.global ___start_dvsansbi_ttf\n\t.global ___stop_dvsansbi_ttf\n___start_d
 
 #elif defined _MSC_VER
 
-//# include <mplot/fonts/verafonts.h> // Includes vera fonts AND DejaVu fonts. // Gone to VisualFaceAsm.hpp
-# include <cstdlib>
+namespace meaningless { int function(); }
 
 #elif defined _mplot_WIN__INCBIN // Define this only for parsing this file with the incbin executable to create verafonts.h
 
@@ -100,7 +99,9 @@ INCBIN(dvsansbi, "./fonts/dejavu/DejaVuSans-BoldOblique.ttf");
 # error "Inline assembly code for including truetype fonts in the binary only work on Linux/MacOS (and then, probably only on Intel compatible compilers. Sorry about that!"
 #endif
 
-#include <mplot/VisualFaceAsm.hpp>
+#ifdef _MSC_VER
+# include <mplot/VisualFaceAsm.hpp>
+#endif
 
 // Dummy function
 int meaningless::function() { return 42; }

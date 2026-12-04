@@ -157,22 +157,15 @@ add_executable(rosenbrock_asa rosenbrock_asa.cpp)
 target_compile_definitions(rosenbrock_asa PUBLIC FLT=float VISUALISE)
 target_link_libraries(rosenbrock_asa mathplot_examples)
 
-# GCC 15.2 compiled from source fails on targets that use cartgrid
-# with a linker error saying that some deconstructors (~list,
-# ~_Vector_impl) are not found. The Ubuntu-bundled GCC 15.2, which has
-# some additional patches succeeds on these targets. Disabling for
-# 15.2 to avoid build failures on upstream GCC
-if(NOT (CMAKE_CXX_COMPILER_ID MATCHES GNU AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 15.3))
-  add_executable(convolve_rect convolve_rect.cpp)
-  target_link_libraries(convolve_rect mathplot_examples)
+add_executable(convolve_rect convolve_rect.cpp)
+target_link_libraries(convolve_rect mathplot_examples)
 
-  add_executable(cartgrid cartgrid.cpp)
-  target_link_libraries(cartgrid mathplot_examples)
+add_executable(cartgrid cartgrid.cpp)
+target_link_libraries(cartgrid mathplot_examples)
 
-  # Repeated removal and re-addition of VisualModels to check memory stability
-  add_executable(cartgrid_colourbar_repeat cartgrid_colourbar_repeat.cpp)
-  target_link_libraries(cartgrid_colourbar_repeat mathplot_examples)
-endif()
+# Repeated removal and re-addition of VisualModels to check memory stability
+add_executable(cartgrid_colourbar_repeat cartgrid_colourbar_repeat.cpp)
+target_link_libraries(cartgrid_colourbar_repeat mathplot_examples)
 
 add_executable(convolve convolve.cpp)
 target_link_libraries(convolve mathplot_examples)

@@ -49,11 +49,11 @@ int main()
     auto rotang1 = sm::mathconst<float>::pi / 2;
 
     // matrix transformation
-    sm::mat<float, 4> m1t;
-    sm::mat<float, 4> m1tor;
-    sm::mat<float, 4> m1r;
-    sm::mat<float, 4> m1torb;
-    sm::mat<float, 4> m1t2;
+    auto m1t = sm::mat<float, 4>::identity();
+    auto m1tor = sm::mat<float, 4>::identity();
+    auto m1r = sm::mat<float, 4>::identity();
+    auto m1torb = sm::mat<float, 4>::identity();
+    auto m1t2 = sm::mat<float, 4>::identity();
     // sequence:
     m1t.translate (mv1);
     m1tor.translate (-(l1_s + mv1));

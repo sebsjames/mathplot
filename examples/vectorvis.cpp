@@ -53,7 +53,7 @@ int main()
     // Set up a rotation about the z axis
     sm::quaternion<float> qr (axis, angle_per_frame);
 
-    sm::mat<float, 4, 4> tf;
+    auto tf = sm::mat<float, 4>::identity();
     tf.rotate (axis, angle_per_frame);
 
     while (!v.readyToFinish()) {

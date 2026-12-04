@@ -49,7 +49,7 @@ int main()
     sm::hexgrid<float, sm::hexalign::point_up> hg2(0.01f, 0.205f, 0.0f);
     hg2.set_circular_boundary (0.1f);
 
-    sm::mat<float, 2> rotn;
+    auto rotn = sm::mat<float, 2>::identity();
     rotn.rotate (sm::mathconst<float>::pi_over_4);
 
     hg2.transform (rotn);

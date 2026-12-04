@@ -1,3 +1,4 @@
+#include <typeinfo> // For GCC 16.1
 #include <string>
 import mplot.visual;
 

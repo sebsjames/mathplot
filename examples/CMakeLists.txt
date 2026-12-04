@@ -3,10 +3,10 @@ set(MATHPLOT_EXAMPLES_MODULES
   ${MPLOT_READCURVES_MODULES}
   ${MPLOT_ALL_VISUALMODEL_MODULES}
   ${SM_BOOTSTRAP_MODULES}
-  ${SM_RUNGEKUTTA4_MODULES}  
+  ${SM_RUNGEKUTTA4_MODULES}
   ${SM_HEXFFT_MODULES}
   ${SM_PCA_MODULES}
-  ${SM_ANNEAL_MODULES}  
+  ${SM_ANNEAL_MODULES}
 )
 list(REMOVE_DUPLICATES MATHPLOT_EXAMPLES_MODULES)
 add_library(mathplot_examples STATIC)
@@ -18,9 +18,6 @@ set(MATHPLOT_EXAMPLES_INCLUDES
   ${OPENGL_INCLUDE_DIR} ${GLFW3_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS}
 )
 target_include_directories(mathplot_examples AFTER PRIVATE ${MATHPLOT_EXAMPLES_INCLUDES})
-if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
-  target_include_directories(mathplot_examples AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
-endif()
 target_link_libraries(mathplot_examples OpenGL::GL glfw Freetype::Freetype glad mplot_fontdata)
 
 add_executable(helloworld helloworld.cpp)
@@ -56,9 +53,6 @@ add_executable(graph1 graph1.cpp)
 target_include_directories(graph1 AFTER PRIVATE
   ${OPENGL_INCLUDE_DIR} ${GLFW3_INCLUDE_DIR} ${FREETYPE_INCLUDE_DIRS} ${PROJECT_SOURCE_DIR}
 )
-if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
-  target_include_directories(graph1 AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
-endif()
 target_sources(graph1 PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES
   ${MPLOT_CORE_MODULES}
@@ -95,12 +89,13 @@ add_executable(grid_border2 grid_border2.cpp)
 target_link_libraries(grid_border2 mathplot_examples)
 
 add_executable(grid_layout grid_layout.cpp)
-if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
-  target_include_directories(grid_layout AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
-endif()
-target_sources(grid_layout PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
-  FILES ${MPLOT_MATHS_CORE_MODULES}
+set(GRID_LAYOUT_MODULES
+  ${MPLOT_MATHS_CORE_MODULES}
   ${SM_GRID_MODULES}
+)
+list(REMOVE_DUPLICATES GRID_LAYOUT_MODULES)
+target_sources(grid_layout PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
+  FILES ${GRID_LAYOUT_MODULES}
 )
 
 if(NOT APPLE)
@@ -121,23 +116,20 @@ target_link_libraries(hexgrid_single mathplot_examples)
 add_executable(hexgrid_draw_ellipse hexgrid_draw_ellipse.cpp)
 target_link_libraries(hexgrid_draw_ellipse mathplot_examples)
 
-add_executable(hexgrid_transforms hexgrid_transforms.cpp)
-target_link_libraries(hexgrid_transforms mathplot_examples)
-
 add_executable(hexgrid_boundary hexgrid_boundary.cpp)
 target_link_libraries(hexgrid_boundary mathplot_examples)
 
 add_executable(hexgrid_fft hexgrid_fft.cpp)
 target_link_libraries(hexgrid_fft mathplot_examples)
 
+add_executable(hexgrid_transforms hexgrid_transforms.cpp)
+target_link_libraries(hexgrid_transforms mathplot_examples)
+
+add_executable(frames frames.cpp)
+target_link_libraries(frames mathplot_examples)
+
 add_executable(model_crawler model_crawler.cpp)
 target_link_libraries(model_crawler mathplot_examples)
-
-add_executable(voronoi_random voronoi_random.cpp)
-target_link_libraries(voronoi_random mathplot_examples)
-
-add_executable(voronoi_random_orbit voronoi_random_orbit.cpp)
-target_link_libraries(voronoi_random_orbit mathplot_examples)
 
 # Basic mplot::Visual class example
 add_executable(visual visual.cpp)
@@ -153,6 +145,13 @@ target_link_libraries(rosenbrock_asa mathplot_examples)
 
 add_executable(convolve_rect convolve_rect.cpp)
 target_link_libraries(convolve_rect mathplot_examples)
+
+add_executable(cartgrid cartgrid.cpp)
+target_link_libraries(cartgrid mathplot_examples)
+
+# Repeated removal and re-addition of VisualModels to check memory stability
+add_executable(cartgrid_colourbar_repeat cartgrid_colourbar_repeat.cpp)
+target_link_libraries(cartgrid_colourbar_repeat mathplot_examples)
 
 add_executable(convolve convolve.cpp)
 target_link_libraries(convolve mathplot_examples)
@@ -174,13 +173,6 @@ else()
   target_link_libraries(fps_with_profiler mathplot_examples)
 endif()
 
-add_executable(cartgrid cartgrid.cpp)
-target_link_libraries(cartgrid mathplot_examples)
-
-# Repeated removal and re-addition of VisualModels to check memory stability
-add_executable(cartgrid_colourbar_repeat cartgrid_colourbar_repeat.cpp)
-target_link_libraries(cartgrid_colourbar_repeat mathplot_examples)
-
 # Adaptive Simulated Annealing algo on a made up objective
 add_executable(anneal_asa anneal_asa.cpp)
 target_compile_definitions(anneal_asa PUBLIC VISUALISE)
@@ -196,9 +188,6 @@ list(REMOVE_DUPLICATES ANNEAL_ASA_NOVIS_MODULES)
 target_sources(anneal_asa_novis PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES ${ANNEAL_ASA_NOVIS_MODULES}
 )
-if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
-  target_include_directories(anneal_asa_novis AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
-endif()
 
 # Adaptive Simulated Annealing algo on objective from Bohachevsky
 add_executable(anneal_boha anneal_asa.cpp)
@@ -296,9 +285,6 @@ target_link_libraries(randvec mathplot_examples)
 
 add_executable(cone cone.cpp)
 target_link_libraries(cone mathplot_examples)
-
-add_executable(healpix healpix.cpp)
-target_link_libraries(healpix mathplot_examples)
 
 add_executable(ring ring.cpp)
 target_link_libraries(ring mathplot_examples)
@@ -460,9 +446,7 @@ target_link_libraries(sphere mathplot_examples)
 add_executable(icosahedron icosahedron.cpp)
 target_link_libraries(icosahedron mathplot_examples)
 
-add_executable(testce testce.cpp)
-target_sources(testce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
-  FILES
+set(TESTCE_MODULES
   ${SM_MATHCONST_MODULES}
   ${SM_CONSTEXPR_MATH_MODULES}
   ${SM_INTERVAL_MODULES}
@@ -473,11 +457,13 @@ target_sources(testce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR
   ${SM_VVEC_MODULES}
   ${SM_ALGO_MODULES}
   ${SM_QUATERNION_MODULES}
-  ${SM_GEOMETRY_POLYHEDRA_MODULES}  
+  ${SM_GEOMETRY_POLYHEDRA_MODULES}
 )
-if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
-  target_include_directories(testce AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
-endif()
+list(REMOVE_DUPLICATES TESTCE_MODULES)
+add_executable(testce testce.cpp)
+target_sources(testce PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
+  FILES ${TESTCE_MODULES}
+)
 
 add_executable(geodesic_with_normals geodesic_with_normals.cpp)
 target_link_libraries(geodesic_with_normals mathplot_examples)
@@ -488,32 +474,48 @@ target_link_libraries(draw_triangles mathplot_examples)
 add_executable(draw_triangles_intersections draw_triangles_intersections.cpp)
 target_link_libraries(draw_triangles_intersections mathplot_examples)
 
-add_executable(voronoi_boundary voronoi_boundary.cpp)
-target_link_libraries(voronoi_boundary mathplot_examples)
+# GCC 15.2 can fail to link these voronoi targets with an internal
+# compiler error. I think it's related to the linking of memset() in
+# sm/jc_voronoi.cppm. It does not always occur with GCC 15.2; a
+# from-source version, correctly linked is OK but the GCC 15.2
+# packaged on Ubuntu is not, so these targets are masked for now.
+if(NOT (CMAKE_CXX_COMPILER_ID MATCHES GNU AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 15.3))
+  add_executable(voronoi_random voronoi_random.cpp)
+  target_link_libraries(voronoi_random mathplot_examples)
 
-add_executable(voronoi_rectangular voronoi_rectangular.cpp)
-target_link_libraries(voronoi_rectangular mathplot_examples)
+  add_executable(voronoi_random_orbit voronoi_random_orbit.cpp)
+  target_link_libraries(voronoi_random_orbit mathplot_examples)
 
-add_executable(voronoi_vectordata voronoi_vectordata.cpp)
-target_link_libraries(voronoi_vectordata mathplot_examples)
+  add_executable(voronoi_boundary voronoi_boundary.cpp)
+  target_link_libraries(voronoi_boundary mathplot_examples)
 
-add_executable(voronoi_function voronoi_function.cpp)
-target_link_libraries(voronoi_function mathplot_examples)
+  add_executable(voronoi_rectangular voronoi_rectangular.cpp)
+  target_link_libraries(voronoi_rectangular mathplot_examples)
 
-add_executable(voronoi_function_flat voronoi_function_flat.cpp)
-target_link_libraries(voronoi_function_flat mathplot_examples)
+  add_executable(voronoi_vectordata voronoi_vectordata.cpp)
+  target_link_libraries(voronoi_vectordata mathplot_examples)
 
-add_executable(voronoi_delaunay voronoi_delaunay.cpp)
-target_link_libraries(voronoi_delaunay mathplot_examples)
+  add_executable(voronoi_function voronoi_function.cpp)
+  target_link_libraries(voronoi_function mathplot_examples)
 
-add_executable(voronoi_fixed voronoi_fixed.cpp)
-target_link_libraries(voronoi_fixed mathplot_examples)
+  add_executable(voronoi_function_flat voronoi_function_flat.cpp)
+  target_link_libraries(voronoi_function_flat mathplot_examples)
 
-add_executable(voronoi_fixed_xz voronoi_fixed_xz.cpp)
-target_link_libraries(voronoi_fixed_xz mathplot_examples)
+  add_executable(voronoi_delaunay voronoi_delaunay.cpp)
+  target_link_libraries(voronoi_delaunay mathplot_examples)
 
-add_executable(voronoi_fixed_nearlyz voronoi_fixed_nearlyz.cpp)
-target_link_libraries(voronoi_fixed_nearlyz mathplot_examples)
+  add_executable(voronoi_fixed voronoi_fixed.cpp)
+  target_link_libraries(voronoi_fixed mathplot_examples)
+
+  add_executable(voronoi_fixed_xz voronoi_fixed_xz.cpp)
+  target_link_libraries(voronoi_fixed_xz mathplot_examples)
+
+  add_executable(voronoi_fixed_nearlyz voronoi_fixed_nearlyz.cpp)
+  target_link_libraries(voronoi_fixed_nearlyz mathplot_examples)
+
+  add_executable(healpix healpix.cpp)
+  target_link_libraries(healpix mathplot_examples)
+endif()
 
 add_executable(rectangle rectangle.cpp)
 target_link_libraries(rectangle mathplot_examples)
@@ -599,15 +601,9 @@ list(REMOVE_DUPLICATES MAKETICKS_MODULES)
 target_sources(maketicks PUBLIC FILE_SET CXX_MODULES BASE_DIRS ${PROJECT_SOURCE_DIR}
   FILES ${MAKETICKS_MODULES}
 )
-if(EXISTS ${PROJECT_SOURCE_DIR}/maths/sm/vec.hpp)
-  target_include_directories(maketicks AFTER PRIVATE ${PROJECT_SOURCE_DIR}/maths)
-endif()
 
 add_executable(coordarrows coordarrows.cpp)
 target_link_libraries(coordarrows mathplot_examples)
-
-add_executable(frames frames.cpp)
-target_link_libraries(frames mathplot_examples)
 
 add_executable(sph_to_cart sph_to_cart.cpp)
 target_link_libraries(sph_to_cart mathplot_examples)

@@ -26,6 +26,13 @@ module;
 #include <chrono>
 #include <utility>
 #include <cstdint>
+// The following 6 #includes are part of working around problems in GCC15
+#include <new>
+#include <vector>
+#include <memory>
+#include <string>
+#include <typeinfo>
+#include <ostream>
 
 export module mplot.visual;
 
@@ -35,6 +42,32 @@ export import mplot.win_t;
 import mplot.visualresources;
 export import mplot.visualglfw;
 export import mplot.visualownable;
+
+#if defined __GNUC__ && !defined __clang__ && __GNUC__ < 16
+/*
+ * This is a workaround for GCC < 16. When a std:: template (e.g. std::vector::push_back) is
+ * instantiated from a TU that imports this module, GCC only finds the operators that are *visible*
+ * in the importing TU, not those reachable from the module's global module fragment. Here, we
+ * re-export the operators that libstdc++'s containers need. GCC 16's libstdc++ makes the
+ * __normal_iterator operators hidden friends, so these using-declarations would not compile there
+ * (and are not needed).
+ */
+export using ::operator new;
+export namespace __gnu_cxx
+{
+    using __gnu_cxx::operator==;
+    using __gnu_cxx::operator<=>;
+    using __gnu_cxx::operator-;
+    using __gnu_cxx::operator+;
+}
+export namespace std
+{
+    using std::operator==;
+    using std::operator<=>;
+    using std::type_info;
+    using std::operator<<;
+}
+#endif
 
 export namespace mplot
 {

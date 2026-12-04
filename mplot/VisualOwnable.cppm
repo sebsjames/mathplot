@@ -2468,11 +2468,14 @@ export namespace mplot
             return true; // needs_render
         }
 
-        virtual void key_callback_extra ([[maybe_unused]] std::int32_t key, [[maybe_unused]] std::int32_t scancode,
-                                         [[maybe_unused]] std::int32_t action, [[maybe_unused]] std::int32_t mods) {}
+        virtual void key_callback_extra (std::int32_t /* key */,
+                                         std::int32_t /* scancode */,
+                                         std::int32_t /* action */,
+                                         std::int32_t /* mods */) {}
 
-        virtual void mouse_button_callback_extra ([[maybe_unused]] std::int32_t button, [[maybe_unused]] std::int32_t action,
-                                                  [[maybe_unused]] std::int32_t mods) {}
+        virtual void mouse_button_callback_extra (std::int32_t /* button */,
+                                                  std::int32_t /* action */,
+                                                  std::int32_t /* mods */) {}
 
         //! A callback that client code can set so that it knows when user has signalled to
         //! mplot::Visual that it's quit time.

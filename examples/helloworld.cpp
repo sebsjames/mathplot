@@ -1,3 +1,4 @@
+#include <typeinfo> // For GCC 16.1
 import mplot.visual;
 import mplot.gl.version;
 

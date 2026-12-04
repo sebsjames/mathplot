@@ -9,6 +9,7 @@
 ![Mac OS homebrew clang build test](https://github.com/sebsjames/mathplot/actions/workflows/mac-cmakeninja-clang.yml/badge.svg)
 ![Ubuntu clang 20 build test](https://github.com/sebsjames/mathplot/actions/workflows/ubuntu-cmakeninja-clang20.yml/badge.svg)
 ![Ubuntu clang 22 build test](https://github.com/sebsjames/mathplot/actions/workflows/ubuntu-cmakeninja-clang22.yml/badge.svg)
+![Ubuntu gcc 15 build test](https://github.com/sebsjames/mathplot/actions/workflows/ubuntu-cmakeninja-gcc15.yml/badge.svg)
 
 [![Mentioned in Awesome C++](https://awesome.re/mentioned-badge.svg)](https://github.com/myd7349/awesome-cpp?tab=readme-ov-file#data-visualization)
 
@@ -27,10 +28,10 @@ Mathplot's built in scientific primitives and colourmaps make it a better choice
 ## Compatibility
 
 Mathplot is compatible with **Linux** (including **Raspberry Pi**), **Mac OS** and **Windows**.
-Compiler support for C++ module code has been a little patchy, so support for some compilers may be missing (e.g. Apple Xcode).
+Compiler support for C++ module code has been difficult to develop, but they are all now usable, albeit with a requirement for the client developer to code the odd workaround.
 You will need to use one of:
 * Clang versions 20 and up
-* GCC version 15 and up
+* GCC version 15.2 and up
 
 On Windows, [VisualStudio has a modules-related bug](https://github.com/sebsjames/mathplot/issues/149) that I've not yet worked around.
 
@@ -49,7 +50,7 @@ Mathplot can be **integrated with GUI frameworks** including [Qt](https://doc.qt
 * clang-22
 * clang-23
 
-* gcc-15
+* gcc-15 (15.2+)
 * gcc-16
 * gcc-17
 
@@ -70,13 +71,15 @@ sudo apt install build-essential cmake git ninja-build \
                  freeglut3-dev libglu1-mesa-dev libxmu-dev \
                  libxi-dev libglfw3-dev libfreetype-dev
 
-# Install a very up to date compiler
-sudo apt install clang-20 clang-tools-20
+# Install an up to date compiler
+sudo apt install clang-20 clang-tools-20 gcc-15
 
 git clone --recurse-submodules git@github.com:sebsjames/mathplot   # Get your copy of the mathplot code
 cd mathplot
 mkdir build         # Create a build directory
 cd build
+# cmake .. -GNinja                             # If gcc-15 is your default compiler (true on Ubuntu 26) 
+# CC=gcc-15 CXX=g++-15 cmake .. -GNinja        # If gcc-15 is NOT your default compiler
 CC=clang-20 CXX=clang++-20 cmake .. -GNinja    # Call cmake to generate the makefiles, specifying clang-20 compiler
 ninja graph1        # Compile a single one of the examples. Add VERBOSE=1 to see the compiler commands.
 ./examples/graph1   # Run the program. You should see a graph of a cubic function.

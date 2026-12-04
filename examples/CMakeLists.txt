@@ -474,8 +474,11 @@ target_link_libraries(draw_triangles mathplot_examples)
 add_executable(draw_triangles_intersections draw_triangles_intersections.cpp)
 target_link_libraries(draw_triangles_intersections mathplot_examples)
 
-# GCC 15.2 fails on the voronoi code with an internal compiler error. Probably related to
-# the use of memset() in sm/jc_voronoi.cppm
+# GCC 15.2 can fail to link these voronoi targets with an internal
+# compiler error. I think it's related to the linking of memset() in
+# sm/jc_voronoi.cppm. It does not always occur with GCC 15.2; a
+# from-source version, correctly linked is OK but the GCC 15.2
+# packaged on Ubuntu is not, so these targets are masked for now.
 if(NOT (CMAKE_CXX_COMPILER_ID MATCHES GNU AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 15.3))
   add_executable(voronoi_random voronoi_random.cpp)
   target_link_libraries(voronoi_random mathplot_examples)

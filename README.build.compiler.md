@@ -46,11 +46,12 @@ CC=gcc-15 CXX=g++-15 cmake .. -GNinja
 ninja
 ```
 
-If you compiled GCC yourself, you may need to add an extra option to the cmake command to specify the matching libstdc++:
+If you compiled GCC yourself, you should add an extra option to the cmake command to ensure that the matching libstdc++ is linked at runtime:
 
 ```bash
 mkdir build_gcc
 cd build_gcc
-CC=/opt/gcc-master/bin/gcc CXX=/opt/gcc-master/bin/g++ cmake .. -GNinja -DCMAKE_CXX_FLAGS="-static-libstdc++"
+CC=/opt/gcc-master/bin/gcc CXX=/opt/gcc-master/bin/g++ cmake .. -GNinja \
+   -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath,/opt/gcc-master/lib64"
 ninja
 ```

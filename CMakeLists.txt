@@ -10,7 +10,7 @@ endif()
 # For future import std; support
 # set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "d0edc3af-4c50-42ea-a356-e2862fe7a444")
 
-project(mathplot LANGUAGES CXX C)
+project(morphplot LANGUAGES CXX C)
 
 # Note that the project version is encoded in mplot/version.h and not in this CMakeLists.txt
 
@@ -90,8 +90,8 @@ endif()
 # so set it up here:
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DMPLOT_FONTS_DIR=\"\\\"${PROJECT_SOURCE_DIR}/fonts\\\"\"")
 # Note that in client code you may have to do something similar. For
-# example, if you're compiling with mathplot in a subdirectory, you may need:
-# set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DMPLOT_FONTS_DIR=\"\\\"${PROJECT_SOURCE_DIR}/mathplot/fonts\\\"\"")
+# example, if you're compiling with morphplot in a subdirectory, you may need:
+# set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DMPLOT_FONTS_DIR=\"\\\"${PROJECT_SOURCE_DIR}/morphplot/fonts\\\"\"")
 
 # Lib finding
 
@@ -145,9 +145,9 @@ setup_module_variables_for_maths (${PROJECT_SOURCE_DIR}/maths)
 
 # Include our own module defs
 include(${PROJECT_SOURCE_DIR}/cmake/module_definitions.cmake)
-setup_module_variables_for_mathplot (${PROJECT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/maths)
+setup_module_variables_for_morphplot (${PROJECT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/maths)
 
-# All the mathplot headers are here
+# All the morphplot headers are here
 add_subdirectory(mplot)
 
 # Unit testing using the ctest framework
@@ -175,7 +175,7 @@ if(BUILD_UTILS)
 endif(BUILD_UTILS)
 
 # Install the font files for program that need to to work with an
-# *installed* mathplot, as opposed to an in-tree mathplot.
+# *installed* morphplot, as opposed to an in-tree morphplot.
 add_subdirectory(fonts)
 
 # Example code (you can also see tests/ for examples)

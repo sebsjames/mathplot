@@ -12,8 +12,8 @@ import mplot.visualresources;
 
 `mplot::VisualResources` manages per-program resources. It manages the FreeType fonts in your program (by managing a map of `mplot::gl::VisualFace` objects).
 
-This class is a mathplot-internal class and there is typically no
-access of its methods in mathplot client code.
+This class is a morphplot-internal class and there is typically no
+access of its methods in morphplot client code.
 
 `VisualResources` is a singleton class, accessed via the static
 instance function `VisualResources::i()`. It comes into existence when
@@ -32,6 +32,6 @@ instances are stored in a member attribute which is a map of pointers:
 `VisualResources::freetypes`. This map uses the `Visual` instance
 address pointers as a key.
 
-Another member attribute is `faces` which maps unique_ptrs to [`mplot::gl::VisualFace`](/mathplot/ref/visual/visualface) instances with a key which is a tuple of a font identifier ([`mplot::VisualFont`](/mathplot/ref/visual/visualface#visualfont)), a font texture resolution and a pointer to the relevant `Visual`.
+Another member attribute is `faces` which maps unique_ptrs to [`mplot::gl::VisualFace`](/morphplot/ref/visual/visualface) instances with a key which is a tuple of a font identifier ([`mplot::VisualFont`](/morphplot/ref/visual/visualface#visualfont)), a font texture resolution and a pointer to the relevant `Visual`.
 
 VisualResources also manages some resources associated with instanced rendering (an OpenGL 4.3+ feature).

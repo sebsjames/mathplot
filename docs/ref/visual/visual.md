@@ -21,28 +21,28 @@ import mplot.visual;
 # Overview
 
 `mplot::Visual<>` manages the graphical scene in which all your
-mathplot visualizations will exist. `mplot::Visual` provides a
-number of 'built-in' features for your mathplot based program,
+morphplot visualizations will exist. `mplot::Visual` provides a
+number of 'built-in' features for your morphplot based program,
 such as the ability to show a set of coordinate axes, save a PNG image
 or save the scene in glTF format. `mplot::Visual` supports perspective
 and orthographic projections and even has an experimental cylindrical
 projection mode.
 
-It is a templated class with a single template argument to specify the [OpenGL version](/mathplot/ref/visual/visual#opengl-version).
+It is a templated class with a single template argument to specify the [OpenGL version](/morphplot/ref/visual/visual#opengl-version).
 ```c++
 template <int glver = mplot::gl::version_4_1>
 class Visual
 { ... }
 ```
 
-![A mplot::Visual scene from the showcase example program](https://github.com/sebsjames/mathplot/blob/main/docs/images/showcase.png?raw=true)
+![A mplot::Visual scene from the showcase example program](https://github.com/sebsjames/morphplot/blob/main/docs/images/showcase.png?raw=true)
 *A mplot::Visual scene containing some grid-based VisualModels*
 
 You need at least one mplot::Visual in your program. In general, one
 mplot::Visual will relate to one window. (If you have two or more
 Visuals, then you will have two or more windows.)
 
-The following code (adapted from the [graph1.cpp](https://github.com/sebsjames/mathplot/blob/main/examples/graph1.cpp) example) illustrates basic usage:
+The following code (adapted from the [graph1.cpp](https://github.com/sebsjames/morphplot/blob/main/examples/graph1.cpp) example) illustrates basic usage:
 
 ```c++
 // First, instantiate a 1024x768 mplot::Visual object/window
@@ -80,16 +80,16 @@ mplot::Visual<> v(1280, 1024, "Your window title goes here");
 mplot::Visual<mplot::gl::version_4_1> v(1280, 1024, "Your window title goes here");
 ```
 
-The `int` template argument specifies the OpenGL version to request. The examples show that it can be left out. It defaults to `mplot::gl::version_4_1`, which is compatible across Linux, Mac and Windows platforms. You can select an alternative from the values in [mplot/gl/version.h](https://github.com/sebsjames/mathplot/blob/main/mplot/gl/version.h). You might do so to support a device such as a [Raspberry Pi](https://github.com/sebsjames/mathplot/blob/main/examples/pi/graph1.cpp) or to support OpenGL [compute shaders](https://github.com/sebsjames/mathplot/blob/main/examples/gl_compute/shadercompute.cpp).
+The `int` template argument specifies the OpenGL version to request. The examples show that it can be left out. It defaults to `mplot::gl::version_4_1`, which is compatible across Linux, Mac and Windows platforms. You can select an alternative from the values in [mplot/gl/version.h](https://github.com/sebsjames/morphplot/blob/main/mplot/gl/version.h). You might do so to support a device such as a [Raspberry Pi](https://github.com/sebsjames/morphplot/blob/main/examples/pi/graph1.cpp) or to support OpenGL [compute shaders](https://github.com/sebsjames/morphplot/blob/main/examples/gl_compute/shadercompute.cpp).
 
 For example, to use the latest OpenGL version, which is 4.6, you would:
 
 ```c++
 mplot::Visual<mplot::gl::version_4_6> v(1280, 1024, "Using OpenGL 4.6");
 ```
-Note that you will have to add the same version to any `VisualModel` instances that you create (`VisualModel` also has a 'GL version' template argument). Some more information on OpenGL versions is [given below](/mathplot/ref/visual/visual#opengl-version).
+Note that you will have to add the same version to any `VisualModel` instances that you create (`VisualModel` also has a 'GL version' template argument). Some more information on OpenGL versions is [given below](/morphplot/ref/visual/visual#opengl-version).
 
-In addition to the usual, three-argument constructor, there's a constructor which allows you to set parameters for the coordinate arrows (length, thickness, etc). Use this only if you need to adapt the coordinate arrows (see [Visual.h](https://github.com/sebsjames/mathplot/blob/main/mplot/Visual.h#L153) for the declaration).
+In addition to the usual, three-argument constructor, there's a constructor which allows you to set parameters for the coordinate arrows (length, thickness, etc). Use this only if you need to adapt the coordinate arrows (see [Visual.h](https://github.com/sebsjames/morphplot/blob/main/mplot/Visual.h#L153) for the declaration).
 
 There *is* also a default, no-argument constructor, but you'll only need to call this if you're adapting a new `OWNED_MODE`.
 
@@ -169,7 +169,7 @@ However, you **can** *re-use* `gv` if you want to, setting it with another call 
 
 ## Using the `VisualModel*` pointer
 
-The returned pointer allows you to make changes to the VisualModel during your program's runtime. An example can be found in [graph_dynamic_sine.cpp](https://github.com/sebsjames/mathplot/blob/main/examples/graph_dynamic_sine.cpp#L28). In this snippet, `x` is a `vvec` of double precision floats, and the pointer, `gvp` is used to call the `update` method of a `GraphVisual` to change the sinusoid that is being displayed.
+The returned pointer allows you to make changes to the VisualModel during your program's runtime. An example can be found in [graph_dynamic_sine.cpp](https://github.com/sebsjames/morphplot/blob/main/examples/graph_dynamic_sine.cpp#L28). In this snippet, `x` is a `vvec` of double precision floats, and the pointer, `gvp` is used to call the `update` method of a `GraphVisual` to change the sinusoid that is being displayed.
 
 ```c++
 // ...code leading up to adding a GraphVisual gv to the Visual v:
@@ -369,7 +369,7 @@ v.coordArrowsInScene = true;
 ```
 
 You can change the coordinate arrow labels from 'x', 'y' and 'z', if
-you [derive a custom mplot::Visual](#extending-mplotvisual-to-add-custom-key-actions). There's an example program that demonstrates this: [unicode_coordaxes.cpp](https://github.com/sebsjames/mathplot/blob/main/examples/unicode_coordaxes.cpp)
+you [derive a custom mplot::Visual](#extending-mplotvisual-to-add-custom-key-actions). There's an example program that demonstrates this: [unicode_coordaxes.cpp](https://github.com/sebsjames/morphplot/blob/main/examples/unicode_coordaxes.cpp)
 
 # Working with Visuals in a loop
 
@@ -377,7 +377,7 @@ If you have a static scene, you can simply call `Visual::keepOpen()`, which allo
 
 If you have a dynamic scene, where the scene is updated as a model is computed, or on the basis of some sort of input data, you'll need to under stand the `render`, `poll`, `wait` and `waitevents` function calls and also how to access the VisualModels in your scene, so they can be updated.
 
-A good example program is [graph4.cpp](https://github.com/sebsjames/mathplot/blob/main/examples/graph4.cpp).
+A good example program is [graph4.cpp](https://github.com/sebsjames/morphplot/blob/main/examples/graph4.cpp).
 
 In this program, we set up a `Visual` then add a `GraphVisual`:
 
@@ -464,7 +464,7 @@ v.saveImage (fname);
 To make a movie, simply generate a suitable sequential filename within
 your loop and call saveImage.
 
-If you press **Ctrl-s** in a mathplot program, `saveImage` is called to save a PNG into the current working directory.
+If you press **Ctrl-s** in a morphplot program, `saveImage` is called to save a PNG into the current working directory.
 
 # Saving the scene in glTF format
 
@@ -476,17 +476,17 @@ text is not currently saved. Essentially, triangles are saved; text is not.
 std::string fname("./scene.gltf");
 v.savegltf (fname);
 ```
-**Ctrl-m** can be used to save a glTF file from any mathplot program.
+**Ctrl-m** can be used to save a glTF file from any morphplot program.
 
 # Extending mplot::Visual to add custom key actions
 
-When building a mathplot program, it's often useful to implement program-specific key actions. The correct way to do this is to extend `mplot::Visual`, adding either a replacement for the `Visual::key_callback` function or a replacement for `Visual::key_callback_extra`.
+When building a morphplot program, it's often useful to implement program-specific key actions. The correct way to do this is to extend `mplot::Visual`, adding either a replacement for the `Visual::key_callback` function or a replacement for `Visual::key_callback_extra`.
 
 If you replace `Visual::key_callback` with an overload, you can remove or remap the key actions that are part of a default `mplot::Visual` instance. For example, if you want to bind **Ctrl-s** to a new function, you'll want to replace `key_callback`, because in `Visual::key_callback`, **Ctrl-s** invokes `Visual::saveImage()`.
 
-If you want to keep the default mathplot key bindings (which are all *Ctrl-*combinations) and just add new ones, simply code a replacement `key_callback_extra` function.
+If you want to keep the default morphplot key bindings (which are all *Ctrl-*combinations) and just add new ones, simply code a replacement `key_callback_extra` function.
 
-You can see how this works in the [myvisual.cpp](https://github.com/sebsjames/mathplot/blob/main/examples/myvisual.cpp) example code.
+You can see how this works in the [myvisual.cpp](https://github.com/sebsjames/morphplot/blob/main/examples/myvisual.cpp) example code.
 
 # Underlying classes
 
@@ -506,19 +506,19 @@ If you need to work with libraries that expect GL functions to be aliased in the
 
 # Working with multiple windows
 
-You can create more than one `mplot::Visual` in your program. Each `Visual` will be related to a separate OpenGL context. mathplot will handle the switching of the context automatically (by calling `Visual::setContext()` as needed, for example if you call `Visual::render()`).
+You can create more than one `mplot::Visual` in your program. Each `Visual` will be related to a separate OpenGL context. morphplot will handle the switching of the context automatically (by calling `Visual::setContext()` as needed, for example if you call `Visual::render()`).
 
-![Screenshot of two computer windows each backed by a mplot::Visual](https://github.com/sebsjames/mathplot/blob/main/docs/images/mplot_two_visuals.png?raw=true)
+![Screenshot of two computer windows each backed by a mplot::Visual](https://github.com/sebsjames/morphplot/blob/main/docs/images/mplot_two_visuals.png?raw=true)
 
-*This is the [twowindows.cpp](https://github.com/sebsjames/mathplot/blob/main/examples/twowindows.cpp) example program, which displays two windows with two `mplot::Visual` instances. The `GraphVisual` on window 2 shows what the preceding code example would generate. Window 1 shows another kind of `mplot::VisualModel` (a `QuiverVisual`)*
+*This is the [twowindows.cpp](https://github.com/sebsjames/morphplot/blob/main/examples/twowindows.cpp) example program, which displays two windows with two `mplot::Visual` instances. The `GraphVisual` on window 2 shows what the preceding code example would generate. Window 1 shows another kind of `mplot::VisualModel` (a `QuiverVisual`)*
 
-Because mathplot defaults to using multicontext-safe GL function calls, there is no problem working with multiple windows.
+Because morphplot defaults to using multicontext-safe GL function calls, there is no problem working with multiple windows.
 
 In practice, you can also create multiple windows with `mplot::VisualNoMX`. Although in this case the GL function names are global, separate contexts are still maintained correctly.
 
 # Multi-threading
 
-You *can* use mathplot in multi-threaded programs, but you do have
+You *can* use morphplot in multi-threaded programs, but you do have
 to be very careful if you wish to split `mplot::Visual` objects between
 threads.
 
@@ -578,7 +578,7 @@ window. This is essential if your program has two or more windows,
 each with its own context.
 
 You won't generally have to worry about the OpenGL context when
-working with mathplot, because the functions in `mplot::Visual`
+working with morphplot, because the functions in `mplot::Visual`
 and `mplot::VisualModel` automatically obtain the correct context
 whenever they require it.
 
@@ -592,9 +592,9 @@ release the context for one window before setting it for another.
 
 ## OpenGL Version
 
-When you program with OpenGL, you have to choose which of the many versions of the library you want to use. mathplot uses 'modern OpenGL' which essentially means that we draw with *GLSL shader programs*. These are C-like programs which are executed by the graphics processing unit with many parallel threads (you don't need to learn GLSL; mathplot provides [default shader programs](https://github.com/sebsjames/mathplot/tree/main/shaders)). Different versions of OpenGL provide different supported features in the GLSL and the C function calls that support it. 'Modern OpenGL' started with OpenGL version 3.3, but version 4.1 was chosen for mathplot's default as it is well supported across the Linux, Mac and Windows platforms.
+When you program with OpenGL, you have to choose which of the many versions of the library you want to use. morphplot uses 'modern OpenGL' which essentially means that we draw with *GLSL shader programs*. These are C-like programs which are executed by the graphics processing unit with many parallel threads (you don't need to learn GLSL; morphplot provides [default shader programs](https://github.com/sebsjames/morphplot/tree/main/shaders)). Different versions of OpenGL provide different supported features in the GLSL and the C function calls that support it. 'Modern OpenGL' started with OpenGL version 3.3, but version 4.1 was chosen for morphplot's default as it is well supported across the Linux, Mac and Windows platforms.
 
-OpenGL 4.1 was originally the *only* option, but more recently `Visual` and friends were extended to support other OpenGL versions, including OpenGL 4.1 to 4.6 (which makes it possible to use GL compute shaders) and OpenGL 3.0 ES and up, which makes it possible to run mathplot programs on the Raspberry Pi.
+OpenGL 4.1 was originally the *only* option, but more recently `Visual` and friends were extended to support other OpenGL versions, including OpenGL 4.1 to 4.6 (which makes it possible to use GL compute shaders) and OpenGL 3.0 ES and up, which makes it possible to run morphplot programs on the Raspberry Pi.
 
 The desired OpenGL version is passed to `mplot::Visual` as a single template argument `glver` of type `int`.
 
@@ -604,7 +604,7 @@ class Visual
 { ... }
 ```
 
-The default value for `glver` is `mplot::gl::version_4_1` which requests the core version 4.1 of OpenGL. The integer values that specify each OpenGL version are defined in [mplot/gl/version.h](https://github.com/sebsjames/mathplot/blob/main/mplot/gl/version.h). Both the 'desktop' OpenGL versions (from 4.1 up to 4.6) and the 'ES' versions (3.0 ES to 3.2 ES) are supported in both core and compatibility modes.
+The default value for `glver` is `mplot::gl::version_4_1` which requests the core version 4.1 of OpenGL. The integer values that specify each OpenGL version are defined in [mplot/gl/version.h](https://github.com/sebsjames/morphplot/blob/main/mplot/gl/version.h). Both the 'desktop' OpenGL versions (from 4.1 up to 4.6) and the 'ES' versions (3.0 ES to 3.2 ES) are supported in both core and compatibility modes.
 
 Note that the OpenGL version integer is also used as a template parameter in the `mplot::VisualModel` objects that will populate your `mplot::Visual`. You should ensure that the same value for the GL version is used across all classes.
 
@@ -612,7 +612,7 @@ Note that the OpenGL version integer is also used as a template parameter in the
 
 How you include OpenGL headers and link to OpenGL driver code can be complex, and can differ between Linux, Apple and Windows platforms.
 
-In mathplot we use GLAD for the GL headers and compile this into a small, local libglad library.
+In morphplot we use GLAD for the GL headers and compile this into a small, local libglad library.
 
 GLAD ensures that all the OpenGL functions are correctly loaded from the OpenGL driver.
 
@@ -626,4 +626,4 @@ Later on, I wanted to add support for the Qt windowing system so that a `mplot::
 
 In March 2025, I redesigned the code so that Visual-with-OWNED_MODE became a class called `VisualOwnable`.
 
-However, unless you are integrating mathplot into Qt or WxWidgets, you won't have to learn about `VisualOwnable`.
+However, unless you are integrating morphplot into Qt or WxWidgets, you won't have to learn about `VisualOwnable`.

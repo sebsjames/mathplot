@@ -42,7 +42,7 @@ struct TextGeometry
 };
 ```
 
-An example of its use can be found in [`ConfigVisual.cppm`](https://github.com/sebsjames/mathplot/blob/main/mplot/ConfigVisual.cppm), where text
+An example of its use can be found in [`ConfigVisual.cppm`](https://github.com/sebsjames/morphplot/blob/main/mplot/ConfigVisual.cppm), where text
 information is shown line by line:
 
 ```c++

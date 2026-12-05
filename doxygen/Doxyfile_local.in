@@ -3,7 +3,7 @@
 #---------------------------------------------------------------------------
 # Project related configuration options
 #---------------------------------------------------------------------------
-PROJECT_NAME           = mathplot
+PROJECT_NAME           = morphplot
 PROJECT_NUMBER         = @VERSION@
 OUTPUT_DIRECTORY       = @CMAKE_CURRENT_BINARY_DIR@/doc_doxygen/
 OUTPUT_LANGUAGE        = English

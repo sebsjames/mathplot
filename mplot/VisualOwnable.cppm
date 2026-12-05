@@ -150,12 +150,12 @@ export namespace mplot
          * If false, horizontal mouse movements rotate the scene about the vertical axis of the
          * user's viewport, vertcial mouse movements rotate the scene about the horizontal axis of
          * the viewport, and ctrl-modified mouse movements rotate the scene about the axis coming
-         * out of the viewport. This was the original scene navigation scheme in mathplot and before
+         * out of the viewport. This was the original scene navigation scheme in morphplot and before
          * that in morphologica.
          */
         rotateAboutVertical,
         /*!
-         * If true, write bounding boxes out to a json file /tmp/mathplot_bounding_boxes.json that
+         * If true, write bounding boxes out to a json file /tmp/morphplot_bounding_boxes.json that
          * can be read with the show_boundingboxes program
          */
         boundingBoxesToJson,
@@ -1250,7 +1250,7 @@ export namespace mplot
             fout << "  \"materials\" : [ { \"doubleSided\" : true } ],\n";
 
             fout << "  \"asset\" : {\n"
-                 << "    \"generator\" : \"https://github.com/sebsjames/mathplot: mplot::Visual::savegltf() (ver "
+                 << "    \"generator\" : \"https://github.com/sebsjames/morphplot: mplot::Visual::savegltf() (ver "
                  << mplot::version_string() << ")\",\n"
                  << "    \"version\" : \"2.0\"\n" // This version is the *glTF* version.
                  << "  }\n";
@@ -1763,7 +1763,7 @@ export namespace mplot
         float window_scale_h = 1.0f;
 
         //! The title for the Visual. Used in window title and if saving out 3D model or png image.
-        std::string title = "mathplot";
+        std::string title = "morphplot";
 
         //! The user's 'selected visual model'. For model specific changes to alpha and possibly colour
         std::uint32_t selectedVisualModel = 0u;
@@ -1890,7 +1890,7 @@ export namespace mplot
                           << "Ctrl-e: Sceneview matrix to stdout\n"
                           << "Ctrl-y: Cycle perspective\n"
                           << "Ctrl-k: Toggle rotate about central model or scene origin\n"
-                          << "Ctrl-b: Toggle between 'rotate about vertical', or 'mathplot tilt'\n"
+                          << "Ctrl-b: Toggle between 'rotate about vertical', or 'morphplot tilt'\n"
                           << "Ctrl-d: Switch the vertical axis used in 'rotate about vertical' mode\n"
                           << "Ctrl-z: Show the current scenetrans/rotation on stdout\n"
                           << "Ctrl-u: Reduce zNear cutoff plane\n"
@@ -2133,7 +2133,7 @@ export namespace mplot
                 if (this->options.test (visual_options::rotateAboutVertical)) {
                     std::cout << "Mouse rotates scene about vertical axis\n";
                 } else {
-                    std::cout << "Mouse tilts scene as in the original mathplot\n";
+                    std::cout << "Mouse tilts scene as in the original morphplot\n";
                 }
             }
 
@@ -2191,7 +2191,7 @@ export namespace mplot
             std::unique_ptr<std::ostream> fout;
             std::uint32_t ci = 0;
             if (options.test (visual_options::boundingBoxesToJson)) {
-                fout = mplot::visual_io::open_output_file ("/tmp/mathplot_bounding_boxes.json");
+                fout = mplot::visual_io::open_output_file ("/tmp/morphplot_bounding_boxes.json");
                 if (fout) { *fout << "{\n"; }
             }
 

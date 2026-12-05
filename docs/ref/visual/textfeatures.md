@@ -10,10 +10,10 @@ nav_order: 10
 import mplot.textfeatures;
 ```
 
-# `TextFeatures` for a mathplot label
+# `TextFeatures` for a morphplot label
 
 TextFeatures is a small class that holds the attributes required to
-specify the appearance of a string of text rendered by mathplot.
+specify the appearance of a string of text rendered by morphplot.
 
 It's small enough that the easiest way to document it is to show it!
 

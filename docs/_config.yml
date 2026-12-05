@@ -1,9 +1,9 @@
-title: mathplot
-description:  Learn how to use mathplot C++ classes to add OpenGL visualization to your projects
+title: morphplot
+description:  Learn how to use morphplot C++ classes to add OpenGL visualization to your projects
 baseurl: "/" # the subpath of your site, e.g. /blog
 github_username:  sebsjames
 
-url: https://sebsjames.github.io/mathplot
+url: https://sebsjames.github.io/morphplot
 
 theme: just-the-docs
 #theme: minima

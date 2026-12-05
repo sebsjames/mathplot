@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   call-workflow-passing-data:
-    uses: sebsjames/mathplot/.github/workflows/ubuntu-cmakeninja-template.yml@main
+    uses: sebsjames/morphplot/.github/workflows/ubuntu-cmakeninja-template.yml@main
     with:
       RUNNER_IMAGE: ubuntu-24.04
       BUILD_TYPE: Release

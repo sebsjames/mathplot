@@ -1,5 +1,5 @@
 {
-    "name": "mathplot",
+    "name": "morphplot",
     "dependencies": [
         {
           "name": "egl",

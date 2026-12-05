@@ -1,5 +1,5 @@
 /*
- * Common code for GL functionality in mathplot programs that use multicontext GLAD headers.
+ * Common code for GL functionality in morphplot programs that use multicontext GLAD headers.
  *
  * Author: Seb James.
  */

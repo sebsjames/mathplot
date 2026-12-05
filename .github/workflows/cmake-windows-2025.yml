@@ -12,7 +12,7 @@ on:
 
 jobs:
   call-workflow-passing-data:
-    uses: sebsjames/mathplot/.github/workflows/cmake-windows-template.yml@main
+    uses: sebsjames/morphplot/.github/workflows/cmake-windows-template.yml@main
     with:
       RUNNER_IMAGE: windows-latest
       BUILD_TYPE: Release

@@ -21,12 +21,12 @@ colour triplet, returned as (usually) `std::array<float, 3>`. The
 examples below show several colour maps which will be familiar to
 those who have used colour maps in Python or MATLAB (the maps are
 shown as
-[mplot::ColourBarVisual](https://github.com/sebsjames/mathplot/blob/main/mplot/ColourBarVisual.h)
+[mplot::ColourBarVisual](https://github.com/sebsjames/morphplot/blob/main/mplot/ColourBarVisual.h)
 objects).
 
-![A selection of colour maps available in mplot::ColourMap](https://github.com/sebsjames/mathplot/blob/main/docs/images/ColourMaps.png?raw=true)
+![A selection of colour maps available in mplot::ColourMap](https://github.com/sebsjames/morphplot/blob/main/docs/images/ColourMaps.png?raw=true)
 
-Mathplot now includes a wide variety of colour maps, most of which
+Morphplot now includes a wide variety of colour maps, most of which
 are [perceptually
 uniform](https://www.fabiocrameri.ch/visualisation/). Thanks to Fabio
 Crameri, William Lenthe and the teams at CET and Matplotlib for
@@ -41,21 +41,21 @@ specification and ii) two 'Duochrome' maps that encode two dimensions
 of data as complementary colours. Here, we're encoding the 2D coordinate on a square grid into colour.
 
 ![A selection of 2D colour maps available in
- mplot::ColourMap](https://github.com/sebsjames/mathplot/blob/main/docs/images/ColourMaps2D.png?raw=true)
+ mplot::ColourMap](https://github.com/sebsjames/morphplot/blob/main/docs/images/ColourMaps2D.png?raw=true)
 
 A `ColourMap` is often a member of a VisualModel-derived class. For
 example, the
-[`HexGridVisual`](/mathplot/ref/visualmodels/hexgridvisual) class
+[`HexGridVisual`](/morphplot/ref/visualmodels/hexgridvisual) class
 has a `ColourMap` which is used to select colours for each hex in the
 grid. These are coloured with the 'plasma' colour map:
 
-![A hex grid with the hexes coloured according to the Plasma colour map](https://github.com/sebsjames/mathplot/blob/main/docs/images/hexgrid1.png?raw=true)
+![A hex grid with the hexes coloured according to the Plasma colour map](https://github.com/sebsjames/morphplot/blob/main/docs/images/hexgrid1.png?raw=true)
 
 # Available maps
 
 The full list of available maps is found in the enumerated class
 `mplot::ColourMapType`, found in
-[ColourMap.cppm](https://github.com/sebsjames/mathplot/blob/main/mplot/ColourMap.cppm):
+[ColourMap.cppm](https://github.com/sebsjames/morphplot/blob/main/mplot/ColourMap.cppm):
 
 ```c++
 enum class ColourMapType // in mplot namespace
@@ -249,7 +249,7 @@ colour_map1.setHue (0.3f); // Range [0, 1]. See rainbow map for the hue mapping.
 std::array<float, 3> mycolour1 = colour_map1.convert (0.5f);
 ```
 ![A selection of Hue variable 1D colour Monochrome maps
- mplot::ColourMap](https://github.com/sebsjames/mathplot/blob/main/docs/images/monochrome.png?raw=true)
+ mplot::ColourMap](https://github.com/sebsjames/morphplot/blob/main/docs/images/monochrome.png?raw=true)
 
 This image shows six `Monochrome` colour maps with varying hues
 
@@ -262,7 +262,7 @@ saturation, they vary the value of the HSV colour. They transition
 from black to the maximally bright colour. They look like this:
 
 ![A selection of Hue variable 1D colour Monoval maps
- mplot::ColourMap](https://github.com/sebsjames/mathplot/blob/main/docs/images/monovar.png?raw=true)
+ mplot::ColourMap](https://github.com/sebsjames/morphplot/blob/main/docs/images/monovar.png?raw=true)
 
 ## HSV1D
 
@@ -274,7 +274,7 @@ values which are both positive and negative, they still accept the
 same input range ([0, 1], [0 127 or [0 255]) as the other colour maps.
 
 ![HSV colour maps
- mplot::ColourMap](https://github.com/sebsjames/mathplot/blob/main/docs/images/hsv1d.png?raw=true)
+ mplot::ColourMap](https://github.com/sebsjames/morphplot/blob/main/docs/images/hsv1d.png?raw=true)
 
 # Using 2D ColourMaps
 

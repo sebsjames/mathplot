@@ -1,5 +1,5 @@
 ---
-title: Who'd need mathplot?
+title: Who'd need morphplot?
 parent: Welcome
 layout: page
 permalink: /who

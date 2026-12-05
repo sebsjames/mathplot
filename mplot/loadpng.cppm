@@ -29,7 +29,7 @@ export namespace mplot
         }
 
         fout << "P6\n"
-             << "#mathplot frame size " << w << "x" << h << "\n"
+             << "#morphplot frame size " << w << "x" << h << "\n"
              << w << " " << h << "\n255\n";
 
         for (std::int32_t i = 0; i < h; ++i) {

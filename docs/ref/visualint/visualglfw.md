@@ -14,4 +14,4 @@ import mplot.visualglfw;
 of the GLFW3 windowing system.
 
 This class is a mathlplot-internal class and there is typically no
-access of its methods in mathplot client code.
+access of its methods in morphplot client code.

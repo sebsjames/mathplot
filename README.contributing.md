@@ -1,4 +1,4 @@
-# Contributing to mathplot
+# Contributing to morphplot
 
 ## Different ways to contribute
 
@@ -23,8 +23,8 @@ build system
 ## Contributing code
 
 You can start by examining the example programs
-(**mathplot/examples/**). Most examples demonstrate the use of one or more
-of the 'VisualModels' in **mathplot/mplot/**. See if you can find
+(**morphplot/examples/**). Most examples demonstrate the use of one or more
+of the 'VisualModels' in **morphplot/mplot/**. See if you can find
 something that you want to do that isn't implemented already and open
 an issue to discuss how that could be added.
 
@@ -34,10 +34,10 @@ your PR.
 ## Contributing documentation
 
 The code documentation is provided as a github pages site, which is
-generated from the files in mathplot/docs/
+generated from the files in morphplot/docs/
 
 If you install ruby and jekyll on your local machine, you can run the
-site locally. See **mathplot/docs/run_local.sh**.
+site locally. See **morphplot/docs/run_local.sh**.
 
 First install dependencies:
 ```bash
@@ -55,6 +55,6 @@ Now you can navigate to http://127.0.0.1:4000/ to view the docs
 
 You can edit the content by changing files like:
 
-**mathplot/docs/ref/visualmodels/gridvisual.md**
+**morphplot/docs/ref/visualmodels/gridvisual.md**
 
 The files are written in markdown.

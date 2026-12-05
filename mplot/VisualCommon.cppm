@@ -1,5 +1,5 @@
 /*
- * Common code for GL functionality in mathplot programs.
+ * Common code for GL functionality in morphplot programs.
  *
  * Author: Seb James.
  */

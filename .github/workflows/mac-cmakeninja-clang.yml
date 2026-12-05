@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   call-workflow-passing-data:
-    uses: sebsjames/mathplot/.github/workflows/mac-cmakeninja-template.yml@main
+    uses: sebsjames/morphplot/.github/workflows/mac-cmakeninja-template.yml@main
     with:
       RUNNER_IMAGE: macos-15
       BUILD_TYPE: Release

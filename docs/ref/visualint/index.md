@@ -10,4 +10,4 @@ has_children: true
 
 This section includes material that does *not* form part of the client
 API to `mplot::Visual` and other visualization classes. It will
-help a developer who wants to understand the design of mathplot.
+help a developer who wants to understand the design of morphplot.

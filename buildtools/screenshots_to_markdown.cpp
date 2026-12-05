@@ -37,9 +37,9 @@ int main (int argc, char** argv)
         if (mplot::tools::fileExists (png)) {
             if (count % 3 == 0) { std::cout << "\n|"; }
             std::cout << " ![" << basename
-                      << "](https://github.com/sebsjames/mathplot/blob/main/examples/screenshots/"
+                      << "](https://github.com/sebsjames/morphplot/blob/main/examples/screenshots/"
                       << basename << ".png?raw=true) [" << basename
-                      << "](https://github.com/sebsjames/mathplot/blob/main/examples/" << basecpp << ")| ";
+                      << "](https://github.com/sebsjames/morphplot/blob/main/examples/" << basecpp << ")| ";
             ++count;
         } else {
             std::cerr << "No PNG file for " << cpp << std::endl;

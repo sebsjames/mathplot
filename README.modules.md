@@ -5,7 +5,7 @@ Around March 2026 I wanted to try to improve the 35 second build time of [a proj
 I was originally building the project with gcc-13 (and sometimes gcc-14), and linking the library [compound-ray](https://github.com/sebsjames/compound-ray)) containing CUDA and OptiX code, which was compiled with gcc-12 and CUDA's nvcc.
 The build time was about 35 seconds, regardless of which source code file I changed and of how trivial that change was.
 
-I was aware of C++ modules as a way to automate the building of an otherwise header-only codebase like mathplot.
+I was aware of C++ modules as a way to automate the building of an otherwise header-only codebase like morphplot.
 I was interested to give it a try with the hope that it would speed up re-build times for my project.
 
 Before starting I looked at compilers you'd need to build C++20 modules. Documentation suggested clang-18 or gcc-14 (but really 15) would be minimal requirements, along with cmake at about version 3.28 from late 2023.
@@ -19,9 +19,9 @@ There were several tasks
 
 * Switch from building with cmake/Makefiles to cmake/Ninja. Add the new incantations to recognise modules files and compile these.
 * Discover that the real minimum version for C++20 modules is [cmake 3.28.5](https://discourse.cmake.org/t/how-can-i-be-sure-that-a-c-20-module-is-not-re-compiled-after-a-non-module-code-change/15535). Prior to this version, your modules would *build* but a re-build would cause *all* the modules to rebuild, and thus give you no build-time speed up!
-* Remove all circular dependencies from the code - there was a fundamental one in mathplot's core which required an architectural redesign (this is a real improvement).
+* Remove all circular dependencies from the code - there was a fundamental one in morphplot's core which required an architectural redesign (this is a real improvement).
 * Switch from header-only glad to glad as a compiled library (I did consider trying to make a 'glad module' but wasn't sure it would work; the glad project doesn't have a generator for 'modularized glad')
-* Make a library of the mathplot fonts to link to the executable (previously, the asm calls were header-only)
+* Make a library of the morphplot fonts to link to the executable (previously, the asm calls were header-only)
 * Learn the new kind of error messages and how to understand them.
 * Edit all the files to export and import modules.
 * Ensure I was using modules-compatible versions of third party libraries (nlohman-json)
@@ -41,7 +41,7 @@ This involved:
 * Learning how to ensure that the toolchain would build the std.* library module. Crucially, [I had to pass the correct runtime library](https://discourse.cmake.org/t/having-difficulty-compiling-with-import-std-support-cmake-cant-build-std-cppm/15557) (libc++ for clang-20) on the cmake command line. Some lines had to change in CMakeLists.txt, too.
 * Switching all use of `size_t` to the fully qualified `std::size_t` and `uint32_t` and similar from `cstdint` to `std::uint32_t` (alternatively, I could have used `import std.compat`).
 
-I got this working over a weekend and built both maths tests and mathplot examples with `import std;`.
+I got this working over a weekend and built both maths tests and morphplot examples with `import std;`.
 
 However, with the more complex project, I discovered a gotcha. If you link another compiled C++ library (compound-ray) then it has to be compiled with a binary compatible libc++.
 With `import std;` I got best results with libc++, but compound-ray compiles with libstdc++.
@@ -55,7 +55,7 @@ For now, I'm sticking with regular C++20 modules, because the addition of `impor
 
 ## What I learned
 
-* The minimum compiler versions are practically clang-20 and gcc-master (with some bugs still to be resolved, though I DID get most of the mathplot examples to build).
+* The minimum compiler versions are practically clang-20 and gcc-master (with some bugs still to be resolved, though I DID get most of the morphplot examples to build).
 * Make sure to use cmake 3.28.5 or higher (I've been using the latest release, 4.2.x).
 * Had I switched to clang-20 with my original header-only code, I could have improved my build times from 35 s to 20-ish seconds!
 * The modules build process reduces the re-build time on the complex project to less than 10 seconds, so the work was worthwhile.
@@ -64,17 +64,17 @@ For now, I'm sticking with regular C++20 modules, because the addition of `impor
 
 ## What I will do now
 
-For now, I'm going to work with dev/modules branches on [mathplot](https://github.com/sebsjames/mathplot/tree/dev/modules) and [maths](https://github.com/sebsjames/maths/tree/dev/modules).
+For now, I'm going to work with dev/modules branches on [morphplot](https://github.com/sebsjames/morphplot/tree/dev/modules) and [maths](https://github.com/sebsjames/maths/tree/dev/modules).
 
-I still need to convert all the mathplot examples and **mplot/**  code to modules. Once I've completed the conversion, and when it has matured enough, I'll merge the modules code into main.
+I still need to convert all the morphplot examples and **mplot/**  code to modules. Once I've completed the conversion, and when it has matured enough, I'll merge the modules code into main.
 
 I've made several significant improvements to the codebase as a result of this work, which would have to be backported if I wanted to abandon modules and stick with header only.
 
-However, I think that C++ modules are coming for mathplot and maths.
+However, I think that C++ modules are coming for morphplot and maths.
 
 ## Matplot example profiling
 
-Here's a profile of build times for mathplot examples. The examples built were:
+Here's a profile of build times for morphplot examples. The examples built were:
 
 ```
 breadcrumbs cray_eye ellipsoid geodesic graph1 grid_simple helloworld hexgrid rod rod_with_normals showcase vectorvis

@@ -15,7 +15,7 @@ import mplot.visual;
 import mplot.hexgridvisual;
 import mplot.colourbarvisual;
 
-// This is the standard way to incorporate key-operations into a mathplot program. See also myvisual.cpp.
+// This is the standard way to incorporate key-operations into a morphplot program. See also myvisual.cpp.
 struct myvisual final : public mplot::Visual<>
 {
     myvisual (int width, int height, const std::string& title) : mplot::Visual<> (width, height, title)

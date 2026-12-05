@@ -47,11 +47,11 @@ The first argument to setdata copies the values in `x` to the abscissa (x axis) 
 The GraphVisual is then finalized (creating OpenGL vertices and
 indices) and added to the `Visual` scene giving this result:
 
-![Screenshot of a default GraphVisual graph of y = x^3](https://github.com/sebsjames/mathplot/blob/main/docs/images/graph_basic1.png?raw=true)
+![Screenshot of a default GraphVisual graph of y = x^3](https://github.com/sebsjames/morphplot/blob/main/docs/images/graph_basic1.png?raw=true)
 
 The screenshot shows a graph of the function, which has the default dimensions of 1x1 units in model space.
 GraphVisual has auto-scaled the data into model units so that it fits inside the axes of the graph and it has automatically determined suitable tick values to show.
-It has used the default font ([VisualFont](/mathplot/ref/visualint/visualface#available-font-faces)::DVSans) and font size (0.05) for the axis labels and tick labels.
+It has used the default font ([VisualFont](/morphplot/ref/visualint/visualface#available-font-faces)::DVSans) and font size (0.05) for the axis labels and tick labels.
 The data markers have the default colour of `mplot::colour::royalblue` and lines of a default thickness (0.03) are drawn between the markers in black.
 
 The rest of this page describes how you can choose different defaults do draw a variety of differently styled graphs.
@@ -73,7 +73,7 @@ We could add a second dataset to the previous example:
 ```
 The result is shown in the left of these two graphs:
 
-![Screenshot of two GraphVisual graphs, each showing two datasets](https://github.com/sebsjames/mathplot/blob/main/docs/images/graph_basic2.png?raw=true)
+![Screenshot of two GraphVisual graphs, each showing two datasets](https://github.com/sebsjames/morphplot/blob/main/docs/images/graph_basic2.png?raw=true)
 
 Notice that we gave a third argument to `setdata` which defines the dataset's *datalabel*.
 This is automatically displayed in a legend above the graph axes.
@@ -103,23 +103,23 @@ For manual control over the style of your data, simply create a DatasetStyle bef
     ds.markerstyle = mplot::markerstyle::pentagon;
     gv->setdata (x, x.pow(3), ds);
 ```
-Create a `DatasetStyle` instance, `ds`, then change some of its members. Here, we set the datalabel, changed the [colour](/mathplot/ref/visual/colour) for the markers and increased the marker size. Here's the resulting graph:
+Create a `DatasetStyle` instance, `ds`, then change some of its members. Here, we set the datalabel, changed the [colour](/morphplot/ref/visual/colour) for the markers and increased the marker size. Here's the resulting graph:
 
-![Screenshot of two GraphVisual graphs, each showing two datasets](https://github.com/sebsjames/mathplot/blob/main/docs/images/graph_datasetstyle.png?raw=true)
+![Screenshot of two GraphVisual graphs, each showing two datasets](https://github.com/sebsjames/morphplot/blob/main/docs/images/graph_datasetstyle.png?raw=true)
 
 You can modify the `DatasetStyle` object and use it for later `setdata` calls. It need not stay in scope after `setdata` returns.
 
-You can find DatasetStyle in the header [mplot/DatasetStyle.h](https://github.com/sebsjames/mathplot/blob/main/mplot/DatasetStyle.h).
+You can find DatasetStyle in the header [mplot/DatasetStyle.h](https://github.com/sebsjames/morphplot/blob/main/mplot/DatasetStyle.h).
 
 The public member attributes of `mplot::DatasetStyle` that you can modify are:
 
 * `mplot::stylepolicy stylepolicy` Should we plot markers, lines or both? Options are `markers`, `lines`, `both` (coloured markers, black lines) `allcolour` (coloured markers and lines) or `bar` (bar graph). The default is `both`; if you want an alternative, pass it to the DatasetStyle constructor.
 * `float linewidth` Thickness of lines in model units. Default is 0.007.
-* `std::array<float, 3> linecolour` The [colour](/mathplot/ref/visual/colour) of the dataset line. RGB values in range [0,1].
+* `std::array<float, 3> linecolour` The [colour](/morphplot/ref/visual/colour) of the dataset line. RGB values in range [0,1].
 * `float markersize` Diameter of the corners of the marker shape. Default is 0.03.
 * `float markergap` A space between the markers and the lines. Default is 0.03.
-* `mplot::markerstyle markerstyle` The shape of the data markers. `square`, `triangle`, `hexagon`, etc. Options in [graphstyles.h](https://github.com/sebsjames/mathplot/blob/main/mplot/graphstyles.h).
-* `std::array<float, 3> markercolour` The [colour](/mathplot/ref/visual/colour) of the datum markers. RGB values in range [0,1].
+* `mplot::markerstyle markerstyle` The shape of the data markers. `square`, `triangle`, `hexagon`, etc. Options in [graphstyles.h](https://github.com/sebsjames/morphplot/blob/main/mplot/graphstyles.h).
+* `std::array<float, 3> markercolour` The [colour](/morphplot/ref/visual/colour) of the datum markers. RGB values in range [0,1].
 
 ### Line graph examples
 To make a line graph, create a DatasetStyle with `stylepolicy::lines` passed to the constructor. Set the `linewidth` and `linecolour` to your liking:
@@ -138,7 +138,7 @@ To make a line graph, create a DatasetStyle with `stylepolicy::lines` passed to 
 
 ```
 The lines are drawn made up from straight line segments between the data points (any curve fitting is left for the client code to carry out).
-![Screenshot of two GraphVisual graphs, with different line style options](https://github.com/sebsjames/mathplot/blob/main/docs/images/graph_lines.png?raw=true)
+![Screenshot of two GraphVisual graphs, with different line style options](https://github.com/sebsjames/morphplot/blob/main/docs/images/graph_lines.png?raw=true)
 
 ### Marker-only graph examples
 Create a `DatasetStyle` with `mplot::stylepolicy::markers` and then change the defaults for `markersize`, `markerstyle` and `markercolour`.
@@ -160,7 +160,7 @@ Create a `DatasetStyle` with `mplot::stylepolicy::markers` and then change the d
 ```
 When you choose `mplot::stylepolicy::markers`, your datasets are plotted with a shaped marker at each datum. The left hand example has purple squares, the right had has magenta hexagons.
 
-![Screenshot of two GraphVisual graphs, with different marker style options](https://github.com/sebsjames/mathplot/blob/main/docs/images/graph_markers.png?raw=true)
+![Screenshot of two GraphVisual graphs, with different marker style options](https://github.com/sebsjames/morphplot/blob/main/docs/images/graph_markers.png?raw=true)
 
 ### Marker plus line graph examples
 
@@ -188,7 +188,7 @@ There are six options for a marker-and-line graph:
     ds.markergap = 0.02;
     gv2->setdata (x, 5.0 * x.pow(2), ds);
 ```
-![Screenshot of two GraphVisual graphs, with different line and marker style options](https://github.com/sebsjames/mathplot/blob/main/docs/images/graph_both.png?raw=true)
+![Screenshot of two GraphVisual graphs, with different line and marker style options](https://github.com/sebsjames/morphplot/blob/main/docs/images/graph_both.png?raw=true)
 
 ### Data annotation lines
 
@@ -198,7 +198,7 @@ This is the determination of locations where your graphed data cross a particula
 
 After calling `setdata`, it is possible to annotate your graph with `GraphVisual::add_y_crossing_lines` (for adding lines where the data crosses a y value) and the similarly named `GraphVisual::add_x_crossing_lines` to annotate data crossing an x value.
 
-The example [graph_line.cpp](https://github.com/sebsjames/mathplot/blob/main/examples/graph_line.cpp) has well annotated code that shows how to use these functions. The simplest code is:
+The example [graph_line.cpp](https://github.com/sebsjames/morphplot/blob/main/examples/graph_line.cpp) has well annotated code that shows how to use these functions. The simplest code is:
 
 ```c++
     // A style for the dataset
@@ -221,7 +221,7 @@ Crossing points are determined by linear interpolation between the two nearest d
 
 Here's the result:
 
-![Screenshot of GraphVisual graph, with annotation lines](https://github.com/sebsjames/mathplot/blob/main/docs/images/graph_line_simple.png?raw=true)
+![Screenshot of GraphVisual graph, with annotation lines](https://github.com/sebsjames/morphplot/blob/main/docs/images/graph_line_simple.png?raw=true)
 
 To additionally draw a horizontal line indicating the value 7, you can add a second DatasetStyle to your call to `add_y_crossing_lines`.
 The following example also shows how to create a text label from the returned crossings.
@@ -254,14 +254,14 @@ The following example also shows how to create a text label from the returned cr
 ```
 With the additional annotation line and text label, the graph looks like this:
 
-![Screenshot of GraphVisual graph, with more annotation lines](https://github.com/sebsjames/mathplot/blob/main/docs/images/graph_line_full.png?raw=true)
+![Screenshot of GraphVisual graph, with more annotation lines](https://github.com/sebsjames/morphplot/blob/main/docs/images/graph_line_full.png?raw=true)
 
-To draw annotation lines where the data cross at particular *x* values, use `GraphVisual::add_x_crossing_lines` in a similar way ([graph_line_xcross.cpp](https://github.com/sebsjames/mathplot/blob/main/examples/graph_line_xcross.cpp) is the example code).
+To draw annotation lines where the data cross at particular *x* values, use `GraphVisual::add_x_crossing_lines` in a similar way ([graph_line_xcross.cpp](https://github.com/sebsjames/morphplot/blob/main/examples/graph_line_xcross.cpp) is the example code).
 
 ## Unicode for special characters
 
 You can incorporate unicode characters into your `DatasetStyle` datalabels and axis labels.
-Use `mplot::unicode::toUtf8()` to generate a UTF-8 string, as documented in [Unicode text handling](/mathplot/ref/visual/unicode).
+Use `mplot::unicode::toUtf8()` to generate a UTF-8 string, as documented in [Unicode text handling](/morphplot/ref/visual/unicode).
 Any of the `string` attributes that you can set can be passed a string containing UTF-8 character codes. For example:
 
 ```c++
@@ -270,8 +270,8 @@ Any of the `string` attributes that you can set can be passed a string containin
     gv->setdata (x, x.pow(3), ds);
 
 ```
-![Screenshot of a GraphVisual graphs with a unicode datalabel](https://github.com/sebsjames/mathplot/blob/main/docs/images/graph_withunicode.png?raw=true)
-Most of the codes are intuitively named; `unicode::alpha`, `unicode::beta`, `unicode::gamma` and so on. Consult the unicode header file [unicode.h](https://github.com/sebsjames/mathplot/blob/main/mplot/unicode.h) for the full list.
+![Screenshot of a GraphVisual graphs with a unicode datalabel](https://github.com/sebsjames/morphplot/blob/main/docs/images/graph_withunicode.png?raw=true)
+Most of the codes are intuitively named; `unicode::alpha`, `unicode::beta`, `unicode::gamma` and so on. Consult the unicode header file [unicode.h](https://github.com/sebsjames/morphplot/blob/main/mplot/unicode.h) for the full list.
 
 ## Appending or updating data
 
@@ -288,7 +288,7 @@ The default style is `mplot::axisstyle::box`, as shown in the previous examples.
 This draws a box around the graph, with ticks drawn on the x and y axes only.
 Other options include `axisstyle::boxfullticks`, `axisstyle::L` and `axisstyle::cross`.
 Examples of these look like this:
-![Screenshot of four graphs with different axis styles](https://github.com/sebsjames/mathplot/blob/main/docs/images/graph_fouraxes.png?raw=true)
+![Screenshot of four graphs with different axis styles](https://github.com/sebsjames/morphplot/blob/main/docs/images/graph_fouraxes.png?raw=true)
 
 The code to setup the top left graph starts like this:
 ```c++
@@ -323,7 +323,7 @@ You can alter the colour of the axes by changing axiscolour...
     // ...rest of the setup
 ```
 Here are the four graphs again with thicker, coloured axes:
-![Screenshot of four graphs with coloured axes](https://github.com/sebsjames/mathplot/blob/main/docs/images/graph_fouraxes_clr.png?raw=true)
+![Screenshot of four graphs with coloured axes](https://github.com/sebsjames/morphplot/blob/main/docs/images/graph_fouraxes_clr.png?raw=true)
 Note that the axis colour is applied to the axis box/cross/L, the axis ticks, axis tick labels and axis labels.
 
 ### Controlling the size of the axes
@@ -345,7 +345,7 @@ For example, to make a graph that has width 3 and height 2, use `setsize (3, 2)`
 
 Here are the graphs you'd get for `setsize (3, 2)`, `setsize (1, 1)` and `setsize (1.33, 2)`:
 
-![Screenshot of graphs after different setsize calls](https://github.com/sebsjames/mathplot/blob/main/docs/images/graphvisual_setsize.png?raw=true)
+![Screenshot of graphs after different setsize calls](https://github.com/sebsjames/morphplot/blob/main/docs/images/graphvisual_setsize.png?raw=true)
 
 
 ### Controlling the data limits

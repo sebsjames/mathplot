@@ -9,10 +9,10 @@ nav_order: 4
 ```c++
 import mplot.visualface;
 ```
-# Font faces in mathplot
+# Font faces in morphplot
 
 `mplot::visgl::VisualFace` contains code that makes TrueType fonts
-available for use in mathplot as OpenGL textures (hence the
+available for use in morphplot as OpenGL textures (hence the
 additional `visgl` namespace).
 
 It contains the following data member attributes:
@@ -67,8 +67,8 @@ enum class VisualFont {
 };
 ```
 
-These fonts are compiled in to each mathplot binary. This makes
-mathplot programs more portable, because it is not necessary for
+These fonts are compiled in to each morphplot binary. This makes
+morphplot programs more portable, because it is not necessary for
 the program to locate a TrueType font at runtime. Instead, the program
 *writes out* the TrueType font into a temporary directory, then
 directs FreeType to use the temporary font file.

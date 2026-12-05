@@ -38,11 +38,11 @@ int main()
 }
 ```
 
-This program is in mathplot's examples, so you can
+This program is in morphplot's examples, so you can
 compile and run it with:
 
 ```bash
-cd mathplot
+cd morphplot
 # git submodule init and git submodule update if you haven't already
 mkdir build
 cd build
@@ -91,7 +91,7 @@ The `Visual::render` method calls render() for each object in the scene and re-d
 MyModel model;
 while (!v.readyToFinish) {
     // Do computations on your model object
-    model.step(); // This may have nothing to do with mathplot
+    model.step(); // This may have nothing to do with morphplot
     if ((model.stepnum % 100) == 0) { // Render every 100 steps
         // Calls to update VisualModels and then...
         v.render();

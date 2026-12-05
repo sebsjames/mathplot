@@ -1,5 +1,5 @@
 // This file is included by mplot::Visual. It contains default vertex and fragment
-// shaders which get compiled in to your mathplot program.
+// shaders which get compiled in to your morphplot program.
 
 #pragma once
 

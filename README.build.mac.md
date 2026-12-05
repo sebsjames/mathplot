@@ -1,8 +1,8 @@
-# Build mathplot on Apple Mac
+# Build morphplot on Apple Mac
 
-You don't need to *build* mathplot to use the modules, but you *will* need to install the dependencies.
+You don't need to *build* morphplot to use the modules, but you *will* need to install the dependencies.
 
-The cmake-driven mathplot build process compiles a set of test and example programs which require all of the dependencies to be met.
+The cmake-driven morphplot build process compiles a set of test and example programs which require all of the dependencies to be met.
 
 You'll need a C++ compiler that can compile C++20 modules. That's *not* Apple Clang provided by XCode at present. Instead, you can `brew install llvm`.
 
@@ -15,7 +15,7 @@ ports (Option 1, below). This does lead to the installation of a great deal of
 additional software, some of which can conflict with Mac system
 software (that's libiconv, in particular). However, a clean install of
 Mac ports will successfully install the dependencies for
-mathplot. Another managed option to to use the brew system (Option 3, below).
+morphplot. Another managed option to to use the brew system (Option 3, below).
 
 I'd advise you to use Option 1: Mac Ports only if you *already* use Mac Ports, and Option 3 if you already use brew.
 Otherwise, prefer Option 2: Manual dependency builds.
@@ -55,7 +55,7 @@ export PATH="/Applications/CMake.app/Contents/bin:${PATH}"
 
 ### Option 3: brew
 
-The mathplot github actions for mac runners use brew to install
+The morphplot github actions for mac runners use brew to install
 dependencies. The command for the basic dependencies is
 
 ```sh
@@ -64,12 +64,12 @@ brew install libomp glfw llvm
 
 #### Qt5
 
-If present, the Qt5 components Core, Gui and Widgets components are used to compile some example Qt mathplot programs. I've not tested this on Mac.
+If present, the Qt5 components Core, Gui and Widgets components are used to compile some example Qt morphplot programs. I've not tested this on Mac.
 
 
 #### glfw3
 
-The modern OpenGL code in mathplot requires the GL-window managing library GLFW3. If you can't brew install, you can compile it like this:
+The modern OpenGL code in morphplot requires the GL-window managing library GLFW3. If you can't brew install, you can compile it like this:
 
 ```
 cd ~/src
@@ -82,14 +82,14 @@ make
 sudo make install
 ```
 
-## Build mathplot on Mac
+## Build morphplot on Mac
 
-To build mathplot itself, it's a CMake/ninja process:
+To build morphplot itself, it's a CMake/ninja process:
 
 ```sh
 cd ~/src
-git clone https://github.com/sebsjames/mathplot.git
-cd mathplot
+git clone https://github.com/sebsjames/morphplot.git
+cd morphplot
 git submodule init
 git submodule update
 mkdir build

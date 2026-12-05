@@ -1,16 +1,16 @@
 # Minimum compiler versions
 
-mathplot makes extensive use of C++-20, including C++ modules.
+morphplot makes extensive use of C++-20, including C++ modules.
 
 C++ modules has been a big task for compiler and build-system developers to support.
 
 For this reason, your compiler will need to be very up to date.
 
-I have had to write one or two workarounds, some of which had no effect on mathplot functionality, some of which meant I had to temporarily remove functionality for some platforms.
+I have had to write one or two workarounds, some of which had no effect on morphplot functionality, some of which meant I had to temporarily remove functionality for some platforms.
 
 ## Tested compiler versions
 
-mathplot will compile with Clang 20 and up and GCC 15.2 and up.
+morphplot will compile with Clang 20 and up and GCC 15.2 and up.
 
 | OS           | Compiler | Version | Result and reason                        |
 | :-------:    | :------: | :-----: | ---------------------------------------- |

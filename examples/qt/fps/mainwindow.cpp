@@ -38,7 +38,7 @@ MainWindow::MainWindow(QWidget *parent)
                                          // Access the pointer for the viswidget and set
                                          // needs_reinit to the index of the model that requires
                                          // reinitialization. When paintGL is called (and a GL
-                                         // context is available) the mathplot OpenGL model will
+                                         // context is available) the morphplot OpenGL model will
                                          // be rebuilt.
                                          static_cast<mplot::qt::viswidget<0>*>(this->p_vw)->set_model_needs_reinit (0);
                                          // Call the OpenGLWidget's update method. This will cause a

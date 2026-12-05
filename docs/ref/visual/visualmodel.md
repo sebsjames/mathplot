@@ -21,10 +21,10 @@ import mplot.visualmodel;
 
 `mplot::VisualModel` is the base class for graphical objects in your
 `mplot::Visual` scene. This page describes the base class and then
-there is a [section](/mathplot/ref/visualmodels) dedicated to
-documenting the derived classes that mathplot provides.
+there is a [section](/morphplot/ref/visualmodels) dedicated to
+documenting the derived classes that morphplot provides.
 
-![Four VisualModels in a Visual scene. Each model is a geodesic polynomial](https://github.com/sebsjames/mathplot/blob/main/docs/images/geodesics.png?raw=true)
+![Four VisualModels in a Visual scene. Each model is a geodesic polynomial](https://github.com/sebsjames/morphplot/blob/main/docs/images/geodesics.png?raw=true)
 
 A `VisualModel` holds all the coordinates that define a set of
 triangles that make up a 'graphical model' (in OpenGL we draw almost
@@ -179,13 +179,13 @@ your models.
 visualModel_ptr->addLabel ("Label text", {0, -1, 0}, mplot::TextFeatures(0.06f));
 ```
 
-Here, the first argument is simply a `const std::string&` of the text you want to display. The second argument is a coordinate in the model frame which defines where the text should appear and the third argument is a [`TextFeatures`](/mathplot/ref/visual/textfeatures) object that defines font size, face, resolution and colour. Usually, you construct `TextFeatures` in the `addLabel` arguments.
+Here, the first argument is simply a `const std::string&` of the text you want to display. The second argument is a coordinate in the model frame which defines where the text should appear and the third argument is a [`TextFeatures`](/morphplot/ref/visual/textfeatures) object that defines font size, face, resolution and colour. Usually, you construct `TextFeatures` in the `addLabel` arguments.
 
 With the simplest TextFeatures constructor, you set only the font size to 0.06 (`vm_ptr` is a `VisualModel*` pointer):
 ```c++
 vm_ptr->addLabel ("Label text", {0, -1, 0}, mplot::TextFeatures(0.06f));
 ```
-You can set the text colour with a second argument in a two-argument constructor. Colours can be chosen from the [`mplot::colour`](/mathplot/ref/visual/colour) namespace.
+You can set the text colour with a second argument in a two-argument constructor. Colours can be chosen from the [`mplot::colour`](/morphplot/ref/visual/colour) namespace.
 ```c++
 vm_ptr->addLabel ("Large text", {0, -1, 0}, mplot::TextFeatures(0.12f, mplot::colour::crimson));
 ```
@@ -200,7 +200,7 @@ There is a three argument constructor to set font size, font resolution and font
 vm_ptr->addLabel ("Small text", {0, -1, 0}, mplot::TextFeatures(0.03f, 48, mplot::colour::red));
 ```
 
-The font face can be chosen like this with the 5 argument constructor. Available font faces are found in the enum class `mplot::VisualFont` in [`VisualFace.h`](/mathplot/ref/visualint/visualface#available-font-faces)
+The font face can be chosen like this with the 5 argument constructor. Available font faces are found in the enum class `mplot::VisualFont` in [`VisualFace.h`](/morphplot/ref/visualint/visualface#available-font-faces)
 ```c++
 bool no_centering = false;
 vm_ptr->addLabel ("Small text", {0, -1, 0}, mplot::TextFeatures(0.03f, 48, no_centering,
@@ -219,14 +219,14 @@ class VisualModel
     ...
 };
 ```
-By default, the text will have its vertical axis aligned with the model coordinate frame's 'y' axis and the horizontal axis is aligned with the 'x' axis. It is possible to change this by rotating the text models (see [`mplot::GraphVisual::drawAxisLabels`](/mathplot/ref/visualmodels/graphvisual) for example code; the coordinate axis labels in [CoordArrows](/mathplot/ref/visualmodels/coordarrows) also rotate).
+By default, the text will have its vertical axis aligned with the model coordinate frame's 'y' axis and the horizontal axis is aligned with the 'x' axis. It is possible to change this by rotating the text models (see [`mplot::GraphVisual::drawAxisLabels`](/morphplot/ref/visualmodels/graphvisual) for example code; the coordinate axis labels in [CoordArrows](/morphplot/ref/visualmodels/coordarrows) also rotate).
 
 ## Adding text with symbols
 
 You can incorporate a variety of symbols in your text, including Greek
 characters and mathematical symbols. This is achieved with the help of
-[`mplot::unicode`](/mathplot/ref/visual/unicode) and the
-[`VisualFont::DejaVu`](/mathplot/ref/visualint/visualface) that
+[`mplot::unicode`](/morphplot/ref/visual/unicode) and the
+[`VisualFont::DejaVu`](/morphplot/ref/visualint/visualface) that
 provides a wide range of non-Latin Glyphs.
 
 ```c++
@@ -297,11 +297,11 @@ void computeTube (vec<float> start, vec<float> end,
 
 Here we specify start and end coordinates for the tube, along with start and end colours, a tube radius and the number of segments to draw the tube. With segments set to 4, you will get a square section tube.
 
-![Screenshot of rods/tubes](https://github.com/sebsjames/mathplot/blob/main/docs/images/rods.png?raw=true)
+![Screenshot of rods/tubes](https://github.com/sebsjames/morphplot/blob/main/docs/images/rods.png?raw=true)
 
-Example code to generate the image above is in [examples/rod.cpp](https://github.com/sebsjames/mathplot/blob/main/examples/rod.cpp).
+Example code to generate the image above is in [examples/rod.cpp](https://github.com/sebsjames/morphplot/blob/main/examples/rod.cpp).
 
-Arrows are tube-like ([`VectorVisual`](https://github.com/sebsjames/mathplot/blob/main/mplot/VectorVisual.h) makes use of this, see [examples/vectorvis.cpp](https://github.com/sebsjames/mathplot/blob/main/examples/vectorvis.cpp)):
+Arrows are tube-like ([`VectorVisual`](https://github.com/sebsjames/morphplot/blob/main/mplot/VectorVisual.h) makes use of this, see [examples/vectorvis.cpp](https://github.com/sebsjames/morphplot/blob/main/examples/vectorvis.cpp)):
 ```c++
 void computeArrow (const vec<float>& start, const vec<float>& end,
                    const std::array<float, 3> clr,
@@ -330,9 +330,9 @@ void computeCone (vec<float> centre, vec<float> tip,
                   float ringoffset, std::array<float, 3> col, float r = 1.0f, int segments = 12)
 ```
 
-![Screenshot of the computeCone example](https://github.com/sebsjames/mathplot/blob/main/docs/images/A_simple_cone.png?raw=true)
+![Screenshot of the computeCone example](https://github.com/sebsjames/morphplot/blob/main/docs/images/A_simple_cone.png?raw=true)
 
-Example computeCone code: [examples/cone.cpp](https://github.com/sebsjames/mathplot/blob/main/examples/cone.cpp)
+Example computeCone code: [examples/cone.cpp](https://github.com/sebsjames/morphplot/blob/main/examples/cone.cpp)
 
 ## Spheres
 
@@ -346,15 +346,15 @@ float y = x * std::tan (sm::mathconst<float>::pi_over_3);
 // This one with 3 iterations (meaning more triangles and a smoother sphere) and compile-time geodesic computation
 this->computeSphereGeoFast (sm::vec<float>{ 0.0f, y, 0.0f }, mplot::colour::cyan3, 1.0f, 3);
 ```
-![Screenshot of spheres](https://github.com/sebsjames/mathplot/blob/main/docs/images/Sphere_primitives.png?raw=true)
+![Screenshot of spheres](https://github.com/sebsjames/morphplot/blob/main/docs/images/Sphere_primitives.png?raw=true)
 
-[examples/sphere.cpp](https://github.com/sebsjames/mathplot/blob/main/examples/sphere.cpp) generated the image above.
+[examples/sphere.cpp](https://github.com/sebsjames/morphplot/blob/main/examples/sphere.cpp) generated the image above.
 
 ## Rings
 
-`computeRing` draws a ring made of flat quads. Example is [examples/ring.cpp](https://github.com/sebsjames/mathplot/blob/main/examples/ring.cpp).
+`computeRing` draws a ring made of flat quads. Example is [examples/ring.cpp](https://github.com/sebsjames/morphplot/blob/main/examples/ring.cpp).
 
-![Screenshot of rings](https://github.com/sebsjames/mathplot/blob/main/docs/images/rings.png?raw=true)
+![Screenshot of rings](https://github.com/sebsjames/morphplot/blob/main/docs/images/rings.png?raw=true)
 
 ## Discs
 

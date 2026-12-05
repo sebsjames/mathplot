@@ -5,11 +5,11 @@ layout: page
 nav_order: 0
 permalink: /tutorials/quick/
 ---
-# Quick-start to run a mathplot example
+# Quick-start to run a morphplot example
 
-This page is going to show you how to build and run one of the mathplot 2D graph examples.
+This page is going to show you how to build and run one of the morphplot 2D graph examples.
 
-Quick-start assumption: You're using a Debian flavour of Linux. If you're using another type of Linux, then I hope you can figure out the packages you'll need from the list below and how to install them. In all other ways, the process will be the same. If you're using a Mac, see [README.build.mac](https://github.com/sebsjames/mathplot/tree/main/README.build.mac.md) for help getting dependencies in place. It's [README.build.windows](https://github.com/sebsjames/mathplot/tree/main/README.build.windows.md) for Windows users (vcpkg is used to obtain dependencies).
+Quick-start assumption: You're using a Debian flavour of Linux. If you're using another type of Linux, then I hope you can figure out the packages you'll need from the list below and how to install them. In all other ways, the process will be the same. If you're using a Mac, see [README.build.mac](https://github.com/sebsjames/morphplot/tree/main/README.build.mac.md) for help getting dependencies in place. It's [README.build.windows](https://github.com/sebsjames/morphplot/tree/main/README.build.windows.md) for Windows users (vcpkg is used to obtain dependencies).
 
 ## Install dependencies
 This command will install dependencies for building graph1.cpp and (almost) all the other examples (assuming a Debian-like OS)
@@ -20,13 +20,13 @@ sudo apt install build-essential cmake git ninja-build \
                  libxi-dev libglfw3-dev libfreetype-dev libhdf5-dev
 ```
 ## Clone the code
-Get your copy of the mathplot code from Github.
+Get your copy of the morphplot code from Github.
 ```bash
-git clone git@github.com:sebsjames/mathplot
+git clone git@github.com:sebsjames/morphplot
 ```
 ## Prepare the build
 ```bash
-cd mathplot
+cd morphplot
 git submodule init    # Initialize and update the submodules (json, maths and maths_config)
 git submodule update
 mkdir build           # Create a build directory
@@ -79,7 +79,7 @@ int main()
 ```
 The program generates a clean looking graph...
 
-![Screenshot of graph1.cpp output showing a cubic function](https://github.com/sebsjames/mathplot/blob/main/examples/screenshots/graph1.png?raw=true)
+![Screenshot of graph1.cpp output showing a cubic function](https://github.com/sebsjames/morphplot/blob/main/examples/screenshots/graph1.png?raw=true)
 
 ...and the code compares favourably (in terms of amount of boilerplate code) with the equivalent Python, graph1.py:
 ```python

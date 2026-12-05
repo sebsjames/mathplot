@@ -30,7 +30,7 @@ int main (int argc, char** argv)
     float outrad = 2500.0f;
     if (argc > 1) { outrad = std::stof (argv[1]); }
 
-    // Create the mathplot Visual window
+    // Create the morphplot Visual window
     mplot::Visual v(1600, 1800, "Hexagonal FFT");
     v.setSceneTrans (sm::vec<float,3>{ float{3.87172}, float{2.9696}, float{-17.3745} });
     v.setSceneRotation (sm::quaternion<float>{ float{1}, float{0}, float{0}, float{0} });
@@ -96,7 +96,7 @@ int main (int argc, char** argv)
     }
 
     // Get some information about the size of the frequency hexgrid. Uscale is a scaling factor to
-    // make the frequency grid (which is 1/L units) approximately the same size in mathplot scene
+    // make the frequency grid (which is 1/L units) approximately the same size in morphplot scene
     // coordinates as the image.
     const float myUscale = hfft.Uscale / 1.8f;
     const float fhgw = hfft.hgf->width() * myUscale;

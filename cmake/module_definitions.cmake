@@ -1,12 +1,12 @@
 #
-# Define variables of module groups for use by the sebsjames/mathplot
+# Define variables of module groups for use by the sebsjames/morphplot
 # build process itself, and by client projects.
 #
 
 # Sets up variables that define list of the modules used building
-# mathplot. Pass in the path to the mathplot root and the
+# morphplot. Pass in the path to the morphplot root and the
 # sebsjames/maths root
-macro(setup_module_variables_for_mathplot base_directory maths_directory)
+macro(setup_module_variables_for_morphplot base_directory maths_directory)
 
   include(${maths_directory}/cmake/module_definitions.cmake)
   setup_module_variables_for_maths(${maths_directory})
@@ -52,7 +52,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
   )
   list(REMOVE_DUPLICATES MPLOT_MATHS_CARTGRID_MODULES)
 
-  # Maths used in individual VisualModels, but not the mathplot core
+  # Maths used in individual VisualModels, but not the morphplot core
   set(MPLOT_MATHS_VISUALMODEL_MODULES
     ${SM_HISTO_MODULES}
     ${SM_HEXGRID_MODULES}
@@ -60,7 +60,7 @@ macro(setup_module_variables_for_mathplot base_directory maths_directory)
   )
   list(REMOVE_DUPLICATES MPLOT_MATHS_VISUALMODEL_MODULES)
 
-  # Base modules for mathplot. With these you can build helloworld and programs containing (most) VisualModels.
+  # Base modules for morphplot. With these you can build helloworld and programs containing (most) VisualModels.
   set(MPLOT_CORE_MODULES
     ${MPLOT_MATHS_CORE_MODULES}
     ${MPLOT_MATHS_VISUALMODEL_MODULES}

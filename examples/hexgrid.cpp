@@ -1,7 +1,7 @@
 /*
  * An example mplot::Visual scene, containing hexgrids.
  *
- * Hexagonal grids were the first VisualModel I coded in mathplot. The interest in hexgrids came
+ * Hexagonal grids were the first VisualModel I coded in morphplot. The interest in hexgrids came
  * from Stuart Wilson, who wanted to compute reaction diffusion systems in C++. Those early hexgrids
  * took part in this paper about whisker barrels: https://elifesciences.org/articles/55588
  *

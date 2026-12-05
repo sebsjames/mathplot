@@ -30,7 +30,7 @@ this->computeSphere (sphere_location, mplot::colour::mint);
 
 I use the webpage to find a colour I want to use, and the names can be used directly as above. The entry corresponding to `mplot::colour::mint` is:
 
-![Image of the entry for the colour mint on the cloford.com colour web page](https://github.com/sebsjames/mathplot/blob/main/docs/images/mint.png?raw=true)
+![Image of the entry for the colour mint on the cloford.com colour web page](https://github.com/sebsjames/morphplot/blob/main/docs/images/mint.png?raw=true)
 
 Here's a selection of colours in a constexpr array defining a sequence for use in 6 graphs:
 ```c++

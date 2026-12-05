@@ -39,7 +39,7 @@ install(
   lenthe_colormap.hpp
   loadpng.cppm
   lodepng.h
-  mathplot-config.cmake
+  morphplot-config.cmake
   NavMesh.cppm
   NormalsVisual.cppm
   PointRowsMeshVisual.cppm
@@ -91,7 +91,7 @@ if(WIN32)
   add_subdirectory(fonts)
 endif()
 
-# Build a small library containing the mathplot font binaries
+# Build a small library containing the morphplot font binaries
 add_library(mplot_fontdata VisualFaceAsm.cpp)
 target_include_directories(mplot_fontdata AFTER PRIVATE ${PROJECT_SOURCE_DIR})
 
@@ -107,6 +107,6 @@ add_subdirectory(wx)
 # FPS profiling
 add_subdirectory(fps)
 
-# Install the EXPORT so that mathplot has its own .cmake file and find_package(mathplot) should work
-install(FILES mathplot-config.cmake DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/cmake/mathplot)
-#install(EXPORT mathplot DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/cmake/mathplot)
+# Install the EXPORT so that morphplot has its own .cmake file and find_package(morphplot) should work
+install(FILES morphplot-config.cmake DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/cmake/morphplot)
+#install(EXPORT morphplot DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/cmake/morphplot)

@@ -12,9 +12,9 @@ import mplot.unicode;
 
 # Unicode text handling
 
-`mplot::unicode` is a class that provides a set of named unicode character codes along with a function to generate valid UTF-8 character sequences. It helps mathplot to display non-Ascii characters like the Greek alpha and beta characters shown in this graph (the superscripts are also unicode characters):
+`mplot::unicode` is a class that provides a set of named unicode character codes along with a function to generate valid UTF-8 character sequences. It helps morphplot to display non-Ascii characters like the Greek alpha and beta characters shown in this graph (the superscripts are also unicode characters):
 
-![A graph example in which the unicode characters for Greek alpha and beta are shown](https://github.com/sebsjames/mathplot/blob/main/docs/images/twinax.png?raw=true)
+![A graph example in which the unicode characters for Greek alpha and beta are shown](https://github.com/sebsjames/morphplot/blob/main/docs/images/twinax.png?raw=true)
 
 ## Generating UTF-8 for a Unicode character
 
@@ -63,7 +63,7 @@ vm_ptr->addLabel (desc, {0,-1,0}, mplot::TextFeatures (0.06f, 48, false, mplot::
 
 ## Named Unicode characters
 
-The names for the character constants in mplot::unicode have been chosen to be as intuitive as possile. The often-used Greek characters are `unicode::alpha`, `unicode::beta`, `unicode::gamma` and so on, with upper case versions as `unicode::Alpha`;,`unicode::Beta` etc. There is a wide range of mathematical symbols, arrow symbols, sub- and super-scripts. You can consult [unicode.h](https://github.com/sebsjames/mathplot/blob/main/mplot/unicode.h) for the full list.
+The names for the character constants in mplot::unicode have been chosen to be as intuitive as possile. The often-used Greek characters are `unicode::alpha`, `unicode::beta`, `unicode::gamma` and so on, with upper case versions as `unicode::Alpha`;,`unicode::Beta` etc. There is a wide range of mathematical symbols, arrow symbols, sub- and super-scripts. You can consult [unicode.h](https://github.com/sebsjames/morphplot/blob/main/mplot/unicode.h) for the full list.
 
 ## Raw Unicode
 
@@ -103,7 +103,7 @@ std::string x_squared = "x" + unicode::ss(2);
 
 ## Conversion from UTF-8 back to Unicode
 
-You'll find the function `mplot::unicode::fromUtf8()` in unicode.h; this function is generally used only internally within mathplot. The function declaration is
+You'll find the function `mplot::unicode::fromUtf8()` in unicode.h; this function is generally used only internally within morphplot. The function declaration is
 
 ```c++
 static std::basic_string<char32_t> fromUtf8 (const std::string& input);

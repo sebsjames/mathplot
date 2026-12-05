@@ -1,5 +1,5 @@
 // CET Colour maps from https://colorcet.com/gallery.html
-// Converted into C++ lookup tables for mathplot by Seb James
+// Converted into C++ lookup tables for morphplot by Seb James
 module;
 
 #include <array>

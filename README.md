@@ -1,43 +1,43 @@
-# Mathplot: plotting and data visualization for C++
+# Morphplot: plotting and data visualization for C++
 
-![A banner image mathplot VisualModels](https://github.com/sebsjames/mathplot/blob/main/examples/screenshots/banner2.png?raw=true)
+![A banner image morphplot VisualModels](https://github.com/sebsjames/morphplot/blob/main/examples/screenshots/banner2.png?raw=true)
 
 <!-- gcc 16 on this runner is too old (it's a pre-release):
-![Ubuntu gcc 16 build test](https://github.com/sebsjames/mathplot/actions/workflows/ubuntu-cmakeninja-gcc16.yml/badge.svg)
+![Ubuntu gcc 16 build test](https://github.com/sebsjames/morphplot/actions/workflows/ubuntu-cmakeninja-gcc16.yml/badge.svg)
 -->
-![Windows 25 build test](https://github.com/sebsjames/mathplot/actions/workflows/cmake-windows-2025.yml/badge.svg)
-![Mac OS homebrew clang build test](https://github.com/sebsjames/mathplot/actions/workflows/mac-cmakeninja-clang.yml/badge.svg)
-![Ubuntu clang 20 build test](https://github.com/sebsjames/mathplot/actions/workflows/ubuntu-cmakeninja-clang20.yml/badge.svg)
-![Ubuntu clang 22 build test](https://github.com/sebsjames/mathplot/actions/workflows/ubuntu-cmakeninja-clang22.yml/badge.svg)
-![Ubuntu gcc 15 build test](https://github.com/sebsjames/mathplot/actions/workflows/ubuntu-cmakeninja-gcc15.yml/badge.svg)
+![Windows 25 build test](https://github.com/sebsjames/morphplot/actions/workflows/cmake-windows-2025.yml/badge.svg)
+![Mac OS homebrew clang build test](https://github.com/sebsjames/morphplot/actions/workflows/mac-cmakeninja-clang.yml/badge.svg)
+![Ubuntu clang 20 build test](https://github.com/sebsjames/morphplot/actions/workflows/ubuntu-cmakeninja-clang20.yml/badge.svg)
+![Ubuntu clang 22 build test](https://github.com/sebsjames/morphplot/actions/workflows/ubuntu-cmakeninja-clang22.yml/badge.svg)
+![Ubuntu gcc 15 build test](https://github.com/sebsjames/morphplot/actions/workflows/ubuntu-cmakeninja-gcc15.yml/badge.svg)
 
 [![Mentioned in Awesome C++](https://awesome.re/mentioned-badge.svg)](https://github.com/myd7349/awesome-cpp?tab=readme-ov-file#data-visualization)
 
 ## Modular C++20 library code to visualize numerical simulations with OpenGL
 
-Mathplot is a library for drawing **3D data visualization** objects such as graphs, surfaces and grids.
-Take a look at the [**screenshot gallery**](https://sebsjames.github.io/mathplot/#gallery) to see some examples.
+Morphplot is a library for drawing **3D data visualization** objects such as graphs, surfaces and grids.
+Take a look at the [**screenshot gallery**](https://sebsjames.github.io/morphplot/#gallery) to see some examples.
 
 ## How does it compare to Matplot++ or ImPlot?
 
-Mathplot has a similar name to Matplot++ and covers the same need - scientific graphics.
-Choose mathplot for the lack of a gnuplot dependency, the native speed of OpenGL graphics and the quality of its 3D output.
+Morphplot has a similar name to Matplot++ and covers the same need - scientific graphics.
+Choose morphplot for the lack of a gnuplot dependency, the native speed of OpenGL graphics and the quality of its 3D output.
 
-Mathplot's built in scientific primitives and colourmaps make it a better choice than ImPlot for your numerical and scientific data visualization. You can easily [use mathplot alongside Dear Imgui](https://github.com/mathplot_imgui).
+Morphplot's built in scientific primitives and colourmaps make it a better choice than ImPlot for your numerical and scientific data visualization. You can easily [use morphplot alongside Dear Imgui](https://github.com/morphplot_imgui).
 
 ## Compatibility
 
-Mathplot is compatible with **Linux** (including **Raspberry Pi**), **Mac OS** and **Windows**.
+Morphplot is compatible with **Linux** (including **Raspberry Pi**), **Mac OS** and **Windows**.
 You will need to use one of the following compilers:
 * Clang version 20 or higher
 * GCC version 15.2 or higher
 * VisualStudio 2025 or higher
 
-You'll find all of the **library code** in the [**mplot**](https://github.com/sebsjames/mathplot/tree/main/mplot) directory and you can find **example code** [here](https://github.com/sebsjames/mathplot/tree/main/examples). There is also a **template project** [that uses mathplot](https://github.com/sebsjames/mathplot_template) to help you incorporate the library into your own work.
+You'll find all of the **library code** in the [**mplot**](https://github.com/sebsjames/morphplot/tree/main/mplot) directory and you can find **example code** [here](https://github.com/sebsjames/morphplot/tree/main/examples). There is also a **template project** [that uses morphplot](https://github.com/sebsjames/mathplot_template) to help you incorporate the library into your own work.
 
-Mathplot has a **documentation and reference** website at https://sebsjames.github.io/mathplot/.
+Morphplot has a **documentation and reference** website at https://sebsjames.github.io/morphplot/.
 
-Mathplot can be **integrated with GUI frameworks** including [Qt](https://doc.qt.io/) (see [**examples/qt/**](https://github.com/sebsjames/mathplot/tree/main/examples/qt)), [wxWidgets](https://www.wxwidgets.org/) (see [**examples/wx/**](https://github.com/sebsjames/mathplot/tree/main/examples/wx)) and [Dear ImGui](https://github.com/ocornut/imgui) (see this [ImGui example](https://github.com/sebsjames/mathplot_imgui)). Dear ImGui is the easiest way to add GUI control to your visualizations.
+Morphplot can be **integrated with GUI frameworks** including [Qt](https://doc.qt.io/) (see [**examples/qt/**](https://github.com/sebsjames/morphplot/tree/main/examples/qt)), [wxWidgets](https://www.wxwidgets.org/) (see [**examples/wx/**](https://github.com/sebsjames/morphplot/tree/main/examples/wx)) and [Dear ImGui](https://github.com/ocornut/imgui) (see this [ImGui example](https://github.com/sebsjames/morphplot_imgui)). Dear ImGui is the easiest way to add GUI control to your visualizations.
 
 ## Quick Start
 
@@ -57,10 +57,10 @@ Mathplot can be **integrated with GUI frameworks** including [Qt](https://doc.qt
 
 ### Dependencies
 
-mathplot depends on OpenGL for drawing commands, GLFW to manage windows and the OpenGL context, and Freetype to provide access to font management.
+morphplot depends on OpenGL for drawing commands, GLFW to manage windows and the OpenGL context, and Freetype to provide access to font management.
 For mathmatical operations, it depends on [sebsjames/maths](https://github.com/sebsjames/maths), which is a submodule.
 
-This quick start shows dependency installation for Linux, because on this platform, it's a single call to apt (or your favourite package manager). If you're using a Mac, see [README.build.mac](https://github.com/sebsjames/mathplot/tree/main/README.build.mac.md) for help getting dependencies in place. It's [README.build.windows](https://github.com/sebsjames/mathplot/tree/main/README.build.windows.md) for Windows users. For notes on supported compilers, see [README.build.compiler](https://github.com/sebsjames/mathplot/tree/main/README.build.compiler.md)
+This quick start shows dependency installation for Linux, because on this platform, it's a single call to apt (or your favourite package manager). If you're using a Mac, see [README.build.mac](https://github.com/sebsjames/morphplot/tree/main/README.build.mac.md) for help getting dependencies in place. It's [README.build.windows](https://github.com/sebsjames/morphplot/tree/main/README.build.windows.md) for Windows users. For notes on supported compilers, see [README.build.compiler](https://github.com/sebsjames/morphplot/tree/main/README.build.compiler.md)
 
 ```bash
 # Install dependencies for building graph1.cpp and all the other examples (assuming Debian-like OS)
@@ -71,8 +71,8 @@ sudo apt install build-essential cmake git ninja-build \
 # Install an up to date compiler
 sudo apt install clang-20 clang-tools-20 gcc-15
 
-git clone --recurse-submodules git@github.com:sebsjames/mathplot   # Get your copy of the mathplot code
-cd mathplot
+git clone --recurse-submodules git@github.com:sebsjames/morphplot   # Get your copy of the morphplot code
+cd morphplot
 mkdir build         # Create a build directory
 cd build
 # cmake .. -GNinja                             # If gcc-15 is your default compiler (true on Ubuntu 26) 
@@ -116,7 +116,7 @@ int main()
 ```
 The program generates a clean looking graph...
 
-![Screenshot of graph1.cpp output showing a cubic function](https://github.com/sebsjames/mathplot/blob/main/examples/screenshots/graph1.png?raw=true)
+![Screenshot of graph1.cpp output showing a cubic function](https://github.com/sebsjames/morphplot/blob/main/examples/screenshots/graph1.png?raw=true)
 
 ...and the code is only a few lines longer than an equivalent Python program, graph1.py:
 ```Python
@@ -135,45 +135,45 @@ plt.ylabel('y')
 # Render the graph on the screen until user quits with 'q'
 plt.show()
 ```
-## What is Mathplot?
+## What is Morphplot?
 
 This modular C++ code provides **dynamic runtime visualization**
 for your programs. It was developed to visualize simulations of dynamical
 systems and agent-based models in real-time.
 
 A modern OpenGL visualization scheme called
-  **[mplot::Visual](https://github.com/sebsjames/mathplot/blob/main/mplot/Visual.h)**
+  **[mplot::Visual](https://github.com/sebsjames/morphplot/blob/main/mplot/Visual.h)**
   provides the ability to visualise 2D and 3D graphs of surfaces,
   lines, bars, scatter plots and quiver plots with minimal processing
   overhead. Here's a [mplot::Visual
-  helloworld](https://github.com/sebsjames/mathplot/blob/main/examples/helloworld.cpp)
+  helloworld](https://github.com/sebsjames/morphplot/blob/main/examples/helloworld.cpp)
   and [a more complete
-  example](https://github.com/sebsjames/mathplot/blob/main/examples/visual.cpp). It's
+  example](https://github.com/sebsjames/morphplot/blob/main/examples/visual.cpp). It's
   almost as easy to [draw a graph in C++ with
-  mathplot](https://github.com/sebsjames/mathplot/blob/main/examples/graph1.cpp)
+  morphplot](https://github.com/sebsjames/morphplot/blob/main/examples/graph1.cpp)
   as it is to do so [in
-  Python](https://github.com/sebsjames/mathplot/blob/main/examples/graph1.py).
+  Python](https://github.com/sebsjames/morphplot/blob/main/examples/graph1.py).
 
 ## Code documentation
 
-See [the reference documentation website](https://sebsjames.github.io/mathplot/) for a guide to the main classes.
+See [the reference documentation website](https://sebsjames.github.io/morphplot/) for a guide to the main classes.
 
-Mathplot code is enclosed in the **mplot** namespace. If the reference site doesn't cover it, then the source code (found in [mplot/](https://github.com/sebsjames/mathplot/tree/main/mplot)) contains code documentation.
+Morphplot code is enclosed in the **mplot** namespace. If the reference site doesn't cover it, then the source code (found in [mplot/](https://github.com/sebsjames/morphplot/tree/main/mplot)) contains code documentation.
 
 You can find example programs which are compiled when you do the standard
-cmake-driven build of mathplot in both the [tests/](https://github.com/sebsjames/mathplot/tree/main/tests) subdirectory
-and the [examples/](https://github.com/sebsjames/mathplot/tree/main/examples) subdirectory.
+cmake-driven build of morphplot in both the [tests/](https://github.com/sebsjames/morphplot/tree/main/tests) subdirectory
+and the [examples/](https://github.com/sebsjames/morphplot/tree/main/examples) subdirectory.
 
-There is also a template repository that demonstrates how you can create a project that *uses* mathplot: [sebsjames/mathplot_template](https://github.com/sebsjames/mathplot_template).
+There is also a template repository that demonstrates how you can create a project that *uses* morphplot: [sebsjames/mathplot_template](https://github.com/sebsjames/mathplot_template).
 
-For more info on how to set up CMake files to build a program using mathplot (and some hints as to what you'll need to do with an alternative directed build system), see [README.cmake.md](https://github.com/sebsjames/mathplot/blob/main/README.cmake.md).
+For more info on how to set up CMake files to build a program using morphplot (and some hints as to what you'll need to do with an alternative directed build system), see [README.cmake.md](https://github.com/sebsjames/morphplot/blob/main/README.cmake.md).
 
 ## Credits
 
-Authorship of Mathplot code is given in each file. Copyright in
-the software is owned by the authors. Refer to [morphologica](https://github.com/ABRG-Models/morphologica) for historical code authorship details (some of the code distributed here was written by contributors to morphologica). The original idea to use OpenGL to graph hexagonal grids came from [Stuart Wilson](https://github.com/stuartwilson). [Seb James](https://github.com/sebjameswml) reimplemented Stuart's hexgrid plotting code in modern OpenGL and developed morphologica into a general purpose visualization library. In 2025, [Seb](https://github.com/sebsjames) changed the name to *Mathplot* to indicate to new developers what functionality the library provides.
+Authorship of Morphplot code is given in each file. Copyright in
+the software is owned by the authors. Refer to [morphologica](https://github.com/ABRG-Models/morphologica) for historical code authorship details (some of the code distributed here was written by contributors to morphologica). The original idea to use OpenGL to graph hexagonal grids came from [Stuart Wilson](https://github.com/stuartwilson). [Seb James](https://github.com/sebjameswml) reimplemented Stuart's hexgrid plotting code in modern OpenGL and developed morphologica into a general purpose visualization library. In 2025, [Seb](https://github.com/sebsjames) changed the name to *Morphplot* to indicate to new developers what functionality the library provides.
 
-Mathplot is made possible by a number of third party projects whose source code is included in this repository. These include [lodepng](https://github.com/lvandeve/lodepng), and [incbin](https://github.com/graphitemaster/incbin). Colourmaps come from [UniformBicone](https://github.com/wlenthe/UniformBicone), [Fabio Crameri](https://www.fabiocrameri.ch/colourmaps/), [Colorcet](https://colorcet.com/gallery.html) and matplotlib. Thanks to the authors of these projects!
+Morphplot is made possible by a number of third party projects whose source code is included in this repository. These include [lodepng](https://github.com/lvandeve/lodepng), and [incbin](https://github.com/graphitemaster/incbin). Colourmaps come from [UniformBicone](https://github.com/wlenthe/UniformBicone), [Fabio Crameri](https://www.fabiocrameri.ch/colourmaps/), [Colorcet](https://colorcet.com/gallery.html) and matplotlib. Thanks to the authors of these projects!
 
-Mathplot is distributed under the terms of the Apache License, version 2 (see
-[LICENSE.txt](https://github.com/sebsjames/mathplot/blob/main/LICENSE.txt)).
+Morphplot is distributed under the terms of the Apache License, version 2 (see
+[LICENSE.txt](https://github.com/sebsjames/morphplot/blob/main/LICENSE.txt)).

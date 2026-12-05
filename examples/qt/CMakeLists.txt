@@ -31,7 +31,7 @@ include_directories(BEFORE ${PROJECT_SOURCE_DIR})
 set(MPLOT_LIBS_GL OpenGL::GL Freetype::Freetype)
 set(MPLOT_LIBS_CORE ${HDF5_C_LIBRARIES})
 
-# Just about the simplest possible Qt mathplot program - draws the
+# Just about the simplest possible Qt morphplot program - draws the
 # graph1 example in the applications single QWidget
 add_subdirectory (graph1)
 

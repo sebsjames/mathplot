@@ -43,7 +43,7 @@ jobs:
         sudo add-apt-repository ppa:ubuntu-toolchain-r/test
         ${{ inputs.COMPILER_INSTALL }}
         sudo apt-get update -y
-        # Install deps for sm::hdfdata and sm::config
+        # Install dependencies
         sudo apt-get install libgbm-dev freeglut3-dev libglu1-mesa-dev libxmu-dev libxi-dev libglfw3-dev libfreetype-dev qtbase5-dev ${{ inputs.WX_PACKAGE }}
         # Install compiler
         sudo apt-get install ${{ inputs.COMPILER_PACKAGES }}

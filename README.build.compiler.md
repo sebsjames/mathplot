@@ -4,9 +4,7 @@ mathplot makes extensive use of C++-20, including C++ modules.
 
 C++ modules has been a big task for compiler and build-system developers to support.
 
-For this reason, your compiler will need to be very up to date.
-
-I have had to write one or two workarounds, some of which had no effect on mathplot functionality, some of which meant I had to temporarily remove functionality for some platforms.
+For this reason, you will need a recent compiler.
 
 ## Tested compiler versions
 
@@ -14,7 +12,7 @@ mathplot will compile with Clang 20 and up and GCC 15.2 and up.
 
 | OS           | Compiler | Version | Result and reason                        |
 | :-------:    | :------: | :-----: | ---------------------------------------- |
-| Ubuntu 24.04 | g++      | 15.2 (upstream)   | Success (some targets omitted) |
+| Ubuntu 24.04 | g++      | 15.2 (upstream)   | Success |
 | Ubuntu 24.04 | g++      | 15.2 (PPA)   | Success |
 | Ubuntu 24.04 | g++      | 15.3 (upstream)    | Success |
 | Ubuntu 24.04 | g++      | 16.1 (upstream)   | Success |
@@ -24,8 +22,8 @@ mathplot will compile with Clang 20 and up and GCC 15.2 and up.
 | Ubuntu 24.04 | clang++  | 22.0 (upstream)   | Success |
 | Mac          | clang++  | Apple Xcode   | Fails (no module support) |
 | Mac          | clang++  | 22.0 (brew)   | Success (OpenGL 4.3 targets omitted) |
-| Windows      | VisualStudio | 17.14.36510.44 | Fails |
-| Windows      | VisualStudio | 18.x | Fails |
+| Windows      | VisualStudio | 17.14.36510.44 | Success |
+| Windows      | VisualStudio | 18.x | Success |
 
 ## Build with clang
 

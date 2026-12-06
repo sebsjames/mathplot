@@ -144,3 +144,8 @@ macro(setup_module_variables_for_morphplot base_directory maths_directory)
   list(REMOVE_DUPLICATES MPLOT_ALL_VISUALMODEL_MODULES)
 
 endmacro()
+
+# Back-compatibility
+macro(setup_module_variables_for_mathplot base_directory maths_directory)
+  setup_module_variables_for_morphplot (${base_directory} ${maths_directory})
+endmacro()

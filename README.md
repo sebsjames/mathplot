@@ -5,7 +5,7 @@
 <!-- gcc 16 on this runner is too old (it's a pre-release):
 ![Ubuntu gcc 16 build test](https://github.com/sebsjames/mathplot/actions/workflows/ubuntu-cmakeninja-gcc16.yml/badge.svg)
 -->
-![Windows 25 build test](https://github.com/sebsjames/mathplot/actions/workflows/cmake-windows-2025.yml/badge.svg)
+![Windows 25 build test](https://github.com/sebsjames/mathplot/actions/workflows/windows-cmakevstudio-2025.yml/badge.svg)
 ![Mac OS homebrew clang build test](https://github.com/sebsjames/mathplot/actions/workflows/mac-cmakeninja-clang.yml/badge.svg)
 ![Ubuntu clang 20 build test](https://github.com/sebsjames/mathplot/actions/workflows/ubuntu-cmakeninja-clang20.yml/badge.svg)
 ![Ubuntu clang 22 build test](https://github.com/sebsjames/mathplot/actions/workflows/ubuntu-cmakeninja-clang22.yml/badge.svg)

@@ -14,6 +14,7 @@ import sm.vvec;
 import sm.mat;
 
 export import mplot.visualmodel;
+import mplot.visualcommon;
 
 export namespace mplot
 {
@@ -38,6 +39,25 @@ export namespace mplot
             for (auto p : _posn) { this->vertex_push (p, this->vertexPositions); }
             for (auto n : _norm) { this->vertex_push (n, this->vertexNormals); }
             for (auto c : _colr) { this->vertex_push_colour (c, this->vertexColors); }
+        }
+        VerticesVisual (mplot::meshgroup& mg)
+        {
+            this->viewmatrix = mg.transform;
+            // Copy in the indices and vertices
+            if (mg.positions.size() != mg.normals.size()) {
+                throw std::runtime_error ("VerticesVisual: mg.positions.size() != mg.normals.size()");
+            }
+            for (auto i : mg.indices) { this->indices.push_back (i); }
+            for (auto p : mg.positions) { this->vertex_push (p, this->vertexPositions); }
+            for (auto n : mg.normals) { this->vertex_push (n, this->vertexNormals); }
+            if (mg.colours.empty()) {
+                for (std::uint32_t i = 0; i < mg.positions.size(); ++i) { this->vertex_push_colour (mg.single_colour, this->vertexColors); }
+            } else {
+                if (mg.positions.size() != mg.colours.size()) {
+                    throw std::runtime_error ("VerticesVisual: mg.positions.size() != mg.colours.size()");
+                }
+                for (auto c : mg.colours) { this->vertex_push_colour (c, this->vertexColors); }
+            }
         }
     };
 

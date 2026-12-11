@@ -58,6 +58,7 @@ export namespace mplot
                 throw std::runtime_error ("meshgroup has different numbers of positions and colours");
             }
         }
+        bool empty() const { return this->indices.empty(); }
     };
 }
 

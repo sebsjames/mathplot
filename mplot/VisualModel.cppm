@@ -838,6 +838,13 @@ export namespace mplot
 
         //! Scale the viewmatrix (this allows you to 'zoom' your model)
         void scaleViewMatrix (const float by) { this->viewmatrix.scale (by); }
+        //! Apply a scaling as a pre-multiplication, rather than a post multiplication
+        void prescaleViewMatrix (const float by)
+        {
+            sm::mat<float, 4> sc = sm::mat<float, 4>::identity();
+            sc.scale (by);
+            this->viewmatrix = sc * this->viewmatrix;
+        }
 
         //! An alias for scaleViewMatrix
         void set_zoom (const float factor) { this->viewmatrix.scale (factor); }

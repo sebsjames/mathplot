@@ -53,7 +53,6 @@ export namespace mplot
         VisualTextModel (mplot::TextFeatures _tf)
         {
             this->tf = _tf;
-            this->fontscale = tf.fontsize / static_cast<float>(tf.fontres);
         }
 
         ~VisualTextModel()
@@ -82,7 +81,7 @@ export namespace mplot
 
             // Set uniforms
             std::int32_t loc_tc = _glfn->GetUniformLocation (tshaderprog, static_cast<const char*>("textColor"));
-            if (loc_tc != -1) { _glfn->Uniform3f (loc_tc, this->clr_text[0], this->clr_text[1], this->clr_text[2]); }
+            if (loc_tc != -1) { _glfn->Uniform3f (loc_tc, this->tf.colour[0], this->tf.colour[1], this->tf.colour[2]); }
             std::int32_t loc_a = _glfn->GetUniformLocation (tshaderprog, static_cast<const char*>("alpha"));
             if (loc_a != -1) { _glfn->Uniform1f (loc_a, this->alpha); }
             std::int32_t loc_v = _glfn->GetUniformLocation (tshaderprog, static_cast<const char*>("v_matrix"));
@@ -124,16 +123,18 @@ export namespace mplot
                 this->face = VisualResources<glver>::i().getVisualFace (this->tf, this->parentVis, _glfn);
             }
 
+            const float fontscale = tf.fontsize / static_cast<float>(tf.fontres);
+
             // First convert string from ASCII/UTF-8 into Unicode.
             std::basic_string<char32_t> utxt = mplot::unicode::fromUtf8(_txt);
             // on g++ 15 there's an issue with operator!= when used in a module
             for (std::basic_string<char32_t>::const_iterator c = utxt.cbegin(); c != utxt.cend(); c++) {
                 mplot::visgl::CharInfo ci = this->face->glchars[*c];
-                float drop = (ci.size.y() - ci.bearing.y()) * this->fontscale;
+                float drop = (ci.size.y() - ci.bearing.y()) * fontscale;
                 geom.max_drop = (drop > geom.max_drop) ? drop : geom.max_drop;
-                float bearingy = ci.bearing.y() * this->fontscale;
+                float bearingy = ci.bearing.y() * fontscale;
                 geom.max_bearingy = (bearingy > geom.max_bearingy) ? bearingy : geom.max_bearingy;
-                geom.total_advance += ((ci.advance>>6)*this->fontscale);
+                geom.total_advance += ((ci.advance>>6) * fontscale);
             }
             return geom;
         }
@@ -149,13 +150,15 @@ export namespace mplot
                 this->face = VisualResources<glver>::i().getVisualFace (this->tf, this->parentVis, _glfn);
             }
 
+            const float fontscale = tf.fontsize / static_cast<float>(tf.fontres);
+
             for (std::basic_string<char32_t>::const_iterator c = this->txt.begin(); c != this->txt.end(); c++) {
                 mplot::visgl::CharInfo ci = this->face->glchars[*c];
-                float drop = (ci.size.y() - ci.bearing.y()) * this->fontscale;
+                float drop = (ci.size.y() - ci.bearing.y()) * fontscale;
                 geom.max_drop = (drop > geom.max_drop) ? drop : geom.max_drop;
-                float bearingy = ci.bearing.y() * this->fontscale;
+                float bearingy = ci.bearing.y() * fontscale;
                 geom.max_bearingy = (bearingy > geom.max_bearingy) ? bearingy : geom.max_bearingy;
-                geom.total_advance += ((ci.advance>>6)*this->fontscale);
+                geom.total_advance += ((ci.advance>>6) * fontscale);
             }
             return geom;
         }
@@ -165,7 +168,7 @@ export namespace mplot
                         const sm::vec<float> _offset, std::array<float, 3> _clr = {0,0,0})
         {
             this->viewmatrix.translate (_offset);
-            this->clr_text = _clr;
+            this->tf.colour = _clr;
             this->setupText (_txt);
         }
 
@@ -176,7 +179,7 @@ export namespace mplot
         {
             this->viewmatrix.translate (_offset);
             this->viewmatrix.rotate (_rotation);
-            this->clr_text = _clr;
+            this->tf.colour = _clr;
             this->setupText (_txt);
         }
 
@@ -204,23 +207,24 @@ export namespace mplot
             float letter_pos = 0.0f;
             float letter_y = 0.0f;
             float text_epsilon = 0.0f;
+            const float fontscale = (this->tf.fontsize / static_cast<float>(tf.fontres));
             for (std::basic_string<char32_t>::const_iterator c = this->txt.begin(); c != this->txt.end(); c++) {
 
                 if (*c == '\n') {
                     // Skip newline, but add a y offset and reset letter_pos
                     letter_pos = 0.0f;
                     mplot::visgl::CharInfo ch = this->face->glchars['h'];
-                    letter_y += this->line_spacing * -ch.size.y() * this->fontscale;
+                    letter_y += this->tf.line_spacing * -ch.size.y() * fontscale;
                     continue;
                 }
 
                 // Add a quad to this->quads
                 mplot::visgl::CharInfo ci = this->face->glchars[*c];
 
-                float xpos = letter_pos + ci.bearing.x() * this->fontscale;
-                float ypos = letter_y - (ci.size.y() - ci.bearing.y()) * this->fontscale;
-                float w = ci.size.x() * this->fontscale;
-                float h = ci.size.y() * this->fontscale;
+                float xpos = letter_pos + ci.bearing.x() * fontscale;
+                float ypos = letter_y - (ci.size.y() - ci.bearing.y()) * fontscale;
+                float w = ci.size.x() * fontscale;
+                float h = ci.size.y() * fontscale;
 
                 // Update extents
                 if (xpos < this->extents[0]) { this->extents[0] = xpos; } // left
@@ -249,7 +253,7 @@ export namespace mplot
 
                 // The value in ci.advance has to be divided by 64 to bring it into the
                 // same units as the ci.size and ci.bearing values.
-                letter_pos += ((ci.advance>>6)*this->fontscale);
+                letter_pos += ((ci.advance>>6) * fontscale);
             }
 
             // Ensure we've cleared out vertex info
@@ -322,7 +326,7 @@ export namespace mplot
         void setVisibleOn (const std::array<float, 4>& bgcolour)
         {
             constexpr float factor = 0.85f;
-            this->clr_text = {1.0f - bgcolour[0] * factor, 1.0f - bgcolour[1] * factor, 1.0f - bgcolour[2] * factor};
+            this->tf.colour = {1.0f - bgcolour[0] * factor, 1.0f - bgcolour[1] * factor, 1.0f - bgcolour[2] * factor};
         }
 
         //! Setter for VisualTextModel::viewmatrix, the model view
@@ -400,6 +404,9 @@ export namespace mplot
 
             std::uint32_t nquads = static_cast<std::uint32_t>(this->quads.size());
 
+            // The colour of the backing quad's vertices doesn't have any visible effect.
+            constexpr std::array<float, 3> clr_backing = {0.9f, 0.9f, 0.9f};
+
             for (std::uint32_t qi = 0; qi < nquads; ++qi) {
 
                 std::array<float, 12> quad = this->quads[qi];
@@ -423,10 +430,10 @@ export namespace mplot
                 this->vertex_push (1.0f, 1.0f, 0.0f, this->vertexTextures);
 
                 // All same colours
-                this->vertex_push (this->clr_backing, this->vertexColors);
-                this->vertex_push (this->clr_backing, this->vertexColors);
-                this->vertex_push (this->clr_backing, this->vertexColors);
-                this->vertex_push (this->clr_backing, this->vertexColors);
+                this->vertex_push (clr_backing, this->vertexColors);
+                this->vertex_push (clr_backing, this->vertexColors);
+                this->vertex_push (clr_backing, this->vertexColors);
+                this->vertex_push (clr_backing, this->vertexColors);
 
                 // All same normals
                 this->vertex_push (0.0f, 0.0f, 1.0f, this->vertexNormals);
@@ -452,10 +459,6 @@ export namespace mplot
         // A VisualTextModel may be given a name
         std::string name = "VisualTextModel";
 
-        //! The colour of the text
-        std::array<float, 3> clr_text = {0.0f, 0.0f, 0.0f};
-        //! Line spacing, in multiples of the height of an 'h'
-        float line_spacing = 1.4f;
         //! Parent Visual. The mplot::Visual ID to which I belong. max means unset.
         std::uint32_t parentVis = std::numeric_limits<std::uint32_t>::max();
 
@@ -468,17 +471,12 @@ export namespace mplot
             this->parentVis = _vis;
         }
 
-    protected:
-        // The text features for this VisualTextModel
+        //! The text features for this VisualTextModel define the font size, colour, line spacing and
+        //! font resolution.
         mplot::TextFeatures tf;
 
+    protected:
         // face is in derived class
-
-        //! The colour of the backing quad's vertices. Doesn't have any effect.
-        std::array<float, 3> clr_backing = {1.0f, 1.0f, 0.0f};
-
-        //! A scaling factor based on the desired width of an 'm'
-        float fontscale = 1.0f; //  fontscale = tf.fontsize/(float)tf.fontres;
 
         //! A rotation of the parent model
         sm::quaternion<float> parent_rotation = {};

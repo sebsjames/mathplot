@@ -49,6 +49,8 @@ export namespace mplot
         std::array<float, 3> colour = mplot::colour::black;
         //! The supported font to use when displaying a text string
         mplot::VisualFont font = mplot::VisualFont::DVSans;
+        //! Line spacing, in multiples of the height of an 'h'
+        float line_spacing = 1.4f;
 
         // Maybe also things like rotate, centre_vert, etc
     };

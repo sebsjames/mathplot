@@ -654,13 +654,15 @@ export namespace mplot
 
             // Search a 'band' either side of i first, assuming that neighbour faces are likely
             // to have been nearby in the indices array
-            const uint32_t band = 3 * 1000;
+            const std::int32_t band = 3 * 1000;
             uint32_t wider_searches = 0; // Count how many times we make a wider search
             uint64_t twin_meandist = 0; // See how far a search has to search for a twin
             uint32_t twins = 0;
 
+            // omp parallel for index should be a signed int, so make sz_i.
+            const std::int32_t sz_i = static_cast<std::int32_t>(sz);
 #pragma omp parallel for
-            for (uint32_t i = 0; i < sz; ++i) {
+            for (std::int32_t i = 0; i < sz_i; ++i) {
 
                 const sm::vec<uint32_t, 2>& vi = this->halfedge[i].vi;
 
@@ -668,20 +670,20 @@ export namespace mplot
                 if (this->halfedge[i].twin != std::numeric_limits<uint32_t>::max()) { continue; }
 
                 // It's useful to know how long you will have to wait...
-                if (i % 20000u == 0u) { std::cout << ((100.0f * i)/sz) << " percent...\n" << std::endl; }
+                if (i % 20000u == 0u) { std::cout << ((100.0f * i)/sz_i) << " percent...\n" << std::endl; }
 
-                uint32_t sb = i >= band ? i - band : 0;
-                uint32_t eb = i + band < sz ? i + band : sz;
+                uint32_t sb = i >= band ? static_cast<uint32_t>(i - band) : 0u;
+                uint32_t eb = i + band < sz_i ? static_cast<uint32_t>(i + band) : sz;
 
                 uint32_t wider = 0;
 #if 0
                 // The Simplest code would be a single loop
                 for (uint32_t j = 0; j <  sz; ++j) {
-                    if (j == i) { continue; }
+                    if (j == static_cast<uint32_t>(i)) { continue; }
                     const sm::vec<uint32_t, 2>& vij = this->halfedge[j].vi;
                     if (vi[0] == vij[1] && vi[1] == vij[0]) { // It's a match.
                         this->halfedge[i].twin = j;
-                        this->halfedge[j].twin = i;
+                        this->halfedge[j].twin = static_cast<uint32_t>(i);
                         break;
                     }
                 }
@@ -689,11 +691,11 @@ export namespace mplot
                 // But it's worth optimizing:
                 // First sb to eb, which we hope is most likely to find a twin
                 for (uint32_t j = sb; j < eb; ++j) {
-                    if (j == i) { continue; }
+                    if (j == static_cast<uint32_t>(i)) { continue; }
                     const sm::vec<uint32_t, 2>& vij = this->halfedge[j].vi;
                     if (vi[0] == vij[1] && vi[1] == vij[0]) { // It's a match.
                         this->halfedge[i].twin = j;
-                        this->halfedge[j].twin = i;
+                        this->halfedge[j].twin = static_cast<uint32_t>(i);
                         break;
                     }
                 }
@@ -702,11 +704,11 @@ export namespace mplot
                     // Then, if no match, search from 0 to sb
                     if (sb != 0 && !wider) { wider = 1; }
                     for (uint32_t j = 0; j < sb; ++j) {
-                        if (j == i) { continue; }
+                        if (j == static_cast<uint32_t>(i)) { continue; }
                         const sm::vec<uint32_t, 2>& vij = this->halfedge[j].vi;
                         if (vi[0] == vij[1] && vi[1] == vij[0]) { // It's a match
                             this->halfedge[i].twin = j;
-                            this->halfedge[j].twin = i;
+                            this->halfedge[j].twin = static_cast<uint32_t>(i);
                             break;
                         }
                     }
@@ -716,11 +718,11 @@ export namespace mplot
                     // If still no match search from eb to sz
                     if (eb != sz && !wider) { wider = 1; }
                     for (uint32_t j = eb; j < sz; ++j) {
-                        if (j == i) { continue; }
+                        if (j == static_cast<uint32_t>(i)) { continue; }
                         const sm::vec<uint32_t, 2>& vij = this->halfedge[j].vi;
                         if (vi[0] == vij[1] && vi[1] == vij[0]) { // It's a match
                             this->halfedge[i].twin = j;
-                            this->halfedge[j].twin = i;
+                            this->halfedge[j].twin = static_cast<uint32_t>(i);
                             break;
                         }
                     }
@@ -730,7 +732,7 @@ export namespace mplot
 
                 if (this->halfedge[i].twin != std::numeric_limits<uint32_t>::max()) {
                     if (wider) {
-                        twin_meandist += i > this->halfedge[i].twin ? i - this->halfedge[i].twin : this->halfedge[i].twin - i;
+                        twin_meandist += static_cast<uint32_t>(i) > this->halfedge[i].twin ? static_cast<uint32_t>(i) - this->halfedge[i].twin : this->halfedge[i].twin - static_cast<uint32_t>(i);
                         ++twins;
                     }
                 } // else halfedge[i] is an edge of the mesh

@@ -1087,8 +1087,8 @@ export namespace mplot
             }
             // Check every 0th entry in vertex Positions, every 1st, etc for max in the
 
-            if (this->vertexPositions.size() != this->vertexColors.size()
-                ||this->vertexPositions.size() != this->vertexNormals.size()) {
+            if ((this->vertexPositions.size() / 3u) != (this->vertexColors.size() / this->ncol)
+                || this->vertexPositions.size() != this->vertexNormals.size()) {
                 throw std::runtime_error ("Expect vertexPositions, Colors and Normals vectors all to have same size");
             }
 

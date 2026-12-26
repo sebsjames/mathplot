@@ -9,6 +9,10 @@ Here's a breakdown of that file.
 
 ## Preamble
 
+First, we define our cmake minimum version, define a project name, and specifty that the project uses C++ and C (the C is for glad).
+
+We set the `CMAKE_CXX_STANDARD` to C++ 20.
+
 ```cmake
 #
 # This is an example CMakeLists.txt file to compile a program against mathplot
@@ -30,6 +34,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 ## Libraries
 
+We have to find the libraries OpenGL, glfw3 and Freetype with CMake's `find_package`.
+
 ```cmake
 #
 # Find the libraries which will be needed by mathplot
@@ -42,6 +48,9 @@ find_package(Freetype REQUIRED)
 ```
 
 ## Define submodule locations
+
+It's not absolutely necessary to do this, but it's useful to define some variables with the paths to the repositories that are required when compiling a program that uses mathplot. Here, we define `MPLOT_SOURCE_DIR` with the path to mathplot and `MATHS_SOURCE_DIR` with the path to [sebsjames/maths](https://github.com/sebsjames/maths).
+
 ```cmake
 #
 # Define locations of our submodules, located in extern/

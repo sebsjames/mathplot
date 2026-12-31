@@ -3,6 +3,7 @@
  */
 module;
 #include <cstdint>
+#include <array>
 export module mplot.conevisual;
 
 import sm.vec;
@@ -23,7 +24,7 @@ export namespace mplot
             this->computeCone (this->start, this->end, this->ringoffset, this->clr, this->radius, this->shapesides);
         }
 
-        sm::vec<float> clr = {1.0f, 0.0f, 0.7f};
+        std::array<float, 3> clr = {1.0f, 0.0f, 0.7f};
         sm::vec<float> start = {0,0,0};
         sm::vec<float> end = {1,0,0};
         float radius = 0.3f;

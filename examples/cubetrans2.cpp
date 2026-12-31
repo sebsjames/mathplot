@@ -1,6 +1,7 @@
 // Draw a cube with RhomboVisual and then make up vectors to transform with sm::mat<>s
 
 #include <memory>
+#include <array>
 #include <iostream>
 
 import sm.mat;
@@ -26,7 +27,7 @@ int main()
     sm::vec<float, 3> e2 = { 0, 1, 0 };
     sm::vec<float, 3> e3 = { 0, 0, 1 };
 
-    sm::vec<float, 3> colour1 = { 0.35,  0.76,  0.98 };  // RGB colour triplet
+    std::array<float, 3> colour1 = { 0.35,  0.76,  0.98 };  // RGB colour triplet
 
     auto rv = std::make_unique<mplot::RhomboVisual<>> (offset, e1, e2, e3, colour1);
     rv->set_parent (v.get_id());

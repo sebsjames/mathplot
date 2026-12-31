@@ -8,6 +8,7 @@ module;
 #include <string>
 #include <deque>
 #include <utility>
+#include <array>
 
 export module mplot.axesvisual;
 
@@ -365,8 +366,8 @@ export namespace mplot
         //! x axis max location in model space. Default behaviour is a 1x1x1 cube
         sm::vec<F, 3> axis_ends = {F{1}, F{1}, F{1}};
         //! colour for the axis box/lines. Text also takes this colour.
-        sm::vec<float, 3> axiscolour = { 0.0f, 0.0f, 0.0f };
-        sm::vec<float, 3> axiscolour2 = { 0.7f, 0.7f, 0.7f };
+        std::array<float, 3> axiscolour = { 0.0f, 0.0f, 0.0f };
+        std::array<float, 3> axiscolour2 = { 0.7f, 0.7f, 0.7f };
         //! Set axis and text colours for a dark or black background
         bool darkbg = false;
         //! The line width of the main axis bars

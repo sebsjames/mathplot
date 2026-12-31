@@ -14,6 +14,42 @@ import sm.vec;
 import mplot.visual;
 import mplot.colourbarvisual;
 
+// colour making functions, that could be written out of this in future
+std::array<float, 3> make_purple()
+{
+    sm::vec<float, 3> cv = sm::vec<int, 3>({0x68, 0x31, 0x92}).as_float() / 255.0f;
+    std::array<float, 3> ca = { cv[0], cv[1], cv[2] };
+    return ca;
+}
+
+std::array<float, 3> make_orange()
+{
+    sm::vec<float, 3> cv = sm::vec<int, 3>({0xdf, 0x5e, 0x26}).as_float() / 255.0f;
+    std::array<float, 3> ca = { cv[0], cv[1], cv[2] };
+    return ca;
+}
+
+std::array<float, 3> make_blue()
+{
+    sm::vec<float, 3> cv = sm::vec<int, 3>({0x2a, 0x37, 0x91}).as_float() / 255.0f;
+    std::array<float, 3> ca = { cv[0], cv[1], cv[2] };
+    return ca;
+}
+
+std::array<float, 3> make_green()
+{
+    sm::vec<float, 3> cv = sm::vec<int, 3>({0x5b, 0x89, 0x3d}).as_float() / 255.0f;
+    std::array<float, 3> ca = { cv[0], cv[1], cv[2] };
+    return ca;
+}
+
+std::array<float, 3> make_orange2()
+{
+    sm::vec<float, 3> cv = sm::vec<int, 3>({0xee, 0x9f, 0x7d}).as_float() / 255.0f;
+    std::array<float, 3> ca = { cv[0], cv[1], cv[2] };
+    return ca;
+}
+
 int main()
 {
     // Contructor args are width, height, title
@@ -82,12 +118,11 @@ int main()
     cmap_types.push_back (mplot::ColourMapType::Monoval);
     cmap_types.push_back (mplot::ColourMapType::Monoval);
 
-    std::array<float, 3> purple = sm::vec<int, 3>({0x68, 0x31, 0x92}).as_float()/255.0f;
-    std::array<float, 3> orange = sm::vec<int, 3>({0xdf, 0x5e, 0x26}).as_float()/255.0f;
-    std::array<float, 3> blue = sm::vec<int, 3>({0x2a, 0x37, 0x91}).as_float()/255.0f;
-    std::array<float, 3> green = sm::vec<int, 3>({0x5b, 0x89, 0x3d}).as_float()/255.0f;
-    //std::array<float, 3> purple2 = sm::vec<int, 3>({0xa4, 0x84, 0xbc}).as_float()/255.0f;
-    std::array<float, 3> orange2 = sm::vec<int, 3>({0xee, 0x9f, 0x7d}).as_float()/255.0f;
+    std::array<float, 3> purple = make_purple();
+    std::array<float, 3> orange = make_orange();
+    std::array<float, 3> blue = make_blue();
+    std::array<float, 3> green = make_green();
+    std::array<float, 3> orange2 = make_orange2();
 
     std::vector<std::array<float, 3>> clrs;
     clrs.push_back (purple);

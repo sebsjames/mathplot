@@ -8,6 +8,7 @@ module;
 #include <string>
 #include <deque>
 #include <utility>
+#include <array>
 
 export module mplot.axesvisual;
 
